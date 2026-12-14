@@ -109,3 +109,10 @@ returned `totalItems: 709` (published products, parent level) on 14 Dec 2026. A 
 production DB. Phase dates come from the repos' git history: inventory from Nov 2024, location transfers in 2025,
 public inventory API for the storefront Aug 2026, storefront in production as a trial since Sep 2026 (proarchery.id
 shows a "trial phase" banner; /shop is still "coming soon").
+
+**Phone cuts.** A 1600x1000 UI shrunk to a ~360px phone is unreadable, and a static crop
+cuts the story. Each exhibit therefore also renders a 1080x1350 (4:5) portrait cut,
+`<id>-m.mp4`: the same scene inside `video/src/lib/Camera.tsx`, a virtual camera that
+zooms 1.35 to 2.0x and pans to where the action is (paths in `video/src/portrait/<id>.ts`,
+rules in `video/PORTRAIT-BRIEF.md`). `<Exhibit>` serves it with `<source media="(max-width:
+599px)">` and swaps the poster on phones.

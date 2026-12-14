@@ -9,11 +9,15 @@ import { useLocale } from 'next-intl';
  * (source in /video, output in /public/exhibits). Evidence attached to the
  * spec, so it carries a caption like a figure in a document.
  *
+ * - Phones (<600px) get a 4:5 portrait cut where a virtual camera follows the
+ *   action, so the UI stays readable; larger screens get the 16:10 cut.
  * - Loads nothing until it is near the viewport (preload="none" + poster).
  * - Plays only while at least 40% visible; pauses when scrolled away.
  * - prefers-reduced-motion: stays on the poster until the reader presses play.
  * - Always has a visible pause/play control (WCAG 2.2.2).
  */
+const PHONE = '(max-width: 599px)';
+
 export function Exhibit({
   id,
   letter,
@@ -22,7 +26,6 @@ export function Exhibit({
   altEn,
   altId,
   onInk = false,
-  focus = '50% 50%',
 }: {
   id: string;
   letter: string;
@@ -31,8 +34,6 @@ export function Exhibit({
   altEn: string;
   altId: string;
   onInk?: boolean;
-  /** object-position for the square mobile crop: where the clip's story happens. */
-  focus?: string;
 }) {
   const locale = useLocale();
   const en = locale !== 'id';
@@ -46,6 +47,8 @@ export function Exhibit({
     if (!v) return;
     // React may not serialise `muted` on the server; iOS autoplay needs it set.
     v.muted = true;
+    // Phones get the portrait cut (camera-framed, readable); swap its poster too.
+    if (window.matchMedia(PHONE).matches) v.poster = `/exhibits/${id}-m.jpg`;
     reduced.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced.current) userPaused.current = true;
     const io = new IntersectionObserver(
@@ -61,7 +64,7 @@ export function Exhibit({
     );
     io.observe(v);
     return () => io.disconnect();
-  }, []);
+  }, [id]);
 
   const toggle = () => {
     const v = video.current;
@@ -79,7 +82,7 @@ export function Exhibit({
   const label = en ? `Exhibit ${letter}` : `Lampiran ${letter}`;
 
   return (
-    <figure className={`h-exhibit ${onInk ? 'on-ink' : ''}`} style={{ ['--focus' as string]: focus }}>
+    <figure className={`h-exhibit ${onInk ? 'on-ink' : ''}`}>
       <div className="h-exhibit__stage">
         <video
           ref={video}
@@ -92,6 +95,7 @@ export function Exhibit({
           height={800}
           aria-label={en ? altEn : altId}
         >
+          <source src={`/exhibits/${id}-m.mp4`} type="video/mp4" media={PHONE} />
           <source src={`/exhibits/${id}.mp4`} type="video/mp4" />
         </video>
       </div>

@@ -111,7 +111,6 @@ function Featured() {
             id="pro-archery"
             letter="A"
             onInk
-            focus="70% 50%"
             captionEn="Inventory first, then the point of sale that depends on it."
             captionId="Inventori dulu, lalu kasir yang bergantung padanya."
             altEn="Pro Archery inventory table filling with products, then a cashier adding three items to a sale."
@@ -142,7 +141,7 @@ type Entry = {
   href?: string;
   external?: boolean;
   img?: { src: string; w: number; h: number; altEn: string; altId: string; pos?: string };
-  exhibit?: { id: string; letter: string; captionEn: string; captionId: string; altEn: string; altId: string; focus?: string };
+  exhibit?: { id: string; letter: string; captionEn: string; captionId: string; altEn: string; altId: string };
 };
 
 function useEntries(): Entry[] {
@@ -162,7 +161,6 @@ function useEntries(): Entry[] {
       exhibit: {
         id: 'myarchery',
         letter: 'B',
-        focus: '15% 50%',
         captionEn: 'An end scored on the shooting line reaches the public leaderboard.',
         captionId: 'Satu rambahan yang dicatat di garis tembak langsung sampai ke leaderboard publik.',
         altEn: 'A phone scoring app entering six arrows, then the live leaderboard moving that archer up.',
@@ -182,7 +180,6 @@ function useEntries(): Entry[] {
       exhibit: {
         id: 'campaignforge',
         letter: 'C',
-        focus: '50% 40%',
         captionEn: 'One brief in; ad copies, landing pages and emails out.',
         captionId: 'Satu brief masuk; ad copy, landing page, dan email keluar.',
         altEn: 'A product brief is typed and generated into five ad copies, five landing pages and three emails.',
@@ -206,7 +203,6 @@ function useEntries(): Entry[] {
       exhibit: {
         id: 'opencode',
         letter: 'D',
-        focus: '100% 50%',
         captionEn: 'More models in the same Copilot Chat picker, with usage in the status bar.',
         captionId: 'Lebih banyak model di pemilih Copilot Chat yang sama, dengan pemakaian di status bar.',
         altEn: 'VS Code with Copilot Chat: a model is picked from the extended list and the usage meter ticks up.',
@@ -225,7 +221,6 @@ function useEntries(): Entry[] {
       exhibit: {
         id: 'blazz',
         letter: 'E',
-        focus: '50% 50%',
         captionEn: 'The AI drafts the reply; a person approves it before it is sent.',
         captionId: 'AI menyusun balasan; manusia menyetujuinya sebelum terkirim.',
         altEn: 'A WhatsApp inbox where an AI-drafted reply waits for approval, is approved and sent.',

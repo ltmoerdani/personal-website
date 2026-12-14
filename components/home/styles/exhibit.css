@@ -56,10 +56,8 @@
 }
 .h-exhibit.on-ink .h-exhibit__label { color: var(--ink-text); }
 .h-exhibit__fine { white-space: nowrap; }
-/* Phones: a 1600px-wide UI shrunk to ~360px is unreadable. Crop to a square
-   around the part of the clip where the story happens (set per exhibit). */
+/* Phones play the portrait cut (<id>-m.mp4, 1080x1350). */
 @media (max-width: 599px) {
   .h-exhibit__fine { white-space: normal; }
-  .h-exhibit__stage { aspect-ratio: 1 / 1; }
-  .h-exhibit video { object-position: var(--focus, 50% 50%); }
+  .h-exhibit__stage { aspect-ratio: 4 / 5; }
 }
