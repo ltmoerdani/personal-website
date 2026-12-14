@@ -62,11 +62,20 @@
   background: #fff;
   border-radius: var(--r);
 }
+/* A lockup carries the name too, so it gets a taller tile and a wider cap. */
+.h-journey__mark.is-lockup {
+  height: 76px;
+  max-width: 330px;
+}
 .h-journey__mark img {
   display: block;
   height: auto;
   max-width: 132px;
   max-height: 28px;
+}
+.h-journey__mark.is-lockup img {
+  max-width: 290px;
+  max-height: 54px;
 }
 .h-journey__when { grid-area: when; font-size: var(--t-sm); padding-top: 0.35em; }
 .h-journey__role {
@@ -101,6 +110,8 @@
   .h-journey__when { padding-top: 0; }
   .h-journey__mark { height: 44px; }
   .h-journey__mark img { max-width: 104px; max-height: 24px; }
+  .h-journey__mark.is-lockup { height: 62px; max-width: 260px; }
+  .h-journey__mark.is-lockup img { max-width: 224px; max-height: 42px; }
 }
 
 /* Narrow phones: two tiles no longer fit beside the year, so they get a row. */

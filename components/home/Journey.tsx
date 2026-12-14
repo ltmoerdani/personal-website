@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { T } from '@/components/T';
 
-type Mark = { src: string; w: number; h: number };
+type Mark = { src: string; w: number; h: number; lockup?: boolean };
 
 type Entry = {
   from: string;
@@ -37,25 +37,22 @@ const entries: Entry[] = [
     from: '2020', to: '2021', roleEn: 'Head of Product', roleId: 'Head of Product', org: 'Plaza Digital Solusi',
     en: '40% jump in product adoption; build cycles halved. Less a strategy than a series of small bets that mostly held.',
     id: 'Adopsi produk naik 40%; siklus build terpangkas separuh. Bukan strategi besar, serangkaian taruhan kecil yang kebanyakan bertahan.',
-    // Owner-supplied file (Dropbox, 14 Dec 2026): the mark alone, cut from the
-    // stacked lockup.
-    marks: [{ src: '/logos/timeline/plaza-digital-solusi.png', w: 192, h: 192 }],
+    // Owner-supplied file (Dropbox, 14 Dec 2026): full lockup, mark and name.
+    marks: [{ src: '/logos/timeline/plaza-digital-solusi.png', w: 560, h: 166, lockup: true }],
   },
   {
     from: '2018', to: '2020', roleEn: 'Product Manager', roleId: 'Product Manager', org: 'Plaza Digital Solusi',
     en: 'MyHalalTrip and Pesantren Go Digital (with Telkom Indonesia). Users ranged from daily-app fluent to first-time smartphone. +35% active users.',
     id: 'MyHalalTrip dan Pesantren Go Digital (bersama Telkom Indonesia). Pengguna dari yang fasih aplikasi sampai pertama kali pegang smartphone. Pengguna aktif +35%.',
-    // Owner-supplied file (Dropbox, 14 Dec 2026): the mark alone, cut from the
-    // stacked lockup.
-    marks: [{ src: '/logos/timeline/plaza-digital-solusi.png', w: 192, h: 192 }],
+    // Owner-supplied file (Dropbox, 14 Dec 2026): full lockup, mark and name.
+    marks: [{ src: '/logos/timeline/plaza-digital-solusi.png', w: 560, h: 166, lockup: true }],
   },
   {
     from: '2015', to: '2018', roleEn: 'Project Manager', roleId: 'Project Manager', org: 'Trimedia Global Kreasi',
     en: "What this period quietly built became RCD’s operating model: small teams, clear ownership, no ambiguity about what done looks like.",
     id: 'Periode ini diam-diam jadi fondasi cara kerja RCD: tim kecil, kepemilikan jelas, semua paham apa artinya selesai.',
-    // Owner-supplied file (Dropbox, 14 Dec 2026): the mark alone, cut from the
-    // full lockup because the wordmark is illegible at 28px on a tile.
-    marks: [{ src: '/logos/timeline/trimedia-global-kreasi.png', w: 264, h: 162 }],
+    // Owner-supplied file (Dropbox, 14 Dec 2026): full lockup, mark and name.
+    marks: [{ src: '/logos/timeline/trimedia-global-kreasi.png', w: 560, h: 192, lockup: true }],
   },
   {
     from: '2014', to: '2015', roleEn: 'Founder', roleId: 'Founder', org: 'Photomobs',
@@ -82,11 +79,14 @@ const entries: Entry[] = [
 ];
 
 /** The logo at its display size, with the box reserved before the file loads
-    so the row does not re-wrap when a lazy image arrives. */
+    so the row does not re-wrap when a lazy image arrives. Lockups (mark plus
+    name) get more height and width, since the name has to stay legible. */
 function Logo({ m }: { m: Mark }) {
-  const k = Math.min(132 / m.w, 28 / m.h);
+  const capW = m.lockup ? 290 : 132;
+  const capH = m.lockup ? 54 : 28;
+  const k = Math.min(capW / m.w, capH / m.h);
   return (
-    <span className="h-journey__mark">
+    <span className={`h-journey__mark${m.lockup ? ' is-lockup' : ''}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={m.src}
