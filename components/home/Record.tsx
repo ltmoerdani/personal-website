@@ -1,6 +1,7 @@
 'use client';
 
 import './styles/record.css';
+import Image from 'next/image';
 import { T } from '@/components/T';
 
 type Award = {
@@ -8,6 +9,9 @@ type Award = {
   title: string;
   noteEn?: string;
   noteId?: string;
+  href?: string;
+  linkEn?: string;
+  linkId?: string;
 };
 
 type Credential = {
@@ -18,6 +22,17 @@ type Credential = {
 };
 
 const awards: Award[] = [
+  {
+    year: '2026',
+    title: 'Meet the Builders, Google Gen AI Academy APAC',
+    noteEn:
+      'Novaliners selected and published among 1,000 builders. Entered the AI Builder Cup 2026; not shortlisted for the Singapore finale.',
+    noteId:
+      'Novaliners terpilih dan dipublikasikan di antara 1.000 builder. Ikut AI Builder Cup 2026; tidak lolos shortlist finale Singapura.',
+    href: 'https://hacktoskill.com/opsteam/APAC2026/Laksmana_Tri_Moerdani_Novaliners_MeetTheBuilders.webm',
+    linkEn: 'Watch the 90-second submission ↗',
+    linkId: 'Tonton submission 90 detik ↗',
+  },
   {
     year: '2023',
     title: 'PitchFest Series, AMSI',
@@ -106,11 +121,51 @@ export function Record() {
                   <td className="h-record__name">{a.title}</td>
                   <td className="h-record__note">
                     {a.noteEn && <T en={a.noteEn} id={a.noteId ?? a.noteEn} />}
+                    {a.href && (
+                      <>
+                        {' '}
+                        <a
+                          className="h-link"
+                          href={a.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <T en={a.linkEn ?? 'Source ↗'} id={a.linkId ?? 'Sumber ↗'} />
+                        </a>
+                      </>
+                    )}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
+
+          <figure className="h-record__badge">
+            <Image
+              src="/genai-apac-builder-2026.png"
+              alt="Google Gen AI APAC Builder 2026 badge, issued for Novaliners"
+              width={512}
+              height={512}
+              sizes="(max-width: 639px) 132px, 200px"
+            />
+            <figcaption>
+              <span className="h-record__badge-label">
+                <T en="Google Gen AI APAC Builder 2026" id="Google Gen AI APAC Builder 2026" />
+              </span>{' '}
+              <T
+                en="Issued for Novaliners by Hack2skill and Google Cloud. Every project that goes live on the Meet the Builders roster earns one."
+                id="Diterbitkan untuk Novaliners oleh Hack2skill dan Google Cloud. Setiap proyek yang tayang di roster Meet the Builders mendapatkannya."
+              />{' '}
+              <a
+                className="h-link"
+                href="https://hack2skill.com/event/apac-genaiacademy?tab=meetBuilders"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <T en="Check the roster ↗" id="Cek roster ↗" />
+              </a>
+            </figcaption>
+          </figure>
 
           <table className="h-record h-record--credentials">
             <caption className="h-record__caption">

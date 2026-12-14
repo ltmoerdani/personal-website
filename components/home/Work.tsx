@@ -113,8 +113,8 @@ function Featured() {
             onInk
             captionEn="Inventory first, then the point of sale that depends on it."
             captionId="Inventori dulu, lalu kasir yang bergantung padanya."
-            altEn="Pro Archery inventory table filling with products, then a cashier adding three items to a sale."
-            altId="Tabel inventori Pro Archery terisi produk, lalu kasir menambahkan tiga barang ke penjualan."
+            altEn="Pro Archery inventory table where a product becomes publishable, then a cashier adding items until the grand total rises."
+            altId="Tabel inventori Pro Archery tempat sebuah produk menjadi bisa dijual, lalu kasir menambah barang sampai grand total naik."
           />
         </div>
 
@@ -163,8 +163,8 @@ function useEntries(): Entry[] {
         letter: 'B',
         captionEn: 'An end scored on the shooting line reaches the public leaderboard.',
         captionId: 'Satu rambahan yang dicatat di garis tembak langsung sampai ke leaderboard publik.',
-        altEn: 'A phone scoring app entering six arrows, then the live leaderboard moving that archer up.',
-        altId: 'Aplikasi skoring di ponsel mencatat enam anak panah, lalu leaderboard live menaikkan peringkat pemanah itu.',
+        altEn: 'A phone scoring app entering arrows and closing an end, then the live leaderboard moving that archer up.',
+        altId: 'Aplikasi skoring di ponsel mencatat anak panah lalu menutup satu rambahan, lalu leaderboard live menaikkan peringkat pemanah itu.',
       },
     },
     {
@@ -221,10 +221,10 @@ function useEntries(): Entry[] {
       exhibit: {
         id: 'blazz',
         letter: 'E',
-        captionEn: 'The AI drafts the reply; a person approves it before it is sent.',
-        captionId: 'AI menyusun balasan; manusia menyetujuinya sebelum terkirim.',
-        altEn: 'A WhatsApp inbox where an AI-drafted reply waits for approval, is approved and sent.',
-        altId: 'Inbox WhatsApp tempat balasan buatan AI menunggu persetujuan, lalu disetujui dan terkirim.',
+        captionEn: 'The AI suggests the reply; a person puts it in and sends it.',
+        captionId: 'AI mengusulkan balasan; orangnya yang memasukkan dan mengirim.',
+        altEn: 'A WhatsApp inbox where the AI suggests a reply, a person inserts it and sends it.',
+        altId: 'Inbox WhatsApp tempat AI mengusulkan balasan, lalu orangnya memasukkannya dan mengirim.',
       },
     },
     {
@@ -240,6 +240,18 @@ function useEntries(): Entry[] {
         'Pemantauan kondisi jalan dan jembatan untuk Ditjen Bina Marga. Jembatan yang nggak dilaporkan ya tetap rusak.',
       metaEn: 'GovTech, IoT dashboard.',
       metaId: 'GovTech, dashboard IoT.',
+    },
+    {
+      key: 'novaliners',
+      title: 'Novaliners',
+      bodyEn:
+        'Revenue Navigation: reads a business owner’s verified state, names what is still unknown, and returns the next step it can defend. Gemini via Vertex AI on Cloud Run.',
+      bodyId:
+        'Revenue Navigation: membaca keadaan terverifikasi pemilik usaha, menyebut apa yang belum diketahui, lalu memberi langkah berikutnya yang bisa dipertanggungjawabkan. Gemini via Vertex AI di Cloud Run.',
+      metaEn: 'Decision tool, live on Cloud Run. AI Builder Cup 2026 entry.',
+      metaId: 'Alat pengambilan keputusan, live di Cloud Run. Peserta AI Builder Cup 2026.',
+      href: 'https://novaliners-4sphntnsyq-et.a.run.app',
+      external: true,
     },
     {
       key: 'book',

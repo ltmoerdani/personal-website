@@ -60,6 +60,25 @@ No gradients, eyebrows, middot pill rows, thick left borders, decorative 01/02/0
 
 All facts in the old components are carried over unchanged (8,000+ MyArchery users, live OpenCode installs via `/api/installs`, 3 continents, 20 years, 5.0 rating, the timeline roles and dates, awards, credentials, email, LinkedIn). MyArchery is 8,000+ everywhere (owner decision, 14 Dec 2026).
 
+**Meet the Builders entry (owner decision, 14 Dec 2026).** Novaliners appears in the
+`Meet the Builders` roster of the Google Gen AI Academy APAC Edition 2026
+(`id:"1004"` in the page bundle, `projectTitle:"Novaliners"`), and its 90-second video is
+served publicly at `https://hacktoskill.com/opsteam/APAC2026/Laksmana_Tri_Moerdani_Novaliners_MeetTheBuilders.webm`
+(HTTP 200, `video/webm`, 93 s). The award row says *selected and published among 1,000
+builders*, and states plainly that the AI Builder Cup 2026 entry was **not** shortlisted for
+the Singapore finale: the published shortlist is the **top 50** teams on aibuildercup.com,
+and `Novaliners` is not on it. Never write "top 10", "finalist", or "Hall of Fame" for this:
+the Hall of Fame carousel is the weekly top 3 and does not include the project.
+
+**Badge asset (owner-supplied, 14 Dec 2026).** Source file is a 1620x1620 Figma PNG the owner
+received from Hack2skill (`drive.google.com/file/d/1tgnz-LB791qcR4WzJ1uKP9d8ACJHcsXS`). The
+shipped file, `public/genai-apac-builder-2026.png`, is the same artwork cropped to its content
+box (130,178)–(1508,1502) and resized to 512x512, so the title stays legible at 200px on
+desktop and 132px on phones. Readable text on the badge: *Google Cloud, Google, Gen AI APAC
+Builder 2026, featured*. It is rendered once, in `Record`, as a `figure` under the awards
+table with a caption that names the issuer and links to the roster. One badge per page; the
+Record section is the only place tables and issued artifacts are allowed.
+
 ## Exhibits (round 2, 14 Dec 2026)
 
 **Diagnosis.** Round 1 was typographically sound but almost all text: product evidence only

@@ -36,6 +36,12 @@ export default async function HomePage({
       { '@type': 'CollegeOrUniversity', name: 'Institut Teknologi Bandung' },
       { '@type': 'CollegeOrUniversity', name: 'BINUS University' },
     ],
+    award: [
+      'Meet the Builders, Google Gen AI Academy APAC Edition 2026 — Novaliners selected among 1,000 builders',
+      'PitchFest Series, AMSI 2023 — on behalf of Reka Cipta Digital',
+      'Alpha Startups ID #Batch 1, 1337 Ventures 2016 — pre-accelerator',
+      '2nd Winner Business Coach, SBM ITB ESTAR 2013',
+    ],
     sameAs: ['https://www.linkedin.com/in/ltmoerdani'],
   };
 

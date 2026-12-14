@@ -71,6 +71,34 @@
   }
 }
 
+/* the one badge the record can show: an artifact a third party issued */
+.h-record__badge {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-5);
+  margin-top: var(--s-6);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line);
+}
+.h-record__badge img {
+  flex: none;
+  width: 200px;
+  height: 200px;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+.h-record__badge figcaption {
+  max-width: 56ch;
+  padding-top: var(--s-2);
+  font-size: var(--t-sm);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.h-record__badge-label {
+  color: var(--text);
+  font-weight: 600;
+}
+
 /* small screens: each row becomes a stacked block, no horizontal scroll */
 @media (max-width: 639px) {
   .h-record tr,
@@ -90,6 +118,19 @@
     width: auto;
   }
   .h-record .h-record__note {
+    padding-top: 0;
+  }
+  .h-record__badge {
+    flex-direction: column;
+    gap: var(--s-3);
+    margin-top: var(--s-5);
+    padding-top: var(--s-4);
+  }
+  .h-record__badge img {
+    width: 132px;
+    height: 132px;
+  }
+  .h-record__badge figcaption {
     padding-top: 0;
   }
 }
