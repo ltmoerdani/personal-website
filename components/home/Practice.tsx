@@ -2,6 +2,7 @@
 
 import './styles/practice.css';
 import { T } from '@/components/T';
+import { Link } from '@/i18n/navigation';
 
 type Row = {
   key: string;
@@ -53,8 +54,8 @@ export function Practice() {
         <div className="h-body">
           <h2 className="h-title" id="practice-title">
             <T
-              en="Three ways to work with me."
-              id="Tiga cara bekerja sama dengan saya."
+              en="Ways to work with me."
+              id="Cara bekerja sama dengan saya."
             />
           </h2>
           <dl className="h-practice__list">
@@ -78,6 +79,10 @@ export function Practice() {
               <T en="Tell me the situation and I’ll suggest one" id="Ceritakan situasinya, nanti saya sarankan yang pas" />
               <span className="h-arrow" aria-hidden="true">→</span>
             </a>
+            <Link href="/work-with-me" className="h-btn h-btn--primary">
+              <T en="See how each one works" id="Lihat rincian tiap cara" />
+              <span className="h-arrow" aria-hidden="true">→</span>
+            </Link>
           </p>
         </div>
       </div>

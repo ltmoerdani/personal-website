@@ -9,7 +9,15 @@ import { getSortedPosts } from '@/lib/blog';
  * alternates so search engines understand the relationship between the
  * English and Indonesian versions.
  */
-const routes = ['', '/writing', '/case/myarchery', '/case/opencode', '/case/pro-archery'];
+const routes = [
+  '',
+  '/writing',
+  '/work-with-me',
+  '/case/myarchery',
+  '/case/opencode',
+  '/case/pro-archery',
+  '/case/campaign-forge',
+];
 
 /** Standalone pages outside the i18n routing (no locale prefix). */
 const standaloneRoutes = [

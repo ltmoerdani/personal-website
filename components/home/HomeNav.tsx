@@ -3,19 +3,22 @@
 import './styles/nav.css';
 import { useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
-import { Link } from '@/i18n/navigation';
+import { Link, usePathname } from '@/i18n/navigation';
 import { T } from '@/components/T';
 
 const sections = [
   { id: 'help', en: 'How I help', idn: 'Yang saya bantu' },
   { id: 'work', en: 'Work', idn: 'Karya' },
-  { id: 'practice', en: 'Services', idn: 'Layanan' },
   { id: 'approach', en: 'How I work', idn: 'Cara kerja' },
   { id: 'contact', en: 'Contact', idn: 'Kontak' },
 ];
 
 export function HomeNav() {
   const locale = useLocale();
+  const pathname = usePathname();
+  // Off the homepage, section links go back to '/' with a hash instead of
+  // jumping inside the current page.
+  const onHome = pathname === '/';
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [current, setCurrent] = useState<string | null>(null);
@@ -73,18 +76,41 @@ export function HomeNav() {
   }, [open]);
 
   const links = (items: typeof sections, onClick?: () => void) =>
-    items.map((s) => (
-      <li key={s.id}>
-        <a
-          href={`#${s.id}`}
-          className="h-nav__link"
-          aria-current={current === s.id ? 'true' : undefined}
-          onClick={onClick}
-        >
-          <T en={s.en} id={s.idn} />
-        </a>
-      </li>
-    ));
+    items.map((s) => {
+      // Contact has the same id on every page, so its anchor stays in-page.
+      const inPage = onHome || s.id === 'contact';
+      return (
+        <li key={s.id}>
+          {inPage ? (
+            <a
+              href={`#${s.id}`}
+              className="h-nav__link"
+              aria-current={current === s.id ? 'true' : undefined}
+              onClick={onClick}
+            >
+              <T en={s.en} id={s.idn} />
+            </a>
+          ) : (
+            <Link href={`/#${s.id}`} className="h-nav__link" onClick={onClick}>
+              <T en={s.en} id={s.idn} />
+            </Link>
+          )}
+        </li>
+      );
+    });
+
+  const workWithMe = (onClick?: () => void) => (
+    <li>
+      <Link
+        href="/work-with-me"
+        className="h-nav__link"
+        aria-current={pathname === '/work-with-me' ? 'page' : undefined}
+        onClick={onClick}
+      >
+        <T en="Work with me" id="Kerja sama" />
+      </Link>
+    </li>
+  );
 
   const writing = (onClick?: () => void) => (
     <li>
@@ -96,26 +122,36 @@ export function HomeNav() {
 
   const lang = (
     <div className="h-nav__lang" role="group" aria-label={locale === 'id' ? 'Bahasa' : 'Language'}>
-      <Link href="/" locale="en" hrefLang="en" lang="en" aria-current={locale === 'en' ? 'true' : undefined}>
+      <Link href={pathname} locale="en" hrefLang="en" lang="en" aria-current={locale === 'en' ? 'true' : undefined}>
         EN
       </Link>
-      <Link href="/" locale="id" hrefLang="id" lang="id" aria-current={locale === 'id' ? 'true' : undefined}>
+      <Link href={pathname} locale="id" hrefLang="id" lang="id" aria-current={locale === 'id' ? 'true' : undefined}>
         ID
       </Link>
     </div>
   );
 
+  const mark = onHome ? (
+    <a href="#top" className="h-nav__mark" aria-label="Oci Moerdani, top of page">
+      Oci Moerdani
+    </a>
+  ) : (
+    <Link href="/" className="h-nav__mark" aria-label="Oci Moerdani, home">
+      Oci Moerdani
+    </Link>
+  );
+
   return (
     <nav className={`h-nav ${scrolled ? 'is-scrolled' : ''}`} aria-label={locale === 'id' ? 'Utama' : 'Main'}>
       <div className="h-nav__bar">
-        <a href="#top" className="h-nav__mark" aria-label="Oci Moerdani, top of page">
-          Oci Moerdani
-        </a>
+        {mark}
 
         <ul className="h-nav__links">
-          {links(sections.slice(0, -1))}
+          {links(sections.slice(0, 2))}
+          {workWithMe()}
+          {links(sections.slice(2, 3))}
           {writing()}
-          {links(sections.slice(-1))}
+          {links(sections.slice(3))}
         </ul>
 
         <div className="h-nav__end">
@@ -144,9 +180,11 @@ export function HomeNav() {
         hidden={!open}
       >
         <ul>
-          {links(sections.slice(0, -1), () => setOpen(false))}
+          {links(sections.slice(0, 2), () => setOpen(false))}
+          {workWithMe(() => setOpen(false))}
+          {links(sections.slice(2, 3), () => setOpen(false))}
           {writing(() => setOpen(false))}
-          {links(sections.slice(-1), () => setOpen(false))}
+          {links(sections.slice(3), () => setOpen(false))}
         </ul>
       </div>
     </nav>

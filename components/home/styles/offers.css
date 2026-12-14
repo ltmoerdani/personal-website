@@ -1,0 +1,139 @@
+/* Work-with-me page. Same Redline tokens as the home page (./tokens.css,
+   scoped under .home); only the layout of the offer blocks is new. */
+
+.h-offers__intro { padding-bottom: var(--s-7); }
+
+.h-offers__title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: var(--t-4xl);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-variation-settings: 'opsz' 72;
+  max-width: 16ch;
+}
+.h-offers__lead { margin-top: var(--s-5); }
+
+/* Chooser: the reader's sentence on the left, where it leads on the right. */
+.h-offers__chooser {
+  list-style: none;
+  margin: var(--s-7) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.h-offers__chooser li { border-bottom: 1px solid var(--line); }
+.h-offers__pick {
+  display: grid;
+  gap: var(--s-2) var(--s-6);
+  padding: var(--s-5) 0;
+  color: inherit;
+  text-decoration: none;
+}
+.h-offers__situation {
+  font-family: var(--f-display);
+  font-size: var(--t-xl);
+  line-height: 1.2;
+}
+.h-offers__to {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--t-sm);
+  color: var(--accent);
+}
+.h-offers__pick:hover .h-offers__to,
+.h-offers__pick:focus-visible .h-offers__to { text-decoration: underline; text-underline-offset: 0.22em; }
+@media (min-width: 900px) {
+  .h-offers__pick {
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    align-items: baseline;
+  }
+  .h-offers__to { justify-content: flex-end; }
+}
+
+/* Offer blocks: name and who-for on the left, facts on the right. */
+.h-offers__list { padding-top: 0; }
+.h-offers__stack { display: grid; }
+.h-offer {
+  display: grid;
+  gap: var(--s-6);
+  padding: var(--s-8) 0;
+  border-top: 1px solid var(--text);
+  scroll-margin-top: 80px;
+}
+.h-offer__tag {
+  margin: 0 0 var(--s-3);
+  font-size: var(--t-xs);
+  color: var(--accent);
+}
+.h-offer__name {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: var(--t-3xl);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 72;
+}
+.h-offer__for {
+  margin: var(--s-5) 0 0;
+  font-size: var(--t-md);
+  line-height: 1.5;
+  max-width: 40ch;
+}
+.h-offer__facts {
+  margin: 0;
+  display: grid;
+  gap: var(--s-5);
+}
+.h-offer__facts dd { margin: 0; line-height: 1.5; }
+.h-offer__get {
+  margin: 0;
+  padding-left: 1.1em;
+  display: grid;
+  gap: var(--s-2);
+}
+.h-offer__actions {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+}
+@media (min-width: 900px) {
+  .h-offer {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--s-8);
+  }
+  .h-offer__facts { grid-column: 2; grid-row: 1 / span 2; }
+  .h-offer__actions { grid-column: 1; align-self: end; }
+}
+
+/* How we start: numbered steps on the ink surface, as in the closing. */
+.h-offers__steps {
+  list-style: none;
+  counter-reset: step;
+  margin: var(--s-7) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-5);
+}
+.h-offers__steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2.25em minmax(0, 1fr);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--ink-line);
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+.h-offers__steps li::before {
+  content: counter(step);
+  font-family: var(--f-display);
+  font-size: var(--t-lg);
+  line-height: 1.1;
+  color: var(--ink-text);
+}
+@media (min-width: 900px) {
+  .h-offers__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-7); }
+}

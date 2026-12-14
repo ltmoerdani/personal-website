@@ -116,7 +116,7 @@ Ini perubahan struktural terbesar. Formatnya **Masalah (kalimat klien) → Yang 
 | Cognitive load | 55 | 72 | Jargon turun drastis. Halaman bertambah satu section |
 | Trust & credibility | 72 | 80 | Bukti dihubungkan ke masalah. Klaim dilunakkan sesuai sumber |
 | CTA clarity | 55 | 82 | CTA menyebut tindakan, dan ada 3 langkah setelah klik |
-| Conversion readiness | 35 | 70 | Iterasi 2: WhatsApp ditambahkan. Kisaran harga dan durasi direncanakan di halaman konsultasi terpisah |
+| Conversion readiness | 35 | 70 | Iterasi 2: WhatsApp ditambahkan; halaman /work-with-me menjelaskan 4 cara kerja sama (tanpa harga, sesuai keputusan pemilik) |
 
 ---
 
@@ -164,3 +164,20 @@ Saya tidak mengarang data untuk mengisi celah ini. Semua perlu konfirmasi atau d
    - "klien di tiga benua".
    Sebaiknya siapkan sumbernya atau lunakkan kalimatnya.
 5. **Keputusan positioning lama:** README masih menyebut hero bertugas "menyaring pembaca yang salah". Evaluasi ini mengubah arahnya menjadi "bisa dipahami semua orang, lalu menyaring lewat section masalah dan penawaran". Mohon konfirmasi, lalu README perlu diperbarui.
+
+---
+
+## 8. Iterasi 2 (15 Desember 2026)
+
+- **Hero ID:** "Saya bantu bisnis / membangun aplikasi / yang ~~keren~~ ‸berguna." Kalimatnya sekarang lengkap dengan subjek dan kata kerja, dan tetap muat 3 baris.
+- **WhatsApp:** +62 816 108 641 ditambahkan di penutup, dengan pesan pembuka yang sudah terisi.
+- **Halaman baru `/work-with-me`:** atas keputusan pemilik, empat cara kerja sama ditampilkan tanpa harga dan durasi:
+  - sesi diagnosis (titik awal);
+  - sesi untuk founder;
+  - kepala produk paruh waktu (Fractional CPO);
+  - dirancang dan dibangun.
+
+  Pembaca memilih lewat situasinya ("Mana yang cocok?"). Setiap cara berisi untuk siapa, yang saya lakukan, yang Anda dapat, bentuk, contoh pekerjaan, serta tombol WhatsApp dan email. Halaman juga memuat 4 langkah memulai dan FAQ.
+- **Navigasi:** "Layanan" diganti tautan ke halaman "Kerja sama". Tautan section sekarang tetap berfungsi dari halaman lain, dan tombol bahasa tidak lagi kembali ke beranda.
+- **Cek fakta halaman baru:** CampaignForge dihapus dari bukti pekerjaan klien karena hanya prototipe untuk *build challenge*. Kalimat "sebelum membangun apa pun" dikoreksi menjadi "sebelum membangun toko online".
+- **Janji proses yang perlu dikonfirmasi pemilik:** "Kita sepakati cakupan dan harganya sebelum pekerjaan dimulai."

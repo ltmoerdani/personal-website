@@ -38,12 +38,18 @@ Each section does one thing and gets out of the way.
 | `Ledger` | Numbers, each with a label that explains itself. |
 | `Help` | "Does any of this sound like your business?" Five problems in the client's own words, what I do about each, and proof from past work with links to case studies. |
 | `Work` | Projects. Each opens with who it is for and what problem it solved. |
-| `Practice` | "Three ways to work with me": part-time head of product (Fractional CPO), plan and build it, and founder sessions. Each starts with who it is for. |
+| `Practice` | "Ways to work with me": part-time head of product (Fractional CPO), plan and build it, and founder sessions. Each starts with who it is for, and links to the full offer page. |
 | `Method` | How I work, in plain language. Where peers find the depth. |
 | `Journey` | Twenty years, one pattern. Credibility without resume-speak. |
 | `Proof` | Reviews from clients, with context on who wrote them and for what service. |
 | `Record` | Track record of programmes, competitions and awards, in plain language. |
-| `Closing` | The ask. A direct headline, then three numbered steps of what happens after you write in. |
+| `Closing` | The ask. A direct headline, three numbered steps of what happens after you write in, then email, WhatsApp and LinkedIn. |
+
+### Work with me (`/work-with-me`)
+
+The offer page, kept separate so the homepage stays short. Four ways in, chosen by the reader's situation ("Which one fits?"): a diagnosis session (the suggested start), founder sessions, a part-time head of product (Fractional CPO), and plan-and-build. Each shows who it is for, what I do, what you get, the format and past work, with WhatsApp and email buttons. No prices or durations are published: scope and price are agreed after the first conversation. Copy lives in `components/home/Offers.tsx`; contact channels in `lib/contact.ts`.
+
+Nav: How I help · Work · Work with me · How I work · Writing · Contact. Section links resolve to the homepage from other pages, and the language switch keeps the current page.
 
 Technology is still on the page as evidence, in small meta lines under each project and case. Readers who want the stack find it; everyone else reads the benefit first.
 
