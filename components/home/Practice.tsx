@@ -64,6 +64,16 @@ export function Practice() {
               </div>
             ))}
           </dl>
+          {/* The heading asks the reader to pick; this is where the pick goes. */}
+          <p className="h-practice__next">
+            <span className="h-practice__ask">
+              <T en="Not sure which one fits?" id="Belum yakin mana yang pas?" />
+            </span>
+            <a href="#contact" className="h-btn">
+              <T en="Tell me where you are" id="Ceritakan posisi Anda" />
+              <span className="h-arrow" aria-hidden="true">→</span>
+            </a>
+          </p>
         </div>
       </div>
     </section>

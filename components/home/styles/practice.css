@@ -24,7 +24,6 @@
   line-height: 1.05;
   letter-spacing: -0.02em;
   font-variation-settings: 'opsz' 72;
-  transition: transform var(--dur-fast) var(--ease-out);
 }
 
 .h-practice__role--main {
@@ -48,15 +47,19 @@
   }
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .h-practice__row:hover .h-practice__role {
-    transform: translateX(8px);
-  }
+/* The way out of the list: a secondary action (the hero holds the primary). */
+.h-practice__next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4) var(--s-5);
+  margin-top: var(--s-6);
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--line);
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .h-practice__role {
-    transition: none;
-    transform: none;
-  }
+.h-practice__ask {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: var(--t-lg);
+  color: var(--text-muted);
 }

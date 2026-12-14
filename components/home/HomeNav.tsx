@@ -1,7 +1,7 @@
 'use client';
 
 import './styles/nav.css';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { T } from '@/components/T';
@@ -18,6 +18,8 @@ export function HomeNav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [current, setCurrent] = useState<string | null>(null);
+  const menuRef = useRef<HTMLButtonElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
 
   // Rule under the bar only once the page has moved.
   useEffect(() => {
@@ -46,10 +48,21 @@ export function HomeNav() {
     return () => io.disconnect();
   }, []);
 
-  // Mobile sheet: Escape closes, page doesn't scroll behind it.
+  // Mobile sheet: focus the first link on open (the sheet is hidden until
+  // now, so focus has to wait for the render).
+  useEffect(() => {
+    if (open) sheetRef.current?.querySelector<HTMLElement>('a')?.focus();
+  }, [open]);
+
+  // Mobile sheet: Escape closes and returns focus to the Menu button,
+  // page doesn't scroll behind it.
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      menuRef.current?.focus();
+    };
     document.addEventListener('keydown', onKey);
     document.documentElement.style.overflow = 'hidden';
     return () => {
@@ -58,8 +71,8 @@ export function HomeNav() {
     };
   }, [open]);
 
-  const links = (onClick?: () => void) =>
-    sections.map((s) => (
+  const links = (items: typeof sections, onClick?: () => void) =>
+    items.map((s) => (
       <li key={s.id}>
         <a
           href={`#${s.id}`}
@@ -99,28 +112,40 @@ export function HomeNav() {
         </a>
 
         <ul className="h-nav__links">
-          {links()}
+          {links(sections.slice(0, -1))}
           {writing()}
+          {links(sections.slice(-1))}
         </ul>
 
         <div className="h-nav__end">
           {lang}
           <button
+            ref={menuRef}
             type="button"
             className="h-nav__menu"
             aria-expanded={open}
             aria-controls="h-nav-sheet"
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => {
+              // Keep focus on the Menu/Close button (Safari drops focus on click).
+              if (open) menuRef.current?.focus();
+              setOpen(!open);
+            }}
           >
             {open ? <T en="Close" id="Tutup" /> : <T en="Menu" id="Menu" />}
           </button>
         </div>
       </div>
 
-      <div id="h-nav-sheet" className={`h-nav__sheet ${open ? 'is-open' : ''}`} hidden={!open}>
+      <div
+        ref={sheetRef}
+        id="h-nav-sheet"
+        className={`h-nav__sheet ${open ? 'is-open' : ''}`}
+        hidden={!open}
+      >
         <ul>
-          {links(() => setOpen(false))}
+          {links(sections.slice(0, -1), () => setOpen(false))}
           {writing(() => setOpen(false))}
+          {links(sections.slice(-1), () => setOpen(false))}
         </ul>
       </div>
     </nav>

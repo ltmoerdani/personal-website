@@ -53,6 +53,7 @@
 .h-exhibit.on-ink .h-exhibit__toggle:focus-visible { outline-color: var(--accent-on-ink); }
 
 .h-exhibit__caption {
+  display: block;
   font-size: var(--t-xs);
   line-height: 1.5;
   color: var(--text-muted);

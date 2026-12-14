@@ -97,8 +97,8 @@ export function Proof() {
 
           <p className="h-lead h-proof__intro">
             <T
-              en="Clients across three continents have rated the collaboration 5.0. What I can’t tell you is whether this approach scales past a handful of sessions per founder. So far it hasn’t needed to."
-              id="Klien dari tiga benua memberi rating kolaborasi 5.0. Yang tidak bisa saya janjikan: apakah pendekatan ini bisa diskalakan lebih dari beberapa sesi per founder. Sejauh ini belum perlu."
+              en="What I can’t tell you yet is whether this approach scales past a handful of sessions per founder. So far it hasn’t needed to."
+              id="Yang belum bisa saya janjikan: apakah pendekatan ini bisa diskalakan lebih dari beberapa sesi per founder. Sejauh ini belum perlu."
             />
           </p>
 

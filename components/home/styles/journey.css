@@ -49,10 +49,13 @@
   align-self: start;
   display: flex;
   gap: var(--s-2);
-  opacity: 0.5;
-  transition: opacity var(--dur) var(--ease-out);
+  /* Resting tiles lose their colour, not their light: half opacity turned
+     the white plates into muddy grey boxes on the ink. */
+  opacity: 0.72;
+  filter: grayscale(1);
+  transition: opacity var(--dur) var(--ease-out), filter var(--dur) var(--ease-out);
 }
-.h-journey__item.is-active .h-journey__marks { opacity: 1; }
+.h-journey__item.is-active .h-journey__marks { opacity: 1; filter: none; }
 .h-journey__mark {
   height: 52px;
   padding: 0 var(--s-4);

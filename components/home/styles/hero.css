@@ -82,4 +82,7 @@
    follows the screen width down to 320px. */
 @media (max-width: 480px) {
   .h-hero__title { font-size: clamp(1.875rem, 9.4vw, 2.75rem); }
+  /* Two stacked buttons of different widths read as leftovers; one column
+     of full-width targets sits under the thumb. */
+  .h-hero__actions .h-btn { flex: 1 1 100%; justify-content: space-between; }
 }

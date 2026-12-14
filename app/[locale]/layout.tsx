@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
+import { HtmlLang } from '@/components/HtmlLang';
 
 import {
   locales,
@@ -76,6 +77,7 @@ export default async function LocaleLayout({
 
   return (
     <div lang={localeHtmlLang[active]}>
+      <HtmlLang lang={localeHtmlLang[active]} />
       <NextIntlClientProvider>{children}</NextIntlClientProvider>
     </div>
   );

@@ -2,6 +2,7 @@
 
 import './styles/record.css';
 import Image from 'next/image';
+import { useLocale } from 'next-intl';
 import { T } from '@/components/T';
 
 /** The issuer's own mark, shown small beside the entry as attribution.
@@ -120,6 +121,7 @@ function Label({ mark, children }: { mark?: Mark; children: React.ReactNode }) {
 }
 
 export function Record() {
+  const en = useLocale() !== 'id';
   return (
     <section id="record" className="h-section" aria-labelledby="record-title">
       <div className="h-frame">
@@ -144,7 +146,7 @@ export function Record() {
                   <T en="Year" id="Tahun" />
                 </th>
                 <th scope="col">
-                  <T en="Award" id="Penghargaan" />
+                  <T en="Award" id="Nama penghargaan" />
                 </th>
                 <th scope="col">
                   <T en="Note" id="Catatan" />
@@ -184,7 +186,7 @@ export function Record() {
           <figure className="h-record__badge">
             <Image
               src="/genai-apac-builder-2026.png"
-              alt="Google Gen AI APAC Builder 2026 badge, issued for Novaliners"
+              alt={en ? 'Google Gen AI APAC Builder 2026 badge, issued for Novaliners' : 'Lencana Google Gen AI APAC Builder 2026, diterbitkan untuk Novaliners'}
               width={512}
               height={512}
               sizes="(max-width: 639px) 132px, 200px"
@@ -215,7 +217,7 @@ export function Record() {
             <thead className="h-record__head">
               <tr>
                 <th scope="col">
-                  <T en="Credential" id="Kredensial" />
+                  <T en="Credential" id="Nama kredensial" />
                 </th>
                 <th scope="col">
                   <T en="Detail" id="Rincian" />

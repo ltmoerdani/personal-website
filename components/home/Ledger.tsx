@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { T } from '@/components/T';
 import { useInView } from './useInView';
 import { useInstallCount } from '@/lib/useInstallCount';
+import { useLocale } from 'next-intl';
 
 type Figure = {
   value: number;
@@ -65,6 +66,7 @@ function Cell({ f, run }: { f: Figure; run: boolean }) {
 export function Ledger() {
   const { installs } = useInstallCount();
   const { ref, inView } = useInView<HTMLDListElement>(0.4);
+  const locale = useLocale();
 
   const figures: Figure[] = [
     { value: 20, en: 'years in digital work', id: 'tahun di dunia digital' },
@@ -75,7 +77,7 @@ export function Ledger() {
   ];
 
   return (
-    <section className="h-ledger" aria-label="In numbers">
+    <section className="h-ledger" aria-label={locale === 'id' ? 'Dalam angka' : 'In numbers'}>
       <div className="h-frame">
         <dl ref={ref} className="h-full h-ledger__grid">
           {figures.map((f) => (

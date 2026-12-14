@@ -57,17 +57,31 @@
   font-size: var(--t-md);
 }
 
-/* the issuer's own mark, small, as attribution beside the entry. Inline, so
-   the title keeps the row's text baseline. */
-.h-record__label { display: inline; }
+/* the issuer's own mark, small, as attribution beside the entry. It sits in a
+   fixed slot, empty on rows without a mark, so every title starts on the same
+   edge and a wrapped title hangs under itself, not under the mark. */
+.h-record { --mark-slot: 72px; }
+.h-record--credentials { --mark-slot: 56px; }
+.h-record__label {
+  display: grid;
+  grid-template-columns: var(--mark-slot) minmax(0, 1fr);
+  column-gap: var(--s-3);
+  align-items: center;
+}
 .h-record__mark {
-  display: inline-block;
-  vertical-align: middle;
-  margin-right: var(--s-3);
+  grid-column: 1;
+  display: block;
   height: auto;
-  max-width: 96px;
+  max-width: var(--mark-slot);
   max-height: 32px;
 }
+/* The text, not the mark, gives the cell its baseline, so the year and the
+   note stay level with the title's first line. */
+.h-record__label > span { grid-column: 2; align-self: baseline; }
+.h-record__mark { align-self: center; }
+/* Room for the slot and a two-line title; auto layout gave it to the note. */
+.h-record--recognition .h-record__name { width: 40%; }
+.h-record--credentials .h-record__name { width: 44%; }
 
 .h-record__note {
   color: var(--text-muted);
@@ -89,8 +103,6 @@
   align-items: flex-start;
   gap: var(--s-5);
   margin-top: var(--s-6);
-  padding-top: var(--s-5);
-  border-top: 1px solid var(--line);
 }
 .h-record__badge img {
   flex: none;
@@ -129,6 +141,8 @@
   .h-record__year {
     width: auto;
   }
+  .h-record { --mark-slot: 48px; }
+  .h-record .h-record__name { width: auto; }
   .h-record .h-record__note {
     padding-top: 0;
   }
@@ -136,7 +150,6 @@
     flex-direction: column;
     gap: var(--s-3);
     margin-top: var(--s-5);
-    padding-top: var(--s-4);
   }
   .h-record__badge img {
     width: 132px;

@@ -317,6 +317,10 @@ function Row({ e }: { e: Entry }) {
     return (
       <a className={cls} href={e.href} target="_blank" rel="noopener noreferrer">
         {inner}
+        <span className="h-sr">
+          {' '}
+          <T en="(opens in a new tab)" id="(membuka di tab baru)" />
+        </span>
       </a>
     );
   }

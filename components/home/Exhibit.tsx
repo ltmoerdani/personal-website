@@ -17,6 +17,10 @@ import { useLocale } from 'next-intl';
  * - Always has a visible pause/play control (WCAG 2.2.2).
  */
 const PHONE = '(max-width: 599px)';
+/** Seconds: where each rendered clip has finished fading in from blank. The
+    first play starts here so the poster hands over to a full frame, not to
+    the blank paper the clip opens (and loops) on. */
+const START = 0.3;
 
 export function Exhibit({
   id,
@@ -78,6 +82,14 @@ export function Exhibit({
     }
   };
 
+  // Loop by hand: later passes keep the clip's own fade through the paper.
+  const rewind = () => {
+    const v = video.current;
+    if (!v) return;
+    v.currentTime = 0;
+    if (!userPaused.current) v.play().catch(() => setPlaying(false));
+  };
+
   const label = en ? `Exhibit ${letter}` : `Lampiran ${letter}`;
 
   return (
@@ -89,27 +101,30 @@ export function Exhibit({
           <source media={PHONE} srcSet={`/exhibits/${id}-m.jpg`} />
           <img src={`/exhibits/${id}.jpg`} alt="" width={1280} height={800} />
         </picture>
+        {/* The clips open on blank paper and fade in. The #t fragment starts the
+            first play past the fade, so the poster is never swapped for a
+            blank frame; `loop` is replaced by onEnded, which rewinds to 0. */}
         <video
           ref={video}
           muted
-          loop
           playsInline
           preload="none"
           width={1280}
           height={800}
           aria-label={en ? altEn : altId}
+          onEnded={rewind}
         >
-          <source src={`/exhibits/${id}-m.mp4`} type="video/mp4" media={PHONE} />
-          <source src={`/exhibits/${id}.mp4`} type="video/mp4" />
+          <source src={`/exhibits/${id}-m.mp4#t=${START}`} type="video/mp4" media={PHONE} />
+          <source src={`/exhibits/${id}.mp4#t=${START}`} type="video/mp4" />
         </video>
       </div>
-      <div className="h-exhibit__foot">
-        <figcaption className="h-exhibit__caption">
+      <figcaption className="h-exhibit__foot">
+        <span className="h-exhibit__caption">
           <span className="h-exhibit__label">{label}.</span> {en ? captionEn : captionId}{' '}
           <span className="h-exhibit__fine">
             {en ? 'Rebuilt from the production UI, sample data.' : 'Dibangun ulang dari UI produksi, data contoh.'}
           </span>
-        </figcaption>
+        </span>
           <button
             type="button"
             className="h-exhibit__toggle"
@@ -124,7 +139,7 @@ export function Exhibit({
               )}
             </svg>
           </button>
-      </div>
+      </figcaption>
     </figure>
   );
 }
