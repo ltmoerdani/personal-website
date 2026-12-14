@@ -1,0 +1,77 @@
+/* Proof: one large lead quote and a column of the rest. Quote marks hang
+   outside the text edge so the words align with the column. */
+
+.h-proof__score {
+  font-style: normal;
+  font-variation-settings: 'opsz' 72;
+}
+
+.h-proof__intro { margin-top: var(--s-5); }
+
+.h-proof__grid {
+  margin-top: var(--s-8);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-8);
+}
+
+@media (min-width: 900px) {
+  .h-proof__grid { grid-template-columns: 7fr 5fr; }
+}
+
+.h-proof__lead,
+.h-proof__figure,
+.h-proof__item {
+  margin: 0;
+  min-width: 0;
+}
+
+.h-proof__item { padding: 0; }
+
+.h-proof__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-6);
+}
+
+.h-proof__quote {
+  position: relative;
+  margin: 0;
+  color: var(--text);
+}
+
+.h-proof__quote--lead {
+  font-family: var(--f-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.h-proof__quote--item {
+  font-size: var(--t-md);
+  line-height: 1.5;
+}
+
+.h-proof__open {
+  position: absolute;
+  left: -0.45em;
+}
+
+.h-proof__cap {
+  margin: var(--s-5) 0 0;
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+}
+
+.h-proof__name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.h-proof__meta { color: var(--text-muted); }
+
+.h-proof__cap--item {
+  margin-top: var(--s-3);
+  font-size: var(--t-xs);
+}

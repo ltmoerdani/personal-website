@@ -141,12 +141,12 @@ export default function MyArcheryCase() {
           </div>
           <p style={lede}>
             <T
-              en="First digital archery platform in Indonesia. 7,100 users, 550 clubs, 160 partners, 27 provinces. Scoring to certificates, everything inside one platform."
-              id="Platform digital panahan pertama di Indonesia. 7.100 pengguna, 550 klub, 160 mitra, 27 provinsi. Dari skoring sampai sertifikat, semua dalam satu platform."
+              en="First digital archery platform in Indonesia. 8,000+ users, 550 clubs, 160 partners, 27 provinces. Scoring to certificates, everything inside one platform."
+              id="Platform digital panahan pertama di Indonesia. 8.000+ pengguna, 550 klub, 160 mitra, 27 provinsi. Dari skoring sampai sertifikat, semua dalam satu platform."
             />
           </p>
           <CaseStatGrid accent="light">
-            <CaseStat value="7,100+" labelEn="Active users" labelId="Pengguna aktif" accent="light" />
+            <CaseStat value="8,000+" labelEn="Active users" labelId="Pengguna aktif" accent="light" />
             <CaseStat value="550+" labelEn="Archery clubs" labelId="Klub panahan" accent="light" />
             <CaseStat value="Rp 1.7B+" labelEn="GMV processed" labelId="GMV diproses" accent="light" />
             <CaseStat value="27" labelEn="Provinces" labelId="Provinsi" accent="light" />

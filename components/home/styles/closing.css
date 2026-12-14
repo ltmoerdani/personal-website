@@ -1,0 +1,61 @@
+/* ── Home closing section ("contact"). Dark ink surface, one primary action.
+   Tokens come from tokens.css (scoped to .home). See docs/design/landing-redesign.md */
+
+.h-close__title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  max-width: 22ch;
+  color: var(--ink-text);
+}
+
+.h-close__actions {
+  margin-top: var(--s-8);
+  display: flex;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* primary: the one accent action on this screen, inverted for the dark surface */
+.h-close .h-close__mail {
+  background: var(--accent-on-ink);
+  color: var(--ink-bg);
+  border-color: var(--accent-on-ink);
+}
+.h-close .h-close__mail:hover {
+  background: var(--ink-text);
+  border-color: var(--ink-text);
+  color: var(--ink-bg);
+}
+
+/* keep the width steady when the label flips to "Copied" */
+.h-close .h-close__copy {
+  min-width: 10.5em;
+  justify-content: center;
+}
+
+.h-close .h-close__li {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--s-3);
+  color: var(--ink-text);
+}
+
+.h-close__base {
+  margin-top: var(--s-10);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--ink-line);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  font-size: var(--t-xs);
+  color: var(--ink-muted);
+}
+
+.h-close__base a { min-height: 44px; display: inline-flex; align-items: center; margin: -12px 0; }

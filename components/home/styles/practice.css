@@ -1,0 +1,62 @@
+/* Practice: three ways to work, as a typographic ledger (not cards).
+   Tokens come from ./tokens.css (scoped under .home). */
+
+.h-practice__list {
+  margin: var(--s-8) 0 0;
+  padding: 0;
+}
+
+.h-practice__row {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-6) 0;
+}
+
+.h-practice__row + .h-practice__row {
+  border-top: 1px solid var(--line);
+}
+
+.h-practice__role {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: var(--t-2xl);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 72;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.h-practice__role--main {
+  font-size: var(--t-4xl);
+}
+
+.h-practice__desc {
+  margin: 0;
+  font-size: var(--t-md);
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 46ch;
+}
+
+@media (min-width: 900px) {
+  .h-practice__row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 46ch);
+    column-gap: var(--s-7);
+    row-gap: 0;
+    align-items: baseline;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .h-practice__row:hover .h-practice__role {
+    transform: translateX(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .h-practice__role {
+    transition: none;
+    transform: none;
+  }
+}

@@ -1,0 +1,201 @@
+.h-work__head { padding-bottom: var(--s-8); }
+
+/* ── Featured panel ─────────────────────────── */
+.h-feat {
+  background: var(--ink-bg);
+  color: var(--ink-text);
+  padding: var(--s-9) 0;
+}
+.h-feat .h-frame { row-gap: 0; }
+.h-feat__title {
+  font-family: var(--f-display);
+  font-size: clamp(3rem, 7.2vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  font-variation-settings: 'opsz' 72;
+}
+.h-feat__intro {
+  margin-top: var(--s-6);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-6) var(--s-8);
+  align-items: end;
+}
+.h-feat__body { font-size: var(--t-lg); line-height: 1.45; color: var(--ink-muted); max-width: 42ch; }
+.h-feat__stats { display: flex; gap: var(--s-7); }
+.h-feat__stats div { display: flex; flex-direction: column; }
+.h-feat__stats dt { order: 2; margin-top: var(--s-2); font-size: var(--t-xs); color: var(--ink-muted); }
+.h-feat__stats dd {
+  order: 1;
+  font-family: var(--f-display);
+  font-size: clamp(2.25rem, 3.6vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* the rail: a real sequence, so it gets an ordered list and a filling line */
+.h-feat__phases {
+  --p: 0;
+  list-style: none;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: var(--s-9);
+  padding-top: var(--s-5);
+}
+.h-feat__phases::before,
+.h-feat__phases::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+}
+.h-feat__phases::before { background: var(--ink-line); }
+.h-feat__phases::after {
+  background: var(--accent-on-ink);
+  transform: scaleX(calc(var(--p) * 0.75 + 0.004));
+  transform-origin: left;
+}
+.h-feat__phase {
+  position: relative;
+  padding-right: var(--s-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  color: var(--ink-muted);
+  transition: color var(--dur) var(--ease-out);
+}
+/* tick on the rail */
+.h-feat__phase::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--s-5) * -1 - 5px);
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink-bg);
+  box-shadow: inset 0 0 0 2px var(--ink-line);
+  transition: box-shadow var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out);
+}
+.h-feat__phase.is-reached { color: var(--ink-text); }
+.h-feat__phase.is-reached::before { background: var(--accent-on-ink); box-shadow: inset 0 0 0 2px var(--accent-on-ink); }
+/* the phase still ahead keeps an open ring */
+.h-feat__phase.is-next.is-reached::before { background: var(--ink-bg); }
+.h-feat__when { font-size: var(--t-xs); color: var(--ink-muted); }
+.h-feat__phase.is-next .h-feat__when { color: var(--accent-on-ink); }
+.h-feat__name {
+  font-family: var(--f-display);
+  font-size: clamp(1.375rem, 2.2vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.h-feat__more { margin-top: var(--s-8); }
+
+/* ── Index ─────────────────────────────────── */
+.h-work__list { list-style: none; border-top: 1.5px solid var(--text); }
+.h-work__list li + li { border-top: 1px solid var(--line); }
+.h-work__row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 2rem;
+  grid-template-areas:
+    'title body go'
+    'title meta go';
+  column-gap: var(--s-6);
+  row-gap: var(--s-2);
+  padding: var(--s-6) 0;
+  color: var(--text);
+}
+.h-work__title {
+  grid-area: title;
+  font-family: var(--f-display);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 60;
+  transition: transform var(--dur) var(--ease-out);
+}
+.h-work__sub { color: var(--text-muted); font-style: italic; }
+.h-work__body { grid-area: body; color: var(--text); max-width: 52ch; }
+.h-work__meta { grid-area: meta; font-size: var(--t-xs); color: var(--text-muted); }
+.h-work__go {
+  grid-area: go;
+  justify-self: end;
+  font-size: var(--t-xl);
+  line-height: 1;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.h-work__thumb { display: none; }
+
+@media (hover: hover) {
+  a.h-work__row:hover .h-work__title { transform: translateX(12px); }
+  a.h-work__row:hover .h-work__go { transform: translateX(4px); }
+}
+a.h-work__row:focus-visible { outline-offset: 6px; }
+
+/* floating preview */
+.h-work__preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 360px;
+  aspect-ratio: 16 / 10;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0;
+  overflow: hidden;
+  background: var(--surface);
+  transition: opacity var(--dur) var(--ease-out);
+  will-change: transform;
+}
+.h-work__preview.is-on { opacity: 1; }
+.h-work__preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity var(--dur) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+}
+.h-work__preview img.is-on { opacity: 1; transform: none; }
+
+@media (max-width: 899px), (hover: none) {
+  .h-work__preview { display: none; }
+}
+
+@media (max-width: 899px) {
+  .h-feat { padding: var(--s-8) 0; }
+  .h-feat__intro { grid-template-columns: minmax(0, 1fr); }
+  .h-feat__phases {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-6);
+    padding: 0 0 0 var(--s-6);
+    margin-top: var(--s-8);
+  }
+  .h-feat__phases::before, .h-feat__phases::after { top: 0; bottom: 0; left: 5px; right: auto; width: 2px; height: auto; }
+  .h-feat__phases::after { transform: scaleY(calc(var(--p) * 0.86 + 0.004)); transform-origin: top; }
+  .h-feat__phase::before { top: 4px; left: calc(var(--s-6) * -1); }
+
+  .h-work__row {
+    grid-template-columns: minmax(0, 1fr) 2rem;
+    grid-template-areas:
+      'thumb thumb'
+      'title go'
+      'body body'
+      'meta meta';
+  }
+  .h-work__thumb {
+    grid-area: thumb;
+    display: block;
+    margin-bottom: var(--s-4);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .h-work__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+}

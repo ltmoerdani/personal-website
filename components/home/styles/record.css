@@ -1,0 +1,95 @@
+/* ── Record: a real ledger. Tables are allowed here and nowhere else.
+   Uses only tokens from tokens.css. See docs/design/landing-redesign.md */
+
+.h-record {
+  position: relative;
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  color: var(--text);
+}
+.h-record--recognition { margin-top: var(--s-8); }
+.h-record--credentials { margin-top: var(--s-7); }
+
+.h-record__caption {
+  caption-side: top;
+  text-align: left;
+  padding-bottom: var(--s-4);
+  font-family: var(--f-display);
+  font-size: var(--t-xl);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+/* header stays in the DOM for screen readers, invisible on screen */
+.h-record__head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.h-record th,
+.h-record td {
+  padding: var(--s-4) var(--s-4) var(--s-4) 0;
+  vertical-align: baseline;
+  text-align: left;
+  font-weight: 400;
+}
+
+.h-record tbody tr {
+  border-top: 1px solid var(--line);
+}
+.h-record tbody tr:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.h-record__year {
+  width: 6ch;
+  color: var(--text-muted);
+}
+
+.h-record .h-record__name {
+  font-weight: 600;
+  font-size: var(--t-md);
+}
+
+.h-record__note {
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+}
+
+@media (hover: hover) {
+  .h-record tbody tr {
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .h-record tbody tr:hover {
+    background: var(--surface);
+  }
+}
+
+/* small screens: each row becomes a stacked block, no horizontal scroll */
+@media (max-width: 639px) {
+  .h-record tr,
+  .h-record th,
+  .h-record td {
+    display: block;
+    width: auto;
+  }
+  .h-record tbody tr {
+    padding: var(--s-3) 0 var(--s-4);
+  }
+  .h-record th,
+  .h-record td {
+    padding: var(--s-2) 0 0;
+  }
+  .h-record__year {
+    width: auto;
+  }
+  .h-record .h-record__note {
+    padding-top: 0;
+  }
+}

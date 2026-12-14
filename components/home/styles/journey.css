@@ -1,0 +1,67 @@
+.h-journey__lead { margin-top: var(--s-5); }
+
+.h-journey__year { margin-top: var(--s-9); }
+.h-journey__sticky {
+  position: sticky;
+  top: 30vh;
+  display: flex;
+  flex-direction: column;
+}
+.h-journey__num {
+  font-family: var(--f-display);
+  font-size: clamp(4.5rem, 9vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variation-settings: 'opsz' 72;
+  color: var(--ink-text);
+  animation: h-tick var(--dur) var(--ease-out) both;
+}
+.h-journey__to {
+  margin-top: var(--s-3);
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: var(--t-xl);
+  color: var(--accent-on-ink);
+  animation: h-tick var(--dur) var(--ease-out) 60ms both;
+}
+@keyframes h-tick { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.h-journey__list {
+  list-style: none;
+  margin-top: var(--s-9);
+  border-top: 1px solid var(--ink-line);
+}
+.h-journey__item {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  grid-template-areas: 'when role' 'when text';
+  column-gap: var(--s-6);
+  row-gap: var(--s-2);
+  padding: var(--s-6) 0;
+  border-bottom: 1px solid var(--ink-line);
+  color: var(--ink-muted);
+  transition: color var(--dur) var(--ease-out);
+}
+.h-journey__when { grid-area: when; font-size: var(--t-sm); padding-top: 0.35em; }
+.h-journey__role {
+  grid-area: role;
+  font-family: var(--f-display);
+  font-size: var(--t-xl);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.h-journey__org { display: block; font-family: var(--f-text); font-size: var(--t-sm); margin-top: var(--s-1); }
+.h-journey__text { grid-area: text; max-width: 56ch; font-size: var(--t-sm); line-height: 1.5; }
+
+.h-journey__item.is-active { color: var(--ink-text); }
+.h-journey__item.is-active .h-journey__when { color: var(--accent-on-ink); }
+.h-journey__item.is-active .h-journey__org,
+.h-journey__item.is-active .h-journey__text { color: var(--ink-muted); }
+.h-journey__item .h-journey__org, .h-journey__item .h-journey__text { color: inherit; }
+
+@media (max-width: 899px) {
+  .h-journey__year { display: none; }
+  .h-journey__list { margin-top: var(--s-7); }
+  .h-journey__item { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'when' 'role' 'text'; }
+  .h-journey__when { padding-top: 0; }
+}

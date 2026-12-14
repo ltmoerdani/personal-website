@@ -1,0 +1,38 @@
+.h-method { background: var(--surface); }
+
+.h-method__list {
+  margin-top: var(--s-9);
+  display: grid;
+  gap: var(--s-9);
+}
+.h-method__item {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--s-6) var(--s-7);
+  align-items: start;
+}
+.h-method__title {
+  font-family: var(--f-display);
+  font-size: var(--t-2xl);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  font-variation-settings: 'opsz' 48;
+}
+/* vary the rhythm: the middle rule carries the story, so it is set larger */
+.h-method__item--sequence .h-method__title { font-size: clamp(2.25rem, 4vw, 3.5rem); font-style: italic; }
+.h-method__text p { color: var(--text-muted); max-width: 52ch; }
+
+.h-method__edit {
+  font-family: var(--f-display);
+  font-size: var(--t-xl);
+  line-height: 1.3;
+  margin-bottom: var(--s-4);
+  color: var(--text);
+}
+.h-method__edit .h-red { white-space: normal; }
+.h-method__text .h-method__edit { color: var(--text); }
+
+@media (max-width: 899px) {
+  .h-method__list { gap: var(--s-8); margin-top: var(--s-8); }
+  .h-method__item { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+}

@@ -1,0 +1,136 @@
+'use client';
+
+import './styles/journey.css';
+import { useEffect, useRef, useState } from 'react';
+import { useLocale } from 'next-intl';
+import { T } from '@/components/T';
+
+type Entry = {
+  from: string;
+  to: string | null; // null = ongoing
+  roleEn: string;
+  roleId: string;
+  org: string;
+  en: string;
+  id: string;
+};
+
+const entries: Entry[] = [
+  {
+    from: '2024', to: null, roleEn: 'Fractional CPO', roleId: 'Fractional CPO', org: 'Pro Archery',
+    en: 'Not advising from a deck. Making product decisions that move revenue.',
+    id: 'Bukan memberi saran dari deck. Mengambil keputusan produk yang menggerakkan revenue.',
+  },
+  {
+    from: '2021', to: null, roleEn: 'Co-founder', roleId: 'Co-founder', org: 'Reka Cipta Digital',
+    en: 'A remote-first agency built on one rule: name the problem in a sentence, then build the smallest thing that proves or kills the assumption.',
+    id: 'Agensi remote-first dengan satu aturan: sebutkan masalahnya dalam satu kalimat, lalu bangun hal terkecil yang membuktikan atau mematikan asumsinya.',
+  },
+  {
+    from: '2020', to: '2021', roleEn: 'Head of Product', roleId: 'Head of Product', org: 'Plaza Digital Solusi',
+    en: '40% jump in product adoption; build cycles halved. Less a strategy than a series of small bets that mostly held.',
+    id: 'Adopsi produk naik 40%; siklus build terpangkas separuh. Bukan strategi besar, serangkaian taruhan kecil yang kebanyakan bertahan.',
+  },
+  {
+    from: '2018', to: '2020', roleEn: 'Product Manager', roleId: 'Product Manager', org: 'Plaza Digital Solusi',
+    en: 'MyHalalTrip and Pesantren Go Digital (with Telkom Indonesia). Users ranged from daily-app fluent to first-time smartphone. +35% active users.',
+    id: 'MyHalalTrip dan Pesantren Go Digital (bersama Telkom Indonesia). Pengguna dari yang fasih aplikasi sampai pertama kali pegang smartphone. Pengguna aktif +35%.',
+  },
+  {
+    from: '2015', to: '2018', roleEn: 'Project Manager', roleId: 'Project Manager', org: 'Trimedia Global Kreasi',
+    en: "What this period quietly built became RCD’s operating model: small teams, clear ownership, no ambiguity about what done looks like.",
+    id: 'Periode ini diam-diam jadi fondasi cara kerja RCD: tim kecil, kepemilikan jelas, semua paham apa artinya selesai.',
+  },
+  {
+    from: '2014', to: '2015', roleEn: 'Founder', roleId: 'Founder', org: 'Photomobs',
+    en: "Learned more about product-market fit from what didn’t sell than from what did.",
+    id: 'Lebih banyak belajar product-market fit dari produk yang nggak laku ketimbang yang laku.',
+  },
+  {
+    from: '2009', to: '2011', roleEn: 'Database Engineer', roleId: 'Database Engineer', org: 'McDermott International',
+    en: 'Offshore engineering, Batam and Thailand. Where the habit of thinking in systems started.',
+    id: 'Offshore engineering, Batam dan Thailand. Dari sinilah kebiasaan berpikir sistemik bermula.',
+  },
+  {
+    from: '2007', to: '2009', roleEn: 'Web Designer and Instructor', roleId: 'Web Designer dan Instruktur', org: 'Batavianet / BINUS Center',
+    en: "First lesson worth keeping: explaining technical work clearly to people who aren’t technical is its own skill.",
+    id: 'Pelajaran pertama yang sampai sekarang saya pegang: menjelaskan hal teknis dengan jelas ke orang non-teknis itu keahlian tersendiri.',
+  },
+];
+
+export function Journey() {
+  const locale = useLocale();
+  const [active, setActive] = useState(0);
+  const items = useRef<(HTMLLIElement | null)[]>([]);
+
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (obs) => {
+        obs.forEach((o) => {
+          if (o.isIntersecting) setActive(Number((o.target as HTMLElement).dataset.i));
+        });
+      },
+      { rootMargin: '-40% 0px -55% 0px' },
+    );
+    items.current.forEach((el) => el && io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  const now = locale === 'id' ? 'sekarang' : 'now';
+  const a = entries[active];
+
+  return (
+    <section id="timeline" className="h-section on-ink h-journey" aria-labelledby="timeline-title">
+      <div className="h-frame">
+        <aside className="h-margin">
+          <p className="h-note">2007 – 2026</p>
+        </aside>
+        <div className="h-body">
+          <h2 id="timeline-title" className="h-title">
+            <T en="Twenty years, one pattern" id="Dua puluh tahun, satu pola" />
+          </h2>
+          <p className="h-lead h-journey__lead">
+            <T
+              en="Enough time to watch the same failure repeat, and to learn which order things actually have to happen in."
+              id="Cukup lama untuk menyaksikan kegagalan yang sama berulang, dan belajar urutan yang sebenarnya harus terjadi."
+            />
+          </p>
+        </div>
+
+        <div className="h-margin h-journey__year" aria-hidden="true">
+          <div className="h-journey__sticky">
+            <span key={a.from} className="h-journey__num num">{a.from}</span>
+            <span key={`${a.from}-to`} className="h-journey__to num">
+              {locale === 'id' ? 's/d ' : 'to '}
+              {a.to ?? now}
+            </span>
+          </div>
+        </div>
+
+        <ol className="h-body h-journey__list" reversed>
+          {entries.map((e, i) => (
+            <li
+              key={e.from + e.org}
+              ref={(el) => {
+                items.current[i] = el;
+              }}
+              data-i={i}
+              className={`h-journey__item ${i === active ? 'is-active' : ''}`}
+            >
+              <p className="h-journey__when num">
+                {e.from}–{e.to ?? now}
+              </p>
+              <h3 className="h-journey__role">
+                <T en={e.roleEn} id={e.roleId} />
+                <span className="h-journey__org">{e.org}</span>
+              </h3>
+              <p className="h-journey__text">
+                <T en={e.en} id={e.id} />
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}

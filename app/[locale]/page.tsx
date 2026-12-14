@@ -1,15 +1,17 @@
 import { setRequestLocale } from 'next-intl/server';
-import { Nav } from '@/components/Nav';
-import { Hero } from '@/components/Hero';
-import { StatsMarquee } from '@/components/StatsMarquee';
-import { Positioning } from '@/components/Positioning';
-import { CaseStudies } from '@/components/CaseStudies';
-import { Approach } from '@/components/Approach';
-import { Timeline } from '@/components/Timeline';
-import { Rating } from '@/components/Rating';
-import { Testimonials } from '@/components/Testimonials';
-import { Credentials } from '@/components/Credentials';
-import { Contact } from '@/components/Contact';
+import '@/components/home/styles/tokens.css';
+import { display, text } from '@/components/home/fonts';
+import { HomeNav } from '@/components/home/HomeNav';
+import { Hero } from '@/components/home/Hero';
+import { Ledger } from '@/components/home/Ledger';
+import { Practice } from '@/components/home/Practice';
+import { Work } from '@/components/home/Work';
+import { Method } from '@/components/home/Method';
+import { Journey } from '@/components/home/Journey';
+import { Proof } from '@/components/home/Proof';
+import { Record } from '@/components/home/Record';
+import { Closing } from '@/components/home/Closing';
+import { siteBaseUrl } from '@/i18n/config';
 
 export default async function HomePage({
   params,
@@ -19,22 +21,45 @@ export default async function HomePage({
   const { locale } = await params;
   setRequestLocale(locale);
 
+  const person = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Laksmana Tri Moerdani',
+    alternateName: 'Oci Moerdani',
+    jobTitle: 'Fractional CPO',
+    url: `${siteBaseUrl}/${locale}`,
+    image: `${siteBaseUrl}/profile.png`,
+    email: 'mailto:hello@ltmoerdani.com',
+    address: { '@type': 'PostalAddress', addressLocality: 'Jakarta', addressCountry: 'ID' },
+    worksFor: { '@type': 'Organization', name: 'Reka Cipta Digital' },
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: 'Institut Teknologi Bandung' },
+      { '@type': 'CollegeOrUniversity', name: 'BINUS University' },
+    ],
+    sameAs: ['https://www.linkedin.com/in/ltmoerdani'],
+  };
+
   return (
-    <>
-      <div id="ltm-grain" aria-hidden />
-      <Nav />
-      <main>
+    <div className={`home ${display.variable} ${text.variable}`}>
+      <a href="#main" className="h-skip">
+        {locale === 'id' ? 'Langsung ke konten' : 'Skip to content'}
+      </a>
+      <HomeNav />
+      <main id="main">
         <Hero />
-        <StatsMarquee />
-        <Positioning />
-        <CaseStudies />
-        <Approach />
-        <Timeline />
-        <Rating />
-        <Testimonials />
-        <Credentials />
-        <Contact />
+        <Ledger />
+        <Practice />
+        <Work />
+        <Method />
+        <Journey />
+        <Proof />
+        <Record />
       </main>
-    </>
+      <Closing />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+      />
+    </div>
   );
 }
