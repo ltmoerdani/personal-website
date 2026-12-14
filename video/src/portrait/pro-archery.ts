@@ -1,18 +1,24 @@
 import type { CamKey } from '../lib/Camera';
 
-// Portrait cut for the pro-archery exhibit (12 s, 360 frames). Scene timings from src/exhibits/ProArchery.tsx:
-// rows 30-106, footer count 30-120, slide to POS 150-172, clicks 196/222/246, cart total 199-260,
-// redline circle 286-304, note 296+.
-export const background = '#000';
+// Portrait cut for the pro-archery exhibit (12 s, 360 frames). Scene timings from
+// src/exhibits/ProArchery.tsx: inventory holds 0-150; the Easton row flips Draft ->
+// Publish at 128-136; slide to POS 150-164; clicks into the cart at 166/186, qty plus
+// at 204; GRAND TOTAL counts up from 166 and settles at 230 (holds to 346); pencil
+// circle 236-256, note from 246; return to inventory 346-358; loop fade 350-360.
+// Scene coords are canvas px = app px * 1.111.
+export const background = '#FFFFFF';
 export const keys: CamKey[] = [
-  [0, 1108, 625, 1.8], // inventory rows: product names + status pills
-  [60, 1108, 625, 1.8],
-  [80, 528, 625, 1.8], // footer count "Showing 1 to 5 of 709"
-  [140, 528, 625, 1.8],
-  [160, 532, 590, 1.8], // POS product cards being clicked
-  [262, 532, 590, 1.8],
-  [282, 1208, 560, 1.38], // cart amounts + GRAND TOTAL + circle + note (scene right edge)
-  [332, 1208, 560, 1.38],
-  [352, 1108, 625, 1.8], // back to frame-0 framing
-  [360, 1108, 625, 1.8],
+  [0, 842, 440, 1.7], // inventory rows: SKU through status (scene x 524-1160)
+  [56, 842, 440, 1.7],
+  [74, 720, 610, 1.8], // the Easton Draft row about to flip (SKU, name, status)
+  [120, 720, 610, 1.8],
+  [132, 720, 610, 1.8], // hold through the flip and status change
+  [150, 460, 500, 1.72], // slide lands; POS left panel (branch, scanner, products)
+  [186, 460, 500, 1.72],
+  [198, 520, 560, 1.7], // products clicked into the cart
+  [214, 520, 560, 1.7],
+  [226, 1200, 800, 1.38], // count-up settles; note + GRAND TOTAL label/amount + circle inside
+  [346, 1200, 800, 1.38],
+  [356, 842, 440, 1.7], // back to the frame-0 framing
+  [360, 842, 440, 1.7],
 ];

@@ -205,8 +205,8 @@ function useEntries(): Entry[] {
         letter: 'D',
         captionEn: 'More models in the same Copilot Chat picker, with usage in the status bar.',
         captionId: 'Lebih banyak model di pemilih Copilot Chat yang sama, dengan pemakaian di status bar.',
-        altEn: 'VS Code with Copilot Chat: a model is picked from the extended list and the usage meter ticks up.',
-        altId: 'VS Code dengan Copilot Chat: model dipilih dari daftar tambahan dan meter pemakaian naik.',
+        altEn: 'VS Code with Copilot Chat: a model is picked from the extended list, a prompt is sent and answered, and the usage meter ticks up.',
+        altId: 'VS Code dengan Copilot Chat: model dipilih dari daftar tambahan, prompt dikirim dan dijawab, lalu meter pemakaian naik.',
       },
     },
     {

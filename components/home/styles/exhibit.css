@@ -9,7 +9,18 @@
   overflow: hidden;
 }
 .h-exhibit.on-ink .h-exhibit__stage { background: var(--ink-raised); outline-color: var(--ink-line); }
+/* Poster layer sits under the video so it shows until playback starts. */
+.h-exhibit__stage picture,
+.h-exhibit__stage img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.h-exhibit__stage img { object-fit: cover; }
 .h-exhibit video {
+  position: relative;
   display: block;
   width: 100%;
   height: 100%;

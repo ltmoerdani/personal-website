@@ -96,8 +96,8 @@ belongs to this site; the UI keeps each product's own brand.
 | A | Pro Archery | `RCD/proarchery/Inventory/frontend` inventory + POS | inventory had to hold before the till could sell |
 | B | MyArchery | `RCD/scoring-app` keypad + myarchery.id live score | the line to the leaderboard in seconds |
 | C | CampaignForge | `Startup/campaign-forge` generator | one brief, a whole campaign |
-| D | OpenCode | `Startup/opencode-copilot-chat` model picker + status bar | same chat, more models, visible cost |
-| E | Blazz | `Startup/blazz_next` inbox + AI approvals | the AI drafts, a person approves |
+| D | OpenCode | `Startup/opencode-copilot-chat` model picker + status bar | same chat, more models, usage in the status bar (tokens and plan percentages) |
+| E | Blazz | `Startup/blazz_next` inbox + AI suggestion popover | the AI suggests a reply, a person sends it |
 
 **Rules.** Fictional data only (the live leaderboard shows real athletes, some are students).
 Caption says "Rebuilt from the production UI, sample data." No device bezels (none of the
@@ -108,7 +108,7 @@ preload="none" poster>`, plays only while 40% visible, poster-only under reduced
 **Pipeline.** `video/` is a standalone Remotion 4.0.549 project (own package.json, excluded
 from the app tsconfig), as in Zertifico's `docs/marketing/*/remotion`. Shared vocabulary in
 `video/src/lib` (motion helpers, Redline marks, cursor), rules in `video/EXHIBIT-BRIEF.md`.
-`cd video && npm run render` writes `public/exhibits/<id>.{mp4,jpg}` at 1280x800 (H.264 only: VP9 came out larger; ~1.3 MB for all five, lazy-loaded).
+`cd video && npm run render` writes `public/exhibits/<id>.{mp4,jpg}` at 1280x800 (H.264 only: VP9 came out larger; 4.0 MB for all ten clips and their posters after the round-3 render, lazy-loaded).
 Licence: Remotion is free for individuals and companies of up to 3 people; check headcount
 (contractors count from v5) before RCD uses it commercially.
 
@@ -135,3 +135,52 @@ cuts the story. Each exhibit therefore also renders a 1080x1350 (4:5) portrait c
 zooms 1.35 to 2.0x and pans to where the action is (paths in `video/src/portrait/<id>.ts`,
 rules in `video/PORTRAIT-BRIEF.md`). `<Exhibit>` serves it with `<source media="(max-width:
 599px)">` and swaps the poster on phones.
+
+## Exhibits (round 3, 14 Dec 2026): from plausible to the real screen
+
+**Diagnosis.** Round 2 took the colours from the repos but invented layout, shell, icons and
+copy. The clips read as mock-ups. Round 3 rebuilds each screen from the product's own source
+and checks it side by side against a screenshot of the real running app.
+
+**Shared tools.** Two additions in `video/src/lib`. `AppFrame.tsx` lays the UI out at a real
+viewport (1280x800 by default; Pro Archery at 1440x900) and scales it to the 1600x1000 canvas,
+so px values from the source are used as written: `p-4` is 16, `text-sm` is 14/20, `rounded-lg`
+is the project's `--radius`. `Icon.tsx` renders each product's icon SVG verbatim (lucide paths,
+Blazz's custom nav marks, VS Code codicons and seti glyphs) instead of look-alike shapes. Redline
+marks, the cursor and the portrait camera stay in canvas px (`toCanvas(appPx)`).
+
+**Nothing invented.** Real shell, and every nav item in its real order, label and icon. Real
+icon library SVGs, copied from the product's `node_modules`. Real copy strings from the code or
+the i18n file, in the language the product shows by default. Real components only: if the app has
+no panel, the exhibit has none. Real logo assets copied into `video/public/<id>/` and loaded with
+`staticFile`. Data stays fictional (names, phones, prices of a customer); structure and catalogue
+are real.
+
+**Ground truth per product.** Each product was run from a disposable scratch copy with mocked
+or fixture APIs (never credentials or a production database), then captured with Playwright and
+measured for computed styles.
+
+| Exhibit | Product | What was rebuilt, and from where |
+|---|---|---|
+| A | Pro Archery | Real admin app, 1440x900 light theme (the round-2 clips copied a static HTML prototype that the app never renders). Inventory list (`inventory-v2`) and POS at the app's own Tailwind sizes, `globals.css` tokens, lucide 0.358.0, the app's logo and product placeholder. |
+| B | MyArchery | Vite scoring app at 390x844 (working-tree keypad colours), then the deployed myarchery.id live leaderboard table at 1280x800. Copy in Indonesian as the app shows it. |
+| C | CampaignForge | Form, generating view and results: consistency bar and output tabs, emerald `#10b981` on `#0a0a0a` from the shipped app, not the blue v4 prototype. |
+| D | OpenCode | Real VS Code Dark Modern metrics; codicon and seti icon fonts copied from the VS Code bundle; model-picker rows formatted by the extension's own `formatModelName()`, with its hover card. Status bar reads usage as token counts and plan percentages (session, weekly, monthly); no dollar cost. |
+| E | Blazz | Populated inbox and the composer's AI suggestion popover, in Indonesian. The approve/reject card and the contact panel from round 2 were round-2 inventions and are gone: the inbox has no such card (the approval queue is a separate page). |
+
+**Verification.** Different from round 2 too. Every clip is compared against the reference
+screenshot by stacking stills above it (`video`'s compare loop) and read by eye; shell, spacing,
+type, icons and colour must be indistinguishable, leaving only the fictional data, the animation
+state and the pencil marks as allowed differences. Loop endpoints must be identical. Pencil marks
+are checked at the frame where they are fully drawn for four conditions: fully inside the canvas,
+no clipping, no crossing the glyphs they mark, and no note over product text. Procedure in
+`video/REDLINE-FIT.md`; portrait cuts are checked at the same frames, in the camera's 1080x1350
+viewport.
+
+**Rules.** The round-2 rules hold: fictional data, the "Rebuilt from the production UI, sample
+data." caption, video with `preload="none"` and a poster, plays only while 40% visible, the pause
+control. Full procedure in `video/PRECISION-BRIEF.md`.
+
+**File size.** The lazy-loading setup is unchanged (`preload="none"`, poster, plays while visible).
+After the round-3 render, `public/exhibits` holds 20 files (ten clips, `-m` portrait cuts, plus
+posters) at 4.0 MB (`du -sh`: 4.0M).

@@ -47,8 +47,7 @@ export function Exhibit({
     if (!v) return;
     // React may not serialise `muted` on the server; iOS autoplay needs it set.
     v.muted = true;
-    // Phones get the portrait cut (camera-framed, readable); swap its poster too.
-    if (window.matchMedia(PHONE).matches) v.poster = `/exhibits/${id}-m.jpg`;
+
     reduced.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced.current) userPaused.current = true;
     const io = new IntersectionObserver(
@@ -84,13 +83,18 @@ export function Exhibit({
   return (
     <figure className={`h-exhibit ${onInk ? 'on-ink' : ''}`}>
       <div className="h-exhibit__stage">
+        {/* Poster as <img> with a media-scoped <source>: only the selected cut is
+            ever fetched, on any screen, before the video loads (preload="none"). */}
+        <picture>
+          <source media={PHONE} srcSet={`/exhibits/${id}-m.jpg`} />
+          <img src={`/exhibits/${id}.jpg`} alt="" width={1280} height={800} />
+        </picture>
         <video
           ref={video}
           muted
           loop
           playsInline
           preload="none"
-          poster={`/exhibits/${id}.jpg`}
           width={1280}
           height={800}
           aria-label={en ? altEn : altId}
