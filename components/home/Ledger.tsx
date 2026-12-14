@@ -68,8 +68,7 @@ export function Ledger() {
 
   const figures: Figure[] = [
     { value: 20, en: 'years in digital work', id: 'tahun di dunia digital' },
-    { value: 12000, suffix: '+', en: 'SKUs under management at Pro Archery', id: 'SKU dikelola di Pro Archery' },
-    { value: 10, prefix: 'Rp', suffix: 'M+', en: 'monthly transactions at Pro Archery', id: 'transaksi bulanan di Pro Archery' },
+    { value: 700, suffix: '+', en: 'products in the Pro Archery live catalogue', id: 'produk di katalog live Pro Archery' },
     { value: 8000, suffix: '+', en: 'active users on MyArchery.id', id: 'pengguna aktif di MyArchery.id' },
     { value: installs, en: 'installs of OpenCode for Copilot Chat, rated 5.0', id: 'instalasi OpenCode for Copilot Chat, rating 5.0' },
     { value: 3, en: 'continents of clients', id: 'benua klien' },

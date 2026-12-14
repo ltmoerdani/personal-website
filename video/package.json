@@ -1,0 +1,23 @@
+{
+  "name": "ltmoerdani-exhibits",
+  "private": true,
+  "description": "Remotion source for the homepage exhibit loops. Renders MP4/WebM + posters into ../public/exhibits. Kept separate so the Next.js app gains no dependencies.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "node render.mjs",
+    "render:one": "node render.mjs --only",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "@remotion/transitions": "4.0.549",
+    "remotion": "4.0.549",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}

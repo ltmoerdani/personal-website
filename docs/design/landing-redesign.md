@@ -58,4 +58,54 @@ No gradients, eyebrows, middot pill rows, thick left borders, decorative 01/02/0
 
 ## Facts to preserve
 
-All facts in the old components are carried over unchanged (12,000+ SKUs, Rp10M+ monthly transactions, 8,000+ MyArchery users, live OpenCode installs via `/api/installs`, 3 continents, 20 years, 5.0 rating, the timeline roles and dates, awards, credentials, email, LinkedIn). MyArchery is 8,000+ everywhere (owner decision, 14 Dec 2026).
+All facts in the old components are carried over unchanged (8,000+ MyArchery users, live OpenCode installs via `/api/installs`, 3 continents, 20 years, 5.0 rating, the timeline roles and dates, awards, credentials, email, LinkedIn). MyArchery is 8,000+ everywhere (owner decision, 14 Dec 2026).
+
+## Exhibits (round 2, 14 Dec 2026)
+
+**Diagnosis.** Round 1 was typographically sound but almost all text: product evidence only
+appeared on mouse hover, and the Pro Archery panel was a timeline with no product in it. A
+spec without attachments.
+
+**Direction: Redline + Exhibits.** The work is shown as exhibits attached to the spec. Each
+exhibit is a short loop that rebuilds a real product screen from its source code (the
+Zertifico method), then the same blue pencil from the hero annotates it: one circle or
+underline, one short margin note in Newsreader italic. The pencil is the only thing that
+belongs to this site; the UI keeps each product's own brand.
+
+| Exhibit | Product | Rebuilt from | The point it makes |
+|---|---|---|---|
+| A | Pro Archery | `RCD/proarchery/Inventory/frontend` inventory + POS | inventory had to hold before the till could sell |
+| B | MyArchery | `RCD/scoring-app` keypad + myarchery.id live score | the line to the leaderboard in seconds |
+| C | CampaignForge | `Startup/campaign-forge` generator | one brief, a whole campaign |
+| D | OpenCode | `Startup/opencode-copilot-chat` model picker + status bar | same chat, more models, visible cost |
+| E | Blazz | `Startup/blazz_next` inbox + AI approvals | the AI drafts, a person approves |
+
+**Rules.** Fictional data only (the live leaderboard shows real athletes, some are students).
+Caption says "Rebuilt from the production UI, sample data." No device bezels (none of the
+reference sites use them). Video, not a JS player: `<video muted loop playsinline
+preload="none" poster>`, plays only while 40% visible, poster-only under reduced motion,
+44px pause control on every loop (WCAG 2.2.2).
+
+**Pipeline.** `video/` is a standalone Remotion 4.0.549 project (own package.json, excluded
+from the app tsconfig), as in Zertifico's `docs/marketing/*/remotion`. Shared vocabulary in
+`video/src/lib` (motion helpers, Redline marks, cursor), rules in `video/EXHIBIT-BRIEF.md`.
+`cd video && npm run render` writes `public/exhibits/<id>.{mp4,jpg}` at 1280x800 (H.264 only: VP9 came out larger; ~1.3 MB for all five, lazy-loaded).
+Licence: Remotion is free for individuals and companies of up to 3 people; check headcount
+(contractors count from v5) before RCD uses it commercially.
+
+**Research method (round 2).** The first round only read articles about reference sites.
+This round fetched the sites' own HTML and CSS (rauno.me, paco.me, emilkowal.ski,
+brianlovin.com, linear.app/method, stripe.com/sessions, joshwcomeau.com, frankchimero.com,
+craigmod.com, maggieappleton.com, stripe.press, vercel.com/blog, figma.com/blog,
+remotion.dev/showcase; read.cv refused) and captured every live product and local prototype
+with headless Chromium (Playwright). What carried over: raw UI with no bezel; looping clip
+as a captioned figure with a poster (frankchimero.com); a pause control on ambient motion
+(stripe.com/sessions); one hand-named animation per mark instead of a shared fade
+(joshwcomeau.com); a ~640px measure for running text.
+
+**Pro Archery facts (owner decision, 14 Dec 2026).** Rp10M+ monthly transactions removed (no data yet).
+12,000+ SKUs replaced by 700+ products in the live catalogue: `GET https://api.proarchery.id/public/inventory-products`
+returned `totalItems: 709` (published products, parent level) on 14 Dec 2026. A variant-level SKU count needs the
+production DB. Phase dates come from the repos' git history: inventory from Nov 2024, location transfers in 2025,
+public inventory API for the storefront Aug 2026, storefront in production as a trial since Sep 2026 (proarchery.id
+shows a "trial phase" banner; /shop is still "coming soon").

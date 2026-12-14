@@ -6,14 +6,16 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import { T } from '@/components/T';
 import { useInstallCount, formatInstalls } from '@/lib/useInstallCount';
+import { Exhibit } from './Exhibit';
 
 /* ── Featured: Pro Archery, four phases in order ─────────────────────── */
 
+// Dates from the Pro Archery repos' git history (Inventory, api-gateway, shops), Dec 2026.
 const phases = [
-  { en: 'Internal inventory', id: 'Inventori internal', whenEn: 'First', whenId: 'Pertama' },
-  { en: 'Multi-store transactions', id: 'Transaksi multi-toko', whenEn: 'Then', whenId: 'Lalu' },
-  { en: 'Warehouse-to-storefront UX', id: 'UX gudang ke etalase', whenEn: 'Then', whenId: 'Lalu' },
-  { en: 'Consumer platform', id: 'Platform konsumen', whenEn: 'September 2026', whenId: 'September 2026' },
+  { en: 'Internal inventory', id: 'Inventori internal', whenEn: 'November 2024', whenId: 'November 2024' },
+  { en: 'Multi-store transactions', id: 'Transaksi multi-toko', whenEn: '2025', whenId: '2025' },
+  { en: 'Warehouse-to-storefront UX', id: 'UX gudang ke etalase', whenEn: 'August 2026', whenId: 'Agustus 2026' },
+  { en: 'Consumer platform', id: 'Platform konsumen', whenEn: 'In trial since September 2026', whenId: 'Uji coba sejak September 2026' },
 ];
 
 /** 0 → 1 as the element travels from 85% to 35% of the viewport height. */
@@ -75,12 +77,8 @@ function Featured() {
             </p>
             <dl className="h-feat__stats">
               <div>
-                <dt><T en="SKUs under management" id="SKU dikelola" /></dt>
-                <dd className="num">12,000+</dd>
-              </div>
-              <div>
-                <dt><T en="Monthly transactions" id="Transaksi bulanan" /></dt>
-                <dd className="num">Rp10M+</dd>
+                <dt><T en="Products in the live catalogue" id="Produk di katalog live" /></dt>
+                <dd className="num">700+</dd>
               </div>
             </dl>
           </div>
@@ -108,6 +106,19 @@ function Featured() {
           </ol>
         </div>
 
+        <div className="h-body h-feat__exhibit">
+          <Exhibit
+            id="pro-archery"
+            letter="A"
+            onInk
+            focus="70% 50%"
+            captionEn="Inventory first, then the point of sale that depends on it."
+            captionId="Inventori dulu, lalu kasir yang bergantung padanya."
+            altEn="Pro Archery inventory table filling with products, then a cashier adding three items to a sale."
+            altId="Tabel inventori Pro Archery terisi produk, lalu kasir menambahkan tiga barang ke penjualan."
+          />
+        </div>
+
         <div className="h-body h-feat__more">
           <Link href="/case/pro-archery" className="h-btn">
             <T en="Read the Pro Archery case study" id="Baca studi kasus Pro Archery" />
@@ -131,6 +142,7 @@ type Entry = {
   href?: string;
   external?: boolean;
   img?: { src: string; w: number; h: number; altEn: string; altId: string; pos?: string };
+  exhibit?: { id: string; letter: string; captionEn: string; captionId: string; altEn: string; altId: string; focus?: string };
 };
 
 function useEntries(): Entry[] {
@@ -147,7 +159,15 @@ function useEntries(): Entry[] {
       metaEn: 'Sports platform, SaaS. 8,000+ active users.',
       metaId: 'Platform olahraga, SaaS. 8.000+ pengguna aktif.',
       href: '/case/myarchery',
-      img: { src: '/myarchery-hero-kids-archers.png', w: 2356, h: 1188, altEn: 'Young archers at a MyArchery event', altId: 'Pemanah muda di event MyArchery' },
+      exhibit: {
+        id: 'myarchery',
+        letter: 'B',
+        focus: '15% 50%',
+        captionEn: 'An end scored on the shooting line reaches the public leaderboard.',
+        captionId: 'Satu rambahan yang dicatat di garis tembak langsung sampai ke leaderboard publik.',
+        altEn: 'A phone scoring app entering six arrows, then the live leaderboard moving that archer up.',
+        altId: 'Aplikasi skoring di ponsel mencatat enam anak panah, lalu leaderboard live menaikkan peringkat pemanah itu.',
+      },
     },
     {
       key: 'campaignforge',
@@ -159,7 +179,15 @@ function useEntries(): Entry[] {
       metaEn: 'AI tool for affiliates, Next.js.',
       metaId: 'AI tool untuk affiliate, Next.js.',
       href: '/case/campaign-forge',
-      img: { src: '/campaignforge-landing.png', w: 2880, h: 1800, altEn: 'CampaignForge landing page', altId: 'Landing page CampaignForge', pos: '50% 0%' },
+      exhibit: {
+        id: 'campaignforge',
+        letter: 'C',
+        focus: '50% 40%',
+        captionEn: 'One brief in; ad copies, landing pages and emails out.',
+        captionId: 'Satu brief masuk; ad copy, landing page, dan email keluar.',
+        altEn: 'A product brief is typed and generated into five ad copies, five landing pages and three emails.',
+        altId: 'Brief produk diketik lalu dihasilkan menjadi lima ad copy, lima landing page, dan tiga email.',
+      },
     },
     {
       key: 'opencode',
@@ -175,7 +203,15 @@ function useEntries(): Entry[] {
       metaEn: `Open source dev tool. ${n} installs, rated 5.0.`,
       metaId: `Dev tool open source. ${n} instalasi, rating 5.0.`,
       href: '/case/opencode',
-      img: { src: '/opencode-chart.png', w: 2398, h: 988, altEn: 'OpenCode model cost chart', altId: 'Grafik biaya model OpenCode' },
+      exhibit: {
+        id: 'opencode',
+        letter: 'D',
+        focus: '100% 50%',
+        captionEn: 'More models in the same Copilot Chat picker, with usage in the status bar.',
+        captionId: 'Lebih banyak model di pemilih Copilot Chat yang sama, dengan pemakaian di status bar.',
+        altEn: 'VS Code with Copilot Chat: a model is picked from the extended list and the usage meter ticks up.',
+        altId: 'VS Code dengan Copilot Chat: model dipilih dari daftar tambahan dan meter pemakaian naik.',
+      },
     },
     {
       key: 'blazz',
@@ -186,6 +222,15 @@ function useEntries(): Entry[] {
         'SaaS WhatsApp untuk UKM Indonesia. Dibangun di tempat bisnis beneran terjadi: di dalam chat, bukan di slide deck.',
       metaEn: 'B2B SaaS on WhatsApp, for SMEs.',
       metaId: 'B2B SaaS di WhatsApp, untuk UKM.',
+      exhibit: {
+        id: 'blazz',
+        letter: 'E',
+        focus: '50% 50%',
+        captionEn: 'The AI drafts the reply; a person approves it before it is sent.',
+        captionId: 'AI menyusun balasan; manusia menyetujuinya sebelum terkirim.',
+        altEn: 'A WhatsApp inbox where an AI-drafted reply waits for approval, is approved and sent.',
+        altId: 'Inbox WhatsApp tempat balasan buatan AI menunggu persetujuan, lalu disetujui dan terkirim.',
+      },
     },
     {
       key: 'jaki',
@@ -291,7 +336,8 @@ function Row({ e, onEnter, onLeave }: { e: Entry; onEnter: () => void; onLeave: 
     </>
   );
 
-  const handlers = { onPointerEnter: onEnter, onPointerLeave: onLeave, onFocus: onEnter, onBlur: onLeave };
+  // Only rows with an image drive the hover preview; exhibit rows show their loop inline.
+  const handlers = e.img ? { onPointerEnter: onEnter, onPointerLeave: onLeave, onFocus: onEnter, onBlur: onLeave } : {};
 
   if (!e.href) {
     return <div className="h-work__row is-static">{inner}</div>;
@@ -352,6 +398,11 @@ export function Work() {
                   onEnter={() => setActive(e.key)}
                   onLeave={() => setActive((a) => (a === e.key ? null : a))}
                 />
+                {e.exhibit && (
+                  <div className="h-work__exhibit">
+                    <Exhibit {...e.exhibit} />
+                  </div>
+                )}
               </li>
             ))}
           </ul>

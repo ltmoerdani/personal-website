@@ -93,6 +93,7 @@
   letter-spacing: -0.01em;
 }
 
+.h-feat__exhibit { margin-top: var(--s-9); }
 .h-feat__more { margin-top: var(--s-8); }
 
 /* ── Index ─────────────────────────────────── */
@@ -129,6 +130,7 @@
   transition: transform var(--dur-fast) var(--ease-out);
 }
 .h-work__thumb { display: none; }
+.h-work__exhibit { padding-bottom: var(--s-7); }
 
 @media (hover: hover) {
   a.h-work__row:hover .h-work__title { transform: translateX(12px); }

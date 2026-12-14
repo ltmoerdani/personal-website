@@ -18,36 +18,36 @@ const phases = [
     titleEn: 'Internal inventory',
     titleId: 'Inventori internal',
     bodyEn:
-      '12,000+ SKUs. The foundation everything else depends on. Live since mid-2025.',
+      'Started November 2024: products, locations and stock movements. The record every later phase reads from.',
     bodyId:
-      '12.000+ SKU. Fondasi semua fase berikutnya. Live sejak pertengahan 2025.',
+      'Dimulai November 2024: produk, lokasi, dan pergerakan stok. Catatan yang dibaca semua fase sesudahnya.',
   },
   {
     num: '02',
     titleEn: 'Multi-store transactions',
     titleId: 'Transaksi multi-toko',
     bodyEn:
-      'Infrastructure handling Rp10M+ in monthly transactions across stores.',
+      'Stock transfers between locations through 2025, then a point of sale that knows which branch it is selling from.',
     bodyId:
-      'Infrastruktur yang menangani Rp10 juta+ transaksi per bulan lintas toko.',
+      'Transfer stok antarlokasi sepanjang 2025, lalu kasir yang tahu dari cabang mana ia menjual.',
   },
   {
     num: '03',
     titleEn: 'Warehouse-to-storefront UX',
     titleId: 'UX gudang-ke-etalase',
     bodyEn:
-      'The operational flow between what\u2019s in the warehouse and what the store can sell.',
+      'From August 2026, public inventory APIs, so the storefront only shows what the warehouse actually holds.',
     bodyId:
-      'Alur operasional antara stok di gudang dan yang bisa dijual di etalase.',
+      'Sejak Agustus 2026, API inventori publik, sehingga etalase hanya menampilkan yang benar-benar ada di gudang.',
   },
   {
     num: '04',
     titleEn: 'Consumer e-commerce platform',
     titleId: 'Platform e-commerce konsumen',
     bodyEn:
-      'What the business asked for first \u2014 shipping last, on purpose. Launches September 2026.',
+      'What the business asked for first \u2014 shipped last, on purpose. In production as a trial since September 2026; online checkout is not open yet.',
     bodyId:
-      'Ini yang pertama diminta bisnis, tapi sengaja saya rilis paling akhir. Meluncur September 2026.',
+      'Ini yang pertama diminta bisnis, tapi sengaja saya rilis paling akhir. Berjalan di production sebagai uji coba sejak September 2026; checkout online belum dibuka.',
     featured: true,
   },
 ];
@@ -79,19 +79,13 @@ export default function ProArcheryCase() {
             />
           </p>
           <CaseStatGrid accent="light">
-            <CaseStat accent="light" value="12,000+" labelEn="SKUs" labelId="SKU" />
-            <CaseStat
-              accent="light"
-              value="Rp10M+"
-              labelEn="Monthly transactions"
-              labelId="Transaksi / bulan"
-            />
+            <CaseStat accent="light" value="700+" labelEn="Products in the live catalogue" labelId="Produk di katalog live" />
             <CaseStat accent="light" value="4" labelEn="Phases" labelId="Fase" />
             <CaseStat
               accent="light"
               value="Sep 2026"
-              labelEn="Consumer launch"
-              labelId="Rilis konsumen"
+              labelEn="Consumer trial"
+              labelId="Uji coba konsumen"
             />
           </CaseStatGrid>
         </div>
