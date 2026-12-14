@@ -3,7 +3,7 @@ import { AbsoluteFill, Img, staticFile, useCurrentFrame } from 'remotion';
 import { loadFont as loadGeist } from '@remotion/google-fonts/Geist';
 import { AppFrame } from '../lib/AppFrame';
 import { INTER, MONO } from '../lib/fonts';
-import { t, s, countUp, rp, loopOut, W } from '../lib/motion';
+import { t, s, rp, loopOut, path } from '../lib/motion';
 import { Cursor } from '../lib/Cursor';
 import { Circle, Note, Underline, PENCIL } from '../lib/redline';
 import { Icon } from '../lib/Icon';
@@ -12,15 +12,61 @@ import { Icon } from '../lib/Icon';
  * PRO Archery admin (RCD/proarchery/Inventory/frontend), light theme, 1440x900.
  * Every value below comes from the app's own source: Tailwind classes resolved
  * through the project config, CSS tokens from app/globals.css, lucide 0.358.0
- * paths, the app's logo and product-placeholder files.
+ * paths, the app's logo; product photos are the catalogue's own shots.
  * Fonts: the app loads Inter, Geist and JetBrains Mono from public/fonts via
  * next/font/local. @remotion/google-fonts/Geist is installed here for the
  * breadcrumb's display face; Inter and JetBrains Mono come from src/lib/fonts
  * (same families). Geist is only used at 14px semibold in the crumb.
  */
 
-export const SECONDS = 12;
+export const SECONDS = 13;
 const TOTAL = s(SECONDS);
+
+/* ---------- Story timing (global frames, 30 fps) ----------
+ * Inventory: the cursor is already moving at frame 0, glides down the table
+ * (rows take the real hover tint), stops on the Active row's CloudUpload
+ * ("Set Publish"), the real "Publish to E-commerce" dialog opens, the cursor
+ * confirms, the dialog closes, the badge turns Active -> Publish after the
+ * refetch and the real toast "Product Published" drops in. Then the cursor
+ * goes to the header's "Open POS" (a Link to /dashboard/point-of-sale) and
+ * clicks it: that click is what takes the scene to the POS. */
+const UPLOAD_CLICK = 62; // CloudUpload on the PSE row
+const DIALOG_IN = 66; // dialog opens (fade + zoom-in-95, ~200 ms)
+const CONFIRM_CLICK = 102; // "Publish to E-commerce"
+const DIALOG_OUT = 108; // closes after the request
+const PUBLISHED = 114; // refetch: badge + actions switch to Publish
+const POS_CLICK = 156; // header "Open POS"
+const CUT = 160; // inventory slides out, POS slides in
+const CUT_END = CUT + 5;
+// POS beat: two products clicked into the cart, quantity on the second upped once.
+const ADD_AT = [192, 212];
+const PLUS_AT = 230;
+const TOTAL_UP = 256; // GRAND TOTAL finishes counting up, then holds to the return
+
+/* Cursor, canvas px (app px x 1.111). One pointer for the whole clip. */
+const CURSOR_KEYS: [number, number, number][] = [
+  [0, 940, 500], // over row 3's product name: already in motion at frame 0
+  [18, 1010, 590],
+  [40, 1180, 690], // down to the PSE row
+  [56, 1401, 686], // onto CloudUpload ("Set Publish")
+  [72, 1401, 686],
+  [94, 940, 628], // to the dialog's "Publish to E-commerce"
+  [112, 940, 628],
+  [146, 1521, 38], // up to the header's "Open POS"
+  [CUT + 4, 1521, 38],
+  [186, 470, 640], // first product card
+  [194, 470, 640],
+  [206, 470, 762], // second product card
+  [214, 470, 762],
+  [226, 1382, 308], // qty plus on the second cart line (Recurve Bow Elite)
+  [236, 1382, 308],
+  [250, 1260, 900],
+];
+const CLICKS = [UPLOAD_CLICK, CONFIRM_CLICK, POS_CLICK, ...ADD_AT, PLUS_AT];
+const APPK = 1440 / 1600; // canvas px -> app px
+
+/** Button press: down over 3 frames, up over 5 (CSS :active). */
+const pressAt = (f: number, at: number) => t(f, at, at + 3) - t(f, at + 3, at + 8);
 
 /* ---------- Icons: verbatim lucide-react 0.358.0 inner markup ---------- */
 const I = {
@@ -152,10 +198,14 @@ const Ic: React.FC<{ n: IconName; size?: number; color?: string; sw?: number; st
   <Icon svg={I[n]} size={size} color={color} strokeWidth={sw} style={style} />
 );
 
-/* ---------- Product image placeholder (public/images/product-placeholder.png) ---------- */
-const Photo: React.FC<{ w: number; h: number; radius: number }> = ({ w, h, radius }) => (
+/* ---------- Product photo: the catalogue's own shots (landing-page public/assets/products),
+   the same files the storefront exhibit (A.2) uses, so both show the same stock. ---------- */
+const CROP = 800 / 520;
+const Photo: React.FC<{ w: number; h: number; radius: number; img: string }> = ({ w, h, radius, img }) => (
   <div style={{ width: w, height: h, borderRadius: radius, overflow: 'hidden', flexShrink: 0, border: `1px solid ${LINE}`, background: '#fff' }}>
-    <Img src={staticFile('pro-archery/product-placeholder.png')} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+    {/* The shots are 800x800 catalogue cards (logo band, title, product, footer); a thumbnail
+        this small shows only the product: crop to the square around it (y 210-730 of 800). */}
+    <Img src={staticFile(`pro-archery-shop/products/${img}`)} style={{ width: w * CROP, height: h * CROP, marginLeft: -(w * CROP - w) / 2, marginTop: -h * CROP * (210 / 800), display: 'block' }} />
   </div>
 );
 
@@ -248,7 +298,7 @@ const Sidebar: React.FC<{ active: string; open: string }> = ({ active, open }) =
 );
 
 /** dashboard-header.tsx: hidden lg:flex h-16 px-6, crumb left (Home › current), theme toggle + red "Open POS" h-9 right. */
-const TopBar: React.FC<{ crumb: string }> = ({ crumb }) => (
+const TopBar: React.FC<{ crumb: string; posHover?: number; posPress?: number }> = ({ crumb, posHover = 0, posPress = 0 }) => (
   <header style={{ position: 'absolute', left: 256, top: 0, width: 1184, height: 64, boxSizing: 'border-box', background: CARD, borderBottom: `1px solid ${LINE}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 24px', fontFamily: INTER }}>
     <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14, color: MUTED }}>
       <span>Home</span>
@@ -257,7 +307,8 @@ const TopBar: React.FC<{ crumb: string }> = ({ crumb }) => (
     </div>
     <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
       <Ic n="sun" size={16} color={FG} />
-      <div style={{ height: 36, boxSizing: 'border-box', borderRadius: 8, background: RED_CTA, color: '#FFFFFF', display: 'flex', alignItems: 'center', padding: '0 12px', gap: 6, fontSize: 14, fontWeight: 500 }}>
+      {/* hover:bg-primary-cta/90 */}
+      <div style={{ height: 36, boxSizing: 'border-box', borderRadius: 8, background: RED_CTA, opacity: 1 - 0.1 * posHover, transform: `scale(${1 - 0.03 * posPress})`, color: '#FFFFFF', display: 'flex', alignItems: 'center', padding: '0 12px', gap: 6, fontSize: 14, fontWeight: 500 }}>
         <Ic n="shopping_cart" size={12} color="#FFFFFF" />
         Open POS
       </div>
@@ -268,20 +319,25 @@ const TopBar: React.FC<{ crumb: string }> = ({ crumb }) => (
 /* ================= BEAT 1: Inventory Management (app/dashboard/inventory-v2) ================= */
 
 // The capture's 5 rows (the mock returned five), statuses exactly as captured.
+// Catalogue items that have their own photo in the repo; SKUs and statuses are sample data.
+// Row 5 (Easton X10, Active) is the one published here and bought in the storefront exhibit.
 const ROWS = [
-  { sku: ['HYT-RX7-', '001'], vendor: ['HOYT-', 'RX7-BLK'], name: 'Hoyt RX7 Ultra Compound Bow', variants: '3 variants', unit: 'PC', status: 'Publish' },
-  { sku: ['MTW-', 'V3X-002'], vendor: ['MATHEWS-', 'V3X33'], name: 'Mathews V3X 33 Compound Bow', variants: '2 variants', unit: 'PC', status: 'Publish' },
-  { sku: ['ESN-ACE-', '003'], vendor: ['EASTON-', 'ACE-350'], name: 'Easton ACE Carbon Arrows 350', variants: '', unit: 'SET', status: 'Draft' },
-  { sku: ['GWF-FLU-', '004'], vendor: ['-'], name: 'Gateway Flu-Flu Feathers 4"', variants: '', unit: 'PACK', status: 'Draft' },
-  { sku: ['PSE-EVO-', '005'], vendor: ['PSE-', 'EVOLVEX-', '33'], name: 'PSE Evolve X 33 Compound Bow', variants: '', unit: 'PC', status: 'Active' },
+  { sku: ['FVC-ONX-', 'R25'], vendor: ['FIVICS-', 'ONIX-25'], name: 'Fivics Onix Riser', variants: '3 variants', unit: 'PC', status: 'Publish', img: 'fivics-riser-onix.png' },
+  { sku: ['SBY-RCP-', 'G2-9'], vendor: ['SHIBUYA-', 'RCPG2'], name: 'Shibuya RC Pro G2 Recurve Sight 9"', variants: '2 variants', unit: 'PC', status: 'Publish', img: 'shibuya-rc-pro-g2-recurve-sight.png' },
+  { sku: ['BTR-ONK-', '451X'], vendor: ['BEITER-', 'ON451X'], name: 'Beiter Out Nock 4.5/1X', variants: '', unit: 'PACK', status: 'Draft', img: 'beiter-out-nock-4-5.png' },
+  { sku: ['TRU-BLD-', 'PFX'], vendor: ['-'], name: 'T.R.U. Ball Blade Pro Flex', variants: '', unit: 'PC', status: 'Draft', img: 'tru-ball-blade-pro-flex.png' },
+  { sku: ['ESN-X10-', '32'], vendor: ['EASTON-', 'X10-32'], name: 'Easton X10 Carbon Arrow 3.2mm', variants: '', unit: 'SET', status: 'Active', img: 'easton-x10-3-2mm.png' },
 ];
 
-const STATUS_ORDER = ['barcode', 'share', 'eye', 'publish', 'active', 'edit', 'trash'] as const;
+// inventory-v2-row.tsx render order per status.
 const ROW_ACTION = (status: string): IconName[] => {
   if (status === 'Publish') return ['barcode', 'share_2', 'eye', 'external_link', 'arrow_down_to_line', 'square_pen', 'trash_2'];
-  if (status === 'Active') return ['barcode', 'share_2', 'eye', 'cloud_upload', 'square_pen', 'trash_2'];
+  if (status === 'Active') return ['barcode', 'share_2', 'eye', 'external_link', 'cloud_upload', 'square_pen', 'trash_2'];
   return ['barcode', 'share_2', 'eye', 'sparkles', 'square_pen', 'trash_2'];
 };
+const PUB_ROW = 4; // PSE Evolve X 33: Active -> Publish
+const ROW_TOP = 290.5; // app px: first row's top edge
+const ROW_H = 73;
 
 const StatusBadge: React.FC<{ status: string }> = ({ status }) => {
   const b = BADGE[status];
@@ -293,11 +349,18 @@ const StatusBadge: React.FC<{ status: string }> = ({ status }) => {
 };
 
 const Inventory: React.FC<{ fi: number }> = ({ fi }) => {
-  const flipped = t(fi, 150, 162); // row 2 Draft → Publish ("inventory holds")
+  // Where the pointer is, in app px: drives the row hover tint and the button hover.
+  const cur = path(fi, CURSOR_KEYS);
+  const ax = cur.x * APPK + 3; // the arrow's tip sits ~3 px into the svg
+  const ay = cur.y * APPK + 3;
+  const dialogUp = fi >= DIALOG_IN - 2 && fi < DIALOG_OUT + 8;
+  const hoverRow = !dialogUp && ax > 280 && ax < 1418 ? Math.floor((ay - ROW_TOP) / ROW_H) : -1;
+  const published = fi >= PUBLISHED;
+  const posHover = t(fi, 140, 146) * (fi < CUT ? 1 : 0);
   return (
     <div style={{ position: 'absolute', inset: 0, background: BG, fontFamily: INTER, color: FG }}>
       <Sidebar active="Inventory" open="Products" />
-      <TopBar crumb="Inventory V2" />
+      <TopBar crumb="Inventory V2" posHover={posHover} posPress={pressAt(fi, POS_CLICK)} />
 
       {/* container mx-auto p-6 lg:p-8: content x 280–1418 (capture), y 88 start */}
       <div style={{ position: 'absolute', left: 280, top: 88, width: 1138 }}>
@@ -346,14 +409,15 @@ const Inventory: React.FC<{ fi: number }> = ({ fi }) => {
 
           {/* rows: px-4 py-3, border-b, 73 high; photo 48; text starts x 305.5 (card x 279.5 + 16 = 295.5 + 10) */}
           {ROWS.map((r, i) => {
-            const p = 1;
-            // Row 3 (Easton, Draft) flips Draft → Publish at 150 after the publish click.
-            const flip = i === 2 ? t(fi, 114, 124) : 0;
-            const status = i === 2 ? (fi >= 118 ? 'Publish' : 'Draft') : r.status;
+            // The PSE row (Active) turns Publish once the dialog is confirmed and the list refetches.
+            const flip = i === PUB_ROW ? t(fi, PUBLISHED - 4, PUBLISHED + 6) : 0;
+            const status = i === PUB_ROW && published ? 'Publish' : r.status;
+            // hover:bg-secondary/50 (#F2F2F2 at 50% on white)
+            const rowBg = hoverRow === i ? '#F8F8F8' : 'transparent';
             return (
-              <div key={r.sku.join('')} style={{ display: 'flex', alignItems: 'flex-start', height: 73, boxSizing: 'border-box', borderBottom: `1px solid ${LINE}`, padding: '0 16px', opacity: p, flexShrink: 0 }}>
+              <div key={r.sku.join('')} style={{ display: 'flex', alignItems: 'flex-start', height: 73, boxSizing: 'border-box', borderBottom: `1px solid ${LINE}`, padding: '0 16px', background: rowBg, flexShrink: 0 }}>
                 <div style={{ width: 79, flexShrink: 0, paddingTop: 12 }}>
-                  <Photo w={48} h={48} radius={8} />
+                  <Photo w={48} h={48} radius={8} img={r.img} />
                 </div>
                 {/* SKU: mono 14/20, wraps on the hyphen break, copy icon h-8 w-8 */}
                 <div style={{ width: 124, flexShrink: 0, paddingTop: 18, display: 'flex', alignItems: 'flex-start', gap: 6 }}>
@@ -392,17 +456,20 @@ const Inventory: React.FC<{ fi: number }> = ({ fi }) => {
                 <div style={{ width: 82, flexShrink: 0, paddingTop: 18, fontSize: 14, lineHeight: '20px', color: MUTED }}>{r.unit}</div>
                 {/* Status */}
                 <div style={{ flex: 1, paddingTop: 18 }}>
-                  <div style={{ opacity: i === 2 ? 1 - Math.sin(flip * Math.PI) * 0.75 : 1 }}>
+                  <div style={{ opacity: i === PUB_ROW ? 1 - Math.sin(flip * Math.PI) * 0.75 : 1 }}>
                     <StatusBadge status={status} />
                   </div>
                 </div>
                 {/* Actions: 6–7 buttons 30x30, gap 8, right at card right-16 */}
                 <div style={{ width: 358, flexShrink: 0, paddingTop: 18, display: 'flex', justifyContent: 'center', gap: 8 }}>
                   {ROW_ACTION(status).map((ic, k) => {
-                    const press = ic === 'cloud_upload' && i === 2 ? t(fi, 108, 112) : 0;
+                    // CloudUpload: hover:bg-green-50 hover:text-green-700, pressed while the dialog opens.
+                    const up = ic === 'cloud_upload' && i === PUB_ROW;
+                    const hov = up ? t(fi, 50, 56) * (1 - t(fi, DIALOG_IN, DIALOG_IN + 4)) : 0;
+                    const press = up ? pressAt(fi, UPLOAD_CLICK) : 0;
                     return (
-                      <div key={k} style={{ width: 30, height: 30, boxSizing: 'border-box', borderRadius: 6, background: press > 0.5 ? '#E6E6E6' : SEC, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}>
-                        <Ic n={ic} size={13} color={ic === 'cloud_upload' ? GREEN_INK : MUTED} />
+                      <div key={k} style={{ width: 30, height: 30, boxSizing: 'border-box', borderRadius: 6, background: hov > 0.5 ? '#F0FDF4' : SEC, transform: `scale(${1 - press * 0.06})`, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}>
+                        <Ic n={ic} size={13} color={ic === 'cloud_upload' ? (hov > 0.5 ? '#15803D' : GREEN_INK) : MUTED} />
                       </div>
                     );
                   })}
@@ -435,36 +502,100 @@ const Inventory: React.FC<{ fi: number }> = ({ fi }) => {
           </div>
         </div>
       </div>
+      <PublishDialog fi={fi} />
+      <PublishedToast fi={fi} />
+    </div>
+  );
+};
+
+/* publish-confirmation-modal.tsx in components/ui/dialog.tsx: overlay bg-black/80; content
+   max-w 480, grid gap-4, border, p-6, sm:rounded-lg, shadow-lg, centred; title text-xl semibold. */
+const PublishDialog: React.FC<{ fi: number }> = ({ fi }) => {
+  const open = t(fi, DIALOG_IN, DIALOG_IN + 6) * (1 - t(fi, DIALOG_OUT, DIALOG_OUT + 5));
+  if (open <= 0) return null;
+  const zoom = 0.95 + 0.05 * open;
+  const busy = fi >= CONFIRM_CLICK + 2; // "Publishing..." while the request runs
+  const btnHover = t(fi, 90, 94);
+  const press = pressAt(fi, CONFIRM_CLICK);
+  const p = ROWS[PUB_ROW];
+  const GREEN_BOX = { backgroundColor: 'hsl(142 76% 45% / 0.1)', border: '1px solid hsl(142 76% 45% / 0.2)', color: 'hsl(142 76% 35%)' };
+  return (
+    <>
+      <div style={{ position: 'absolute', inset: 0, background: `rgba(0,0,0,${0.8 * open})` }} />
+      <div style={{ position: 'absolute', left: 480, top: 300, width: 480, boxSizing: 'border-box', background: BG, border: `1px solid ${LINE}`, borderRadius: 8, padding: 24, boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)', display: 'flex', flexDirection: 'column', gap: 16, opacity: open, transform: `scale(${zoom})`, transformOrigin: '50% 50%', fontFamily: INTER }}>
+        <div style={{ position: 'absolute', right: 16, top: 16, opacity: 0.7 }}>
+          <Ic n="x" size={16} color={FG} />
+        </div>
+        <div style={{ fontSize: 20, lineHeight: '28px', fontWeight: 600, letterSpacing: '-0.015em', color: FG }}>Publish to E-commerce</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 12, background: SEC, borderRadius: 8 }}>
+          <Photo w={48} h={48} radius={8} img={p.img} />
+          <div style={{ flex: 1 }}>
+            <div style={{ fontSize: 14, lineHeight: '20px', fontWeight: 600, color: FG }}>{p.name}</div>
+            <div style={{ fontSize: 12, lineHeight: '16px', fontFamily: MONO, color: MUTED }}>{p.sku.join('')}</div>
+          </div>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, padding: 12, borderRadius: 8, fontSize: 14, lineHeight: 1.5, ...GREEN_BOX }}>
+          <Ic n="info" size={18} color="hsl(142 76% 35%)" style={{ marginTop: 2, flexShrink: 0 }} />
+          <div>
+            <strong>The product will appear in the e-commerce catalog.</strong>
+            <br />
+            The product is ready to be purchased by customers.
+          </div>
+        </div>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+          <div style={{ height: 40, boxSizing: 'border-box', padding: '0 16px', borderRadius: 6, background: SEC, color: FG, display: 'flex', alignItems: 'center', fontSize: 14, fontWeight: 500, opacity: busy ? 0.5 : 1 }}>Cancel</div>
+          <div style={{ height: 40, boxSizing: 'border-box', padding: '0 16px', borderRadius: 6, background: btnHover > 0.5 ? '#15803D' : '#16A34A', color: '#FFFFFF', display: 'flex', alignItems: 'center', gap: 4, fontSize: 14, fontWeight: 500, transform: `scale(${1 - press * 0.04})`, opacity: busy ? 0.5 : 1 }}>
+            {busy ? (
+              'Publishing...'
+            ) : (
+              <>
+                <Ic n="cloud_upload" size={16} color="#FFFFFF" />
+                Publish to E-commerce
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+/* components/ui/toast.tsx: viewport top-centre (p-4, md:max-w-[420px]); toast rounded-md
+   border p-6 pr-8 shadow-lg bg-background; title text-sm semibold, description text-sm opacity-90.
+   Copy from app/dashboard/inventory-v2/page.tsx handlePublish. */
+const PublishedToast: React.FC<{ fi: number }> = ({ fi }) => {
+  const inn = t(fi, PUBLISHED, PUBLISHED + 10);
+  if (inn <= 0) return null;
+  return (
+    <div style={{ position: 'absolute', left: 510, top: 16, width: 420, boxSizing: 'border-box', background: BG, border: `1px solid ${LINE}`, borderRadius: 6, padding: '24px 32px 24px 24px', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)', opacity: inn, transform: `translateY(${(1 - inn) * -24}px)`, fontFamily: INTER, color: FG }}>
+      <div style={{ fontSize: 14, lineHeight: '20px', fontWeight: 600 }}>Product Published</div>
+      <div style={{ fontSize: 14, lineHeight: '20px', opacity: 0.9 }}>
+        {ROWS[PUB_ROW].name} was published. Status: Publish — the product can now be purchased by customers.
+      </div>
     </div>
   );
 };
 
 /* ================= BEAT 2: Point of Sale (app/dashboard/point-of-sale) ================= */
 
+// Same catalogue and prices as the storefront exhibit (A.2); stock counts are sample data.
 const CATALOGUE = [
-  { name: 'Compound Bow Pro X', sku: 'CBP-X-001', price: 4500000, stock: 45, unit: 'PC', low: false },
-  { name: 'Recurve Bow Elite', sku: 'RBE-002', price: 2750000, stock: 8, unit: 'PC', low: true },
-  { name: 'Target Face Olympic', sku: 'TFO-003', price: 350000, stock: 25, unit: 'PC', low: false },
-  { name: 'Arm Guard Pro', sku: 'AGP-004', price: 175000, stock: 32, unit: 'PC', low: false },
-  { name: 'Bow String Premium', sku: 'BSP-005', price: 250000, stock: 40, unit: 'PC', low: false },
-  { name: 'Finger Tab Leather', sku: 'FTL-006', price: 125000, stock: 28, unit: 'PC', low: false },
-  { name: 'Beginner Archery Bundle Set', sku: 'BAB-007', price: 23000000, stock: 5, unit: 'PC', low: true },
-  { name: 'Pro Archery Accessories Pack', sku: 'PAA-008', price: 1500000, stock: 12, unit: 'PC', low: false },
+  { name: 'Easton X10 Carbon Arrow 3.2mm', sku: 'ESN-X10-32', price: 1250000, stock: 12, unit: 'SET', low: false, img: 'easton-x10-3-2mm.png' },
+  { name: 'Fivics Onix Riser', sku: 'FVC-ONX-R25', price: 3150000, stock: 6, unit: 'PC', low: true, img: 'fivics-riser-onix.png' },
+  { name: 'Shibuya RC Pro G2 Recurve Sight 9"', sku: 'SBY-RCP-G2-9', price: 2450000, stock: 3, unit: 'PC', low: true, img: 'shibuya-rc-pro-g2-recurve-sight.png' },
+  { name: 'Beiter Out Nock 4.5/1X', sku: 'BTR-ONK-451X', price: 85000, stock: 40, unit: 'PACK', low: false, img: 'beiter-out-nock-4-5.png' },
+  { name: 'T.R.U. Ball Blade Pro Flex', sku: 'TRU-BLD-PFX', price: 620000, stock: 18, unit: 'PC', low: false, img: 'tru-ball-blade-pro-flex.png' },
+  { name: 'Archon Spotting Scope F1', sku: 'ARC-SSC-F1', price: 4900000, stock: 9, unit: 'PC', low: false, img: 'archon-spotting-scope-f1.png' },
+  { name: 'Easton Avance Shaft 4mm', sku: 'ESN-AVC-4', price: 485000, stock: 4, unit: 'PC', low: true, img: 'easton-avance-shaft-4mm.png' },
+  { name: 'Fivics Bowset Onix', sku: 'FVC-BST-ONX', price: 1890000, stock: 15, unit: 'PC', low: false, img: 'fivics-bowset-onix.png' },
 ];
 
-// Story: two products clicked into the cart, quantity on the second upped once.
-const ADD_AT = [166, 186];
-const PLUS_AT = 204;
-// Flow timing (global frames). Slider moves 124-139, inventory holds until 150.
-const CUT = 150; // inventory slides out, POS slides in
-const CUT_END = 164;
-const TOTAL_UP = 230; // GRAND TOTAL finishes counting up, then holds to 346 (3.8 s)
 
 // pos-product-card list view: flex items-center gap-3 p-3; photo h-12 w-12; info flex-1;
 // price text-xs semibold shrink-0; stock indicator shrink-0 flex-col (Stock + unit).
 const POSProduct: React.FC<{ p: typeof CATALOGUE[number]; i: number; hit: number }> = ({ p, i, hit }) => (
   <div style={{ height: 74.5, boxSizing: 'border-box', borderRadius: 8, border: `1px solid ${p.low ? AMBER_EDGE : GREEN_EDGE}`, background: p.low ? AMBER_CARD : GREEN_CARD, display: 'flex', alignItems: 'center', gap: 12, padding: 12, transform: `scale(${1 - hit * 0.008})` }}>
-    <Photo w={48} h={48} radius={8} />
+    <Photo w={48} h={48} radius={8} img={p.img} />
     <div style={{ flex: 1, minWidth: 0 }}>
       <div style={{ fontSize: 12, fontWeight: 500, lineHeight: '16px', color: FG, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.name}</div>
       <div style={{ marginTop: 2, fontSize: 11, lineHeight: '14px', color: MUTED, whiteSpace: 'nowrap' }}>{p.sku}</div>
@@ -509,7 +640,7 @@ const PointOfSale: React.FC<{ f: number }> = ({ f }) => {
   const grand = f >= TOTAL_UP ? subtotal : shown;
   const clock = `14.${String(22 + Math.floor(f / 30)).padStart(2, '0')}.${String((f * 2) % 60).padStart(2, '0')}`;
   const emptyOp = 1 - t(f, ADD_AT[0], ADD_AT[0] + 8);
-  const hover = (i: number) => (i === 0 ? t(f, 22, 30) - t(f, 36, 40) : i === 1 ? t(f, 44, 52) - t(f, 58, 62) : 0);
+  const hover = (i: number) => (i < 2 ? pressAt(f, ADD_AT[i]) : 0);
 
   return (
     <div style={{ position: 'absolute', inset: 0, background: BG, fontFamily: INTER, color: FG }}>
@@ -652,29 +783,26 @@ const PointOfSale: React.FC<{ f: number }> = ({ f }) => {
 
 const ProArchery: React.FC = () => {
   const f = useCurrentFrame();
-  const slide = t(f, CUT, CUT_END);
+  // Clicking "Open POS" is a page navigation: the POS route fades in over the inventory.
+  const posIn = t(f, CUT, CUT_END);
   // The POS beat ends and the scene returns to the inventory's first frame.
-  const RETURN = TOTAL - 14; // 346 at 12 s
+  const RETURN = TOTAL - 14;
   const back = t(f, RETURN, RETURN + 12);
   // White base overlay: opaque at frame 0 and at the end, so the first and last frames match.
   const base = Math.max(loopOut(f, TOTAL, 10), t(f, 0, 8, 1, 0));
-  // Inventory time: normal until the return, then held at frame 1 (its opening state)
-  // so the final frame matches frame 0 exactly.
+  // Inventory time: normal until the return, then held at frame 1 (its opening state).
   const fi = f < RETURN ? f : 1;
-  const invX = f < RETURN ? -W * slide : 0;
-  const posX = f < RETURN ? W * (1 - slide) : 0;
-  const posOp = f < RETURN ? 1 : 1 - back;
-  const invOp = f < RETURN ? 1 : 1;
+  const posOp = f < RETURN ? posIn : 1 - back;
 
   return (
     <AbsoluteFill style={{ background: BG, overflow: 'hidden' }}>
-      <AbsoluteFill style={{ transform: `translateX(${invX}px)`, opacity: invOp }}>
+      <AbsoluteFill>
         <AppFrame width={1440} background="#FFFFFF" fontFamily={INTER} color="#000000">
           <Inventory fi={fi} />
         </AppFrame>
       </AbsoluteFill>
       {f >= CUT && (
-        <AbsoluteFill style={{ transform: `translateX(${posX}px)`, opacity: posOp }}>
+        <AbsoluteFill style={{ opacity: posOp }}>
           <AppFrame width={1440} background="#FFFFFF" fontFamily={INTER} color="#000000">
             <PointOfSale f={f} />
           </AppFrame>
@@ -686,18 +814,15 @@ const ProArchery: React.FC = () => {
           whole total reads as framed. Amount app x 1300.5-1422.5, y 747-760.5 ->
           canvas centre (1512.5, 837.5); w 150 / h 28 keeps the drawn overshoot (+14/+12)
           inside 1600 and leaves ~14 px of clearance from the digits. */}
-      {f < RETURN && <Circle x={1435} y={823} w={150} h={28} start={228} dur={16} color={PENCIL} />}
+      {f < RETURN && <Circle x={1435} y={823} w={150} h={28} start={TOTAL_UP - 2} dur={16} color={PENCIL} />}
       {/* Underline under "GRAND TOTAL" (app x 780-851 -> canvas 866.7-945.6, baseline ~canvas 845). */}
-      {f < RETURN && <Underline x={866} y={846} w={79} start={236} dur={12} color={PENCIL} />}
-      {/* Margin note in the empty cart region above the summary block (canvas 790/646 sits
-          left of the summary's left edge and ~60 px above the Subtotal line); it is fully
-          typed by frame ~240 and held to the loop return. */}
-      {f < RETURN && <Note x={818} y={644} text="phase one had to hold first" start={208} color={PENCIL} size={30} maxWidth={470} />}
+      {f < RETURN && <Underline x={866} y={846} w={79} start={TOTAL_UP + 6} dur={12} color={PENCIL} />}
+      {/* Margin note in the empty cart region above the summary block; typed in from
+          PLUS_AT and held to the loop return. */}
+      {f < RETURN && <Note x={818} y={644} text="phase one had to hold first" start={PLUS_AT + 4} color={PENCIL} size={30} maxWidth={470} />}
 
-      {/* Beat 1 cursor: moves to the Draft row's publish (bookmark) button at 116–124. */}
-      {f < CUT && <Cursor keys={[[24, 1490, 330], [98, 1490, 330], [110, 1490, 330]]} clicks={[108]} />}
-      {/* Beat 2 cursor: clicks two product cards, then the qty plus on the second line. */}
-      {f >= CUT && f < RETURN && <Cursor keys={[[152, 1000, 700], [160, 470, 640], [164, 470, 640], [176, 470, 762], [184, 470, 762], [198, 1180, 795], [206, 1180, 795], [228, 1180, 795], [236, 1260, 900], [300, 1260, 900]]} clicks={[166, 186, 204]} />}
+      {/* One pointer for the whole clip: publish on the inventory, Open POS, then the sale. */}
+      {f < RETURN && <Cursor keys={CURSOR_KEYS} clicks={CLICKS} />}
       {/* base-colour loop fade (white, same as the screens) */}
       <AbsoluteFill style={{ background: '#FFFFFF', opacity: base, pointerEvents: 'none' }} />
     </AbsoluteFill>

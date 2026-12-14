@@ -106,15 +106,24 @@ function Featured() {
           </ol>
         </div>
 
-        <div className="h-body h-feat__exhibit">
+        <div className="h-full h-feat__exhibit h-feat__exhibits">
           <Exhibit
             id="pro-archery"
-            letter="A"
+            letter="A.1"
             onInk
-            captionEn="Inventory first, then the point of sale that depends on it."
-            captionId="Inventori dulu, lalu kasir yang bergantung padanya."
-            altEn="Pro Archery inventory table where a product becomes publishable, then a cashier adding items until the grand total rises."
-            altId="Tabel inventori Pro Archery tempat sebuah produk menjadi bisa dijual, lalu kasir menambah barang sampai grand total naik."
+            captionEn="Back office: a product is published, then the point of sale sells from the same stock."
+            captionId="Back office: produk dipublikasikan, lalu kasir menjual dari stok yang sama."
+            altEn="Pro Archery inventory: the cursor publishes a product to e-commerce through a confirmation dialog, opens the point of sale and adds items until the grand total rises."
+            altId="Inventori Pro Archery: kursor memublikasikan produk ke e-commerce lewat dialog konfirmasi, membuka kasir, lalu menambah barang sampai grand total naik."
+          />
+          <Exhibit
+            id="pro-archery-shop"
+            letter="A.2"
+            onInk
+            captionEn="Storefront: from the landing page into the shop, and a product into the cart."
+            captionId="Etalase: dari landing page masuk ke toko, lalu satu produk masuk keranjang."
+            altEn="Pro Archery landing page leading into the online shop, where a product is opened and added to the cart."
+            altId="Landing page Pro Archery yang mengarah ke toko online, tempat sebuah produk dibuka lalu dimasukkan ke keranjang."
           />
         </div>
 
@@ -163,10 +172,10 @@ function useEntries(): Entry[] {
       exhibit: {
         id: 'myarchery',
         letter: 'B',
-        captionEn: 'An end scored on the shooting line reaches the public leaderboard.',
-        captionId: 'Satu rambahan yang dicatat di garis tembak langsung sampai ke leaderboard publik.',
-        altEn: 'A phone scoring app entering arrows and closing an end, then the live leaderboard moving that archer up.',
-        altId: 'Aplikasi skoring di ponsel mencatat anak panah lalu menutup satu rambahan, lalu leaderboard live menaikkan peringkat pemanah itu.',
+        captionEn: 'The organiser’s scoring desk: one end entered, the ranking re-sorts.',
+        captionId: 'Meja skoring panitia: satu rambahan diisi, peringkat langsung tersusun ulang.',
+        altEn: 'The MyArchery admin qualification scoring screen: an operator opens an archer, enters six arrows for an end, saves, and the archer moves up the ranking table.',
+        altId: 'Layar skoring kualifikasi admin MyArchery: operator membuka satu pemanah, mengisi enam anak panah untuk satu rambahan, menyimpan, lalu pemanah itu naik di tabel peringkat.',
       },
     },
     {

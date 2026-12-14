@@ -94,6 +94,13 @@
 }
 
 .h-feat__exhibit { margin-top: var(--s-9); }
+/* Two exhibits side by side: the back office (A.1) and the storefront it feeds (A.2). */
+.h-feat__exhibits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-7);
+  align-items: start;
+}
 .h-feat__more { margin-top: var(--s-8); }
 
 /* ── Index: a two-column ledger across the full frame ─────────────── */
@@ -186,6 +193,7 @@ a.h-work__row:focus-visible { outline-offset: 6px; }
 @media (max-width: 899px) {
   .h-feat { padding: var(--s-8) 0; }
   .h-feat__intro { grid-template-columns: minmax(0, 1fr); }
+  .h-feat__exhibits { grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
   .h-feat__phases {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s-6);

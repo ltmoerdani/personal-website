@@ -1,633 +1,618 @@
 import React from 'react';
 import { Img, staticFile, useCurrentFrame } from 'remotion';
-import { loadFont as loadPlusJakarta } from '@remotion/google-fonts/PlusJakartaSans';
-import { loadFont as loadPoppins } from '@remotion/google-fonts/Poppins';
-import { t, s, EASE_IN_OUT } from '../lib/motion';
+import { AppFrame } from '../lib/AppFrame';
 import { INTER } from '../lib/fonts';
+import { t, s, W, EASE_IN_OUT } from '../lib/motion';
+import { Cursor } from '../lib/Cursor';
+import { Circle, Note, PENCIL } from '../lib/redline';
 import { Icon } from '../lib/Icon';
-import { PENCIL, Note } from '../lib/redline';
 
-export const SECONDS = 11;
+/**
+ * MyArchery admin, Skoring Kualifikasi (RCD/myarchery/admin, route
+ * /dashboard/event/:id/scoring-qualification), desktop 1440x900.
+ * Px, colours, labels and icon paths come from the admin source: theme.scss
+ * (:root tokens), _variables.scss (Bootstrap 5 overrides), layouts/ma/dashboard,
+ * components/ma (buttons, toolbar-filters, icons) and the scoring-qualification
+ * page. Archer names and clubs are invented. Logo and fallback avatar are copied
+ * from the repo into public/myarchery/.
+ */
+
+export const SECONDS = 12;
 const TOTAL = s(SECONDS);
-const BASE = '#EEF1F4';
+const APP_W = 1440;
+const K = W / APP_W; // app px -> canvas px
+const BASE = '#F8F8FB'; // body background ($body-bg)
 
-// Both products use Plus Jakarta Sans for UI type; the live page's event name uses Poppins.
-const PJS = loadPlusJakarta('normal', { weights: ['400', '500', '600', '700', '800'], subsets: ['latin'] }).fontFamily;
-const POPPINS = loadPoppins('normal', { weights: ['500'], subsets: ['latin'] }).fontFamily;
+/* ---------- tokens ---------- */
+const BLUE = '#0d47a1'; // --ma-blue
+const BLUE_400 = '#3d6cb4'; // --ma-blue-400
+const BLUE_50 = '#e8eaf1'; // --ma-blue-50 (footer)
+const PRI_50 = '#e7edf6'; // --ma-primary-blue-50 (thead, active knob)
+const BLUE_200 = '#90aad4'; // active session tab bar
+const YELLOW = '#ffb420'; // --ma-yellow (active category tab bar)
+const RED = '#bf152c'; // --ma-red (bud rest icon)
+const GRAY_400 = '#afafaf'; // --ma-gray-400 (inactive session tab)
+const GRAY_200 = '#e2e2e2'; // --ma-gray-200 (disabled tab)
+const GRAY_50 = '#f6f6f6'; // --ma-gray-50 (editor panel, active row)
+const INK = '#1c1c1c'; // --ma-txt-black
+const BODY = '#495057'; // $body-color
+const DARK = '#343a40'; // $dark
+const DANGER = '#f46a6a'; // $danger
+const BORDER = '#eff2f7'; // $border-color
+const PLACE = '#6a7187'; // SelectScore placeholder
+const FOCUS = '#2684ff'; // react-select focus
 
-/* ---------- Scoring app tokens: src/styles.css, working tree ---------- */
-const APP_BG = '#09090F';
-const SURF_LOW = '#111118';
-const SURF = '#18181F';
-const SURF_HI = '#21212C';
-const LINE = '#2A2A38';
-const TXT = '#E8E7F0';
-const TXT_DIM = '#9090A8';
-const TXT_OUTLINE = '#55556A';
-const PRIMARY = '#D4001A';
-const GOLD = '#FFD000';
-const ZRED = '#E30000';
-const ZBLUE = '#2B5BCC';
-const ZBLACK = '#222222';
-const ZWHITE = '#E8E8E8';
-const ZINK = '#222222';
-
-/* ---------- Live page tokens: deployed myarchery.id ---------- */
-const LB_PAGE = '#F3F4F6';
-const LB_BORDER = '#E5E7EB';
-const LB_BLUE = '#20469B';
-const LB_INK = '#343A40';
-const LB_NAME = '#374151';
-const LB_MUTED = '#6C757D';
-const LB_HEAD = '#6B7280';
-const LB_LIVE = '#DC3545';
-const LB_NAVY = '#000F5C';
-
-/* ---------- Icons: verbatim lucide geometry ---------- */
+/* ---------- icons: verbatim inner markup from the admin's icon components ---------- */
 const ICON = {
-  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
-  trophy:
-    '<path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/>',
-  clock: '<path d="M12 6v6h4"/><circle cx="12" cy="12" r="10"/>',
-  rotate: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
-  users:
-    '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>',
-  camera:
-    '<path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/>',
-  arrowLeft: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
-  globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
-  chevronDown: '<path d="m6 9 6 6 6-6"/>',
-  more: '<circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>',
-  // Substitute: deployed page uses a Font Awesome sort glyph; nearest line icon.
-  sort: '<path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="M11 4h10"/><path d="M11 8h7"/><path d="M11 12h4"/>',
+  home: '<path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z"/><path d="M9 22V12H15V22"/>',
+  file: '<path d="M13 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V9L13 2Z"/><path d="M13 2V9H20"/>',
+  budrest:
+    '<path d="M17.5365 1.55697C17.6737 1.61366 17.7909 1.70977 17.8734 1.83313C17.9559 1.95649 18 2.10156 18 2.24997V5.99997H21.75C21.8985 5.99971 22.0438 6.04355 22.1674 6.12594C22.291 6.20833 22.3873 6.32557 22.4442 6.46278C22.5011 6.59999 22.5159 6.75099 22.4869 6.89666C22.4578 7.04232 22.3862 7.17608 22.281 7.28097L19.281 10.281C19.2112 10.3506 19.1284 10.4057 19.0373 10.4433C18.9462 10.4809 18.8486 10.5001 18.75 10.5H14.5605L13.4505 11.6115C13.5098 11.8338 13.5172 12.0669 13.4722 12.2926C13.4271 12.5183 13.3307 12.7306 13.1905 12.9131C13.0503 13.0956 12.8701 13.2435 12.6636 13.3452C12.4572 13.447 12.2302 13.4999 12 13.5C11.6022 13.5 11.2207 13.3419 10.9394 13.0606C10.6581 12.7793 10.5 12.3978 10.5 12L10.5015 11.931C10.5118 11.7069 10.5722 11.488 10.6783 11.2904C10.7844 11.0927 10.9334 10.9214 11.1145 10.789C11.2955 10.6566 11.504 10.5665 11.7245 10.5253C11.9449 10.4841 12.1719 10.4929 12.3885 10.551L13.5 9.43947V5.24997C13.4998 5.15141 13.5191 5.05379 13.5567 4.96268C13.5942 4.87156 13.6494 4.78875 13.719 4.71897L16.719 1.71897C16.824 1.61415 16.9577 1.54281 17.1032 1.51397C17.2487 1.48513 17.3995 1.5001 17.5365 1.55697ZM18.4395 8.99997L19.9395 7.49997H17.25C17.0511 7.49997 16.8603 7.42095 16.7197 7.2803C16.579 7.13965 16.5 6.94888 16.5 6.74997V4.06047L15 5.56047V8.99997H18.4395ZM20.9175 10.764C21.1763 12.6317 20.842 14.5335 19.9617 16.201C19.0814 17.8684 17.6996 19.2173 16.0115 20.0572C14.3233 20.897 12.414 21.1855 10.553 20.8818C8.69208 20.578 6.97353 19.6975 5.63998 18.3645C4.30642 17.0314 3.42523 15.3132 3.12078 13.4524C2.81634 11.5916 3.10402 9.68216 3.94323 7.99365C4.78243 6.30514 6.13077 4.92285 7.79788 4.04191C9.465 3.16098 11.3667 2.8259 13.2345 3.08397L12.66 3.65847C12.4222 3.89626 12.2408 4.18432 12.129 4.50147L12 4.49997C10.5112 4.50019 9.05615 4.94351 7.82014 5.77346C6.58413 6.60342 5.6231 7.78246 5.05943 9.16044C4.49577 10.5384 4.35497 12.053 4.65497 13.5112C4.95496 14.9695 5.68219 16.3055 6.74403 17.3491C7.80586 18.3926 9.15427 19.0966 10.6175 19.3712C12.0808 19.6459 13.5927 19.4788 14.9607 18.8914C16.3286 18.3039 17.4908 17.3225 18.2992 16.0723C19.1076 14.8221 19.5256 13.3596 19.5 11.871C19.816 11.7592 20.1029 11.5783 20.34 11.3415L20.916 10.764H20.9175ZM12 6.74997C10.9617 6.74997 9.94663 7.05788 9.08327 7.63476C8.21991 8.21163 7.54701 9.03157 7.14965 9.99088C6.75229 10.9502 6.64832 12.0058 6.85089 13.0242C7.05346 14.0426 7.55348 14.9781 8.2877 15.7123C9.02193 16.4465 9.95739 16.9465 10.9758 17.1491C11.9942 17.3517 13.0498 17.2477 14.0091 16.8503C14.9684 16.453 15.7884 15.7801 16.3652 14.9167C16.9421 14.0534 17.25 13.0383 17.25 12H15.75C15.75 12.7417 15.5301 13.4667 15.118 14.0834C14.706 14.7 14.1203 15.1807 13.4351 15.4645C12.7499 15.7483 11.9959 15.8226 11.2684 15.6779C10.541 15.5332 9.87281 15.1761 9.34836 14.6516C8.82392 14.1272 8.46676 13.459 8.32207 12.7316C8.17738 12.0041 8.25164 11.2501 8.53547 10.5649C8.8193 9.87969 9.29994 9.29402 9.91663 8.88196C10.5333 8.4699 11.2583 8.24997 12 8.24997V6.74997Z" fill="currentColor"/>',
+  medal:
+    '<path d="M15.1133 0.927766C14.8771 1.13777 13.0396 4.78433 13.0396 4.78433L11.6724 10.299L16.9924 9.8112C16.9924 9.8112 21.4177 1.58183 21.5074 1.39152C21.6671 1.04589 21.7524 0.903704 21.1421 0.903704C20.5317 0.901517 15.3342 0.730891 15.1133 0.927766Z" fill="#176CC7"/>' +
+    '<path d="M17.8677 9.46937C17.6031 9.32718 9.80681 9.20468 9.62306 9.46937C9.45681 9.70999 9.55088 10.9722 9.61431 11.1231C9.72806 11.3856 12.2328 12.4028 12.2328 12.4028V13.035C12.2328 13.035 12.4034 13.105 13.8646 13.105C15.3259 13.105 15.6168 13.0306 15.6168 13.0306L15.6278 12.4225C15.6278 12.4225 17.8021 11.3025 17.9159 11.1472C18.0165 11.0181 18.1324 9.61156 17.8677 9.46937ZM15.6059 11.4687C15.6059 11.4687 15.6365 11.1669 15.4856 11.0925C15.3346 11.0159 12.7249 11.0291 12.5193 11.04C12.3137 11.0509 12.3137 11.4184 12.3137 11.4184L10.6796 10.5544L10.6512 10.2656L16.7631 10.2984L16.7762 10.6878L15.6059 11.4687Z" fill="#FCC11A"/>' +
+    '<path d="M12.9151 11.3398C12.7095 11.3398 12.5542 11.5717 12.5542 11.9392C12.5542 12.2848 12.6723 12.5692 12.9326 12.5539C13.1798 12.5408 13.2979 12.228 13.2804 11.9348C13.2586 11.5914 13.1754 11.3398 12.9151 11.3398Z" fill="#FDFFFF"/>' +
+    '<path d="M6.41162 20.1448C6.41162 25.3861 11.1607 27.567 14.3129 27.473C17.9857 27.3636 21.9363 24.5767 21.6104 19.5761C21.3041 14.8839 17.3032 12.6439 13.8513 12.6701C9.83943 12.6986 6.41162 15.5664 6.41162 20.1448Z" fill="#F8932A"/>' +
+    '<path d="M14.1136 26.5324C14.0589 26.5324 14.002 26.5324 13.9473 26.5302C12.3067 26.4755 10.6398 25.8564 9.45422 24.708C8.18547 23.4786 7.40235 21.9233 7.39797 20.1361C7.38703 15.4418 11.4098 13.7158 13.9977 13.7158H14.0195C17.5261 13.7311 20.5558 16.3518 20.6345 20.0464C20.6695 21.6914 19.9958 23.4327 18.6745 24.7321C17.443 25.9418 15.6252 26.5324 14.1136 26.5324Z" fill="#FCC11A"/>' +
+    '<path d="M5.58029 0.813597C5.44248 0.940472 10.7122 10.3248 10.7122 10.3248C10.7122 10.3248 11.5959 10.4386 13.569 10.4561C15.5422 10.4736 16.52 10.3423 16.52 10.3423C16.52 10.3423 12.4228 0.907659 12.1778 0.813597C12.0575 0.765472 10.4344 0.747972 8.84842 0.730472C7.26029 0.710784 5.71154 0.691097 5.58029 0.813597Z" fill="#2E9DF4"/>' +
+    '<path d="M11.4387 14.7328C11.1193 14.4593 9.49398 15.284 8.35211 17.1718C7.58648 18.4384 7.52086 20.0593 8.00867 20.0856C8.49648 20.1118 8.48992 18.5084 9.55086 17.1062C10.8327 15.4196 11.9002 15.1287 11.4387 14.7328Z" fill="#FEFFFA"/>' +
+    '<path d="M14.0809 14.6348C13.6543 14.6348 12.9893 17.4545 12.4665 17.8023C11.9437 18.1501 9.23556 17.8176 9.20493 18.1982C9.17431 18.5788 11.2152 20.1626 11.4537 20.7466C11.6921 21.3307 10.4234 23.9448 10.7734 24.1985C11.1212 24.4523 13.3065 22.6301 14.0349 22.6301C14.794 22.6301 16.7496 24.5748 17.0756 24.3079C17.419 24.0279 16.3165 21.4729 16.4893 20.8866C16.6643 20.3004 19.0377 19.0491 18.9437 18.4804C18.8496 17.9095 16.0934 18.3382 15.5859 17.8635C15.0784 17.3888 14.5402 14.6348 14.0809 14.6348Z" fill="#F8932A"/>',
+  chevronRight: '<path d="M9 18L15 12L9 6"/>',
+  chevronLeft: '<path d="M15 18L9 12L15 6"/>',
+  x: '<path d="M18 6L6 18"/><path d="M6 6L18 18"/>',
+  search:
+    '<path d="M11 19C15.4183 19 19 15.4183 19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19Z"/><path d="M21 21L16.65 16.65"/>',
+  branch:
+    '<path d="M12 16.5V7.5"/><path d="M5 4.5H19V7.5H5V4.5Z"/><path d="M4 16L7 12.5H16.987L20 16"/><path d="M2 16.5H6V20.5H2V16.5Z"/><path d="M10 16.5H14V20.5H10V16.5Z"/><path d="M18 16.5H22V20.5H18V16.5Z"/>',
+  download: '<path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15"/><path d="M7 10L12 15L17 10"/><path d="M12 15V3"/>',
+  // react-select DownChevron (the shot and rank selects' dropdown indicator)
+  select:
+    '<path d="M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z"/>',
+  // boxicons bx-power-off (glyph eb03 from assets/fonts/boxicons.svg, em box 1024, ascent 960)
+  power:
+    '<path transform="translate(0 960) scale(1 -1)" d="M512 64c188.203 0 341.333 153.131 341.333 341.333 0 142.933-88.405 265.429-213.333 316.203v-94.848c76.373-44.373 128-126.848 128-221.355 0-141.184-114.816-256-256-256s-256 114.816-256 256c0 94.507 51.627 177.024 128 221.355v94.848c-124.928-50.773-213.333-173.269-213.333-316.203 0-188.203 153.131-341.333 341.333-341.333zM469.333 874.667h85.333v-426.667h-85.333z"/>',
 };
 
-/* ---------- Timing (frames at 30 fps) ---------- */
-const TAPS = [
-  { label: 'X', tap: s(1.0) },
-  { label: '10', tap: s(1.5) },
-  { label: '9', tap: s(2.0) },
-  { label: '8', tap: s(2.5) },
-  { label: '7', tap: s(3.0) },
-  { label: '6', tap: s(3.55) }, // 6th arrow: the app auto-advances to the summary
+/* ---------- timing (frames at 30 fps) ---------- */
+const OPEN_CLICK = 36; // chevron on Raka Pratama's row
+const OPEN_AT = 37; // score editor mounts, columns collapse to Total
+const SHOT_CLICK = [70, 88, 106, 124, 142, 160]; // 6 shots of end 6
+const CLOSE_CLICK = 184; // the panel's X saves
+const SAVE_AT = 188; // editor closes, columns return, toast, Total updates
+const MOVE = 192; // rank rows reorder
+const MOVE_END = 206;
+const TOAST_OUT = 246;
+const CIRCLE_AT = 214;
+const NOTE_AT = 222;
+
+/* ---------- scoring data (fictional archers, real rules) ---------- */
+const SHOTS = ['X', '10', '9', 'M', '8', '7']; // end 6, typed in the editor
+const PRE_ENDS: string[][] = [
+  ['9', '8', 'X', '7', '8', 'M'],
+  ['10', '7', '9', '8', '8', '6'],
+  ['8', '9', '6', '10', '7', '8'],
+  ['7', '9', '8', '7', 'M', '8'],
+  ['9', '7', '8', '10', '6', '5'],
 ];
-const VALUE = (label: string) => (label === 'X' ? 10 : Number(label));
-const SAVE = s(4.35); // press Akhiri & Simpan on the summary
-const SAVED = SAVE + 6; // lands on the next end
-const MOVE = s(4.85); // the end lands on the leaderboard, rows reorder
-const MOVE_END = MOVE + 34;
-const CIRCLE_AT = s(7.0);
-const NOTE_AT = s(7.3);
+// editor rules (editor-form.jsx): m = 0, x = 10 and counts as X, X+10 counts x or 10
+const val = (v: string) => (v === 'X' ? 10 : v === 'M' ? 0 : Number(v));
+const endSum = (vs: string[]) => vs.reduce((a, v) => a + val(v), 0);
+const isX = (v: string) => v === 'X';
+const isTen = (v: string) => v === 'X' || v === '10';
+const ALL_PRE = ([] as string[]).concat(...PRE_ENDS);
+const PRE_TOTAL = PRE_ENDS.reduce((a, e) => a + endSum(e), 0); // 222
+const PRE_X = ALL_PRE.filter(isX).length;
+const PRE_X10 = ALL_PRE.filter(isTen).length;
+const E6_TOTAL = endSum(SHOTS); // 44
+const E6_X = SHOTS.filter(isX).length;
+const E6_X10 = SHOTS.filter(isTen).length;
 
-const KEYPAD: { k: string; bg: string; fg: string; border?: string }[][] = [
-  [
-    { k: 'X', bg: GOLD, fg: ZINK },
-    { k: '10', bg: GOLD, fg: ZINK },
-    { k: '9', bg: GOLD, fg: ZINK },
-  ],
-  [
-    { k: '8', bg: ZRED, fg: '#FFFFFF' },
-    { k: '7', bg: ZRED, fg: '#FFFFFF' },
-    { k: '6', bg: ZBLUE, fg: '#FFFFFF' },
-  ],
-  [
-    { k: '5', bg: ZBLUE, fg: '#FFFFFF' },
-    { k: '4', bg: ZBLACK, fg: '#FFFFFF' },
-    { k: '3', bg: ZBLACK, fg: '#FFFFFF' },
-  ],
-  [
-    { k: '2', bg: ZWHITE, fg: ZINK, border: `1px solid ${LINE}` },
-    { k: '1', bg: ZWHITE, fg: ZINK, border: `1px solid ${LINE}` },
-    { k: 'M', bg: SURF_HI, fg: TXT },
-  ],
+type Stat = { total: number; arrows: number; x10: number; x: number };
+type Archer = { bud: string; name: string; club: string; before: Stat; after?: Stat };
+const ARCHERS: Archer[] = [
+  { bud: '1A', name: 'Dimas Aditya', club: 'Padepokan Busur', before: { total: 296, arrows: 36, x10: 9, x: 3 } },
+  { bud: '2A', name: 'Bagas Wicaksono', club: 'Klub Panahan Garuda', before: { total: 288, arrows: 36, x10: 8, x: 2 } },
+  { bud: '3A', name: 'Galih Permana', club: 'Gelora Busur Timur', before: { total: 262, arrows: 36, x10: 7, x: 1 } },
+  { bud: '4A', name: 'Yoga Prasetyo', club: 'Sakti Archery Club', before: { total: 240, arrows: 36, x10: 6, x: 1 } },
+  { bud: '5A', name: 'Sandi Wijaya', club: 'Wirasatya Archery', before: { total: 231, arrows: 36, x10: 5, x: 0 } },
+  { bud: '6A', name: 'Ilham Maulana', club: 'Taruna Busur', before: { total: 226, arrows: 36, x10: 5, x: 1 } },
+  {
+    bud: '7A',
+    name: 'Raka Pratama',
+    club: 'Klub Panahan Garuda',
+    before: { total: PRE_TOTAL, arrows: 30, x10: PRE_X10, x: PRE_X },
+    after: { total: PRE_TOTAL + E6_TOTAL, arrows: 36, x10: PRE_X10 + E6_X10, x: PRE_X + E6_X },
+  },
+  { bud: '8A', name: 'Fajar Nugroho', club: 'Harapan Panah', before: { total: 188, arrows: 36, x10: 3, x: 0 } },
 ];
+// rank order once the score is saved (Raka moves from 7 to 3)
+const AFTER_ORDER = ['Dimas Aditya', 'Bagas Wicaksono', 'Raka Pratama', 'Galih Permana', 'Yoga Prasetyo', 'Sandi Wijaya', 'Ilham Maulana', 'Fajar Nugroho'];
+const RAKA = 6; // index in ARCHERS
+const TABS = ['Recurve', 'Compound', 'Barebow'];
 
-const chip = (label: string): { bg: string; fg: string; border?: string } => {
-  if (['X', '10', '9'].includes(label)) return { bg: GOLD, fg: ZINK };
-  if (['8', '7'].includes(label)) return { bg: ZRED, fg: '#FFFFFF' };
-  if (['6', '5'].includes(label)) return { bg: ZBLUE, fg: '#FFFFFF' };
-  if (['4', '3'].includes(label)) return { bg: ZBLACK, fg: '#FFFFFF' };
-  if (['2', '1'].includes(label)) return { bg: ZWHITE, fg: ZINK, border: `1px solid ${LINE}` };
-  return { bg: SURF_HI, fg: TXT };
-};
+/* ---------- layout (app px, measured from the source's flow) ---------- */
+const VIEW_TOP = 375.5; // top of the white table area (below the toolbar)
+const THEAD_H = 52; // th: 12 + 24px icon + 12, plus the header's bottom border
+const ROW_H = 34; // td: 2 + 28px expander + 2 + border (measured on the still)
+const BODY_TOP = VIEW_TOP + THEAD_H + 2; // tbody top border 2px
+const ROW_TOP = (i: number) => BODY_TOP + i * ROW_H;
+const CHEV = { x: 1318, y: ROW_TOP(RAKA) + ROW_H / 2 };
+const CLOSE = { x: 1312, y: 405 };
+const SHOT_Y = 700; // end 6 row inside the editor grid (measured on the still)
+const SHOT_X = [930, 992, 1054, 1116, 1178, 1241];
+const REST = { x: 1000, y: 800 };
 
-/** CSS :active press: down over 3 frames, back up over 5. */
-const press = (f: number, at: number) => t(f, at, at + 3) - t(f, at + 3, at + 8);
-
-// ---------- Phone: two real screens of the scoring app, laid out at 390 x 844 ----------
-const PHONE_X = 24;
-const PHONE_Y = 36;
-const PHONE_K = 0.95;
-
-/** `.scoring-live-header` — measured height 58.5px. */
-const ScoringHeader: React.FC<{ endNo: number; running: number }> = ({ endNo, running }) => (
-  <header
-    style={{
-      display: 'grid',
-      gridTemplateColumns: 'auto minmax(0, 1fr) auto',
-      alignItems: 'center',
-      gap: 10.4,
-      height: 58.5,
-      padding: '0 16px',
-      background: SURF_LOW,
-      borderBottom: `1px solid ${LINE}`,
-      flex: 'none',
-      boxSizing: 'border-box',
-    }}
-  >
-    <div style={{ width: 32, height: 32, borderRadius: 10.4, background: SURF, border: `1px solid ${LINE}`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box' }}>
-      <Icon svg={ICON.x} size={17} color={TXT} />
-    </div>
-    <div style={{ minWidth: 0 }}>
-      <strong style={{ display: 'block', fontSize: 13, lineHeight: '15.6px', fontWeight: 700, color: TXT, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-        WA 720 Recurve
-      </strong>
-      <span style={{ display: 'block', marginTop: 1.6, fontSize: 11, fontWeight: 400, color: TXT_DIM }}>Rambahan {endNo} / 12</span>
-    </div>
-    <div style={{ textAlign: 'right' }}>
-      <strong style={{ display: 'block', fontSize: 26, lineHeight: '24.7px', fontWeight: 800, color: TXT }}>{running}</strong>
-      <span style={{ display: 'block', marginTop: 1.6, fontSize: 10, color: TXT_DIM }}>/720</span>
-    </div>
-  </header>
-);
-
-/** `.scoring-live-header` for the summary screen (TopAppBar: Ringkasan Rambahan n). */
-const SummaryHeader: React.FC<{ endNo: number }> = ({ endNo }) => (
-  <header
-    style={{
-      display: 'grid',
-      gridTemplateColumns: 'auto minmax(0, 1fr) auto',
-      alignItems: 'center',
-      height: 53.6,
-      padding: '0 16px',
-      background: SURF_LOW,
-      borderBottom: `1px solid ${LINE}`,
-      flex: 'none',
-      boxSizing: 'border-box',
-    }}
-  >
-    <div style={{ width: 32, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <Icon svg={ICON.arrowLeft} size={24} color={TXT_DIM} />
-    </div>
-    <div style={{ textAlign: 'center' }}>
-      <div style={{ fontFamily: PJS, fontSize: 17, lineHeight: '22px', fontWeight: 600, letterSpacing: '-0.02em', color: TXT }}>
-        Ringkasan Rambahan {endNo}
+/* ---------- small pieces ---------- */
+const Header: React.FC = () => (
+  <header style={{ position: 'absolute', left: 0, top: 0, width: APP_W, height: 70, background: '#fff', boxShadow: '0 12px 24px rgba(18,38,63,0.03)', zIndex: 3 }}>
+    {/* .navbar-header: max-width 85%, centred */}
+    <div style={{ position: 'absolute', left: 108, top: 0, width: 1224, height: 70 }}>
+      {/* .navbar-brand-box: 250px, padding 0 24px, logo img height 64 */}
+      <div style={{ position: 'absolute', left: 0, top: 0, width: 250, height: 70, padding: '0 24px', boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <Img src={staticFile('myarchery/myachery.png')} style={{ height: 64, width: 'auto' }} />
       </div>
-      <div style={{ fontFamily: PJS, fontSize: 11, lineHeight: '14px', fontWeight: 500, letterSpacing: '0.06em', color: TXT_DIM, textTransform: 'uppercase' }}>WA 720 RECURVE</div>
-    </div>
-    <div style={{ width: 32, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <Icon svg={ICON.more} size={24} color={TXT_DIM} />
+      {/* ProfileMenu (lg+): avatar + name, Logout */}
+      <div style={{ position: 'absolute', right: 12, top: 0, height: 70, display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+          <Img src={staticFile('myarchery/avatar-man.png')} style={{ width: 36, height: 36, borderRadius: '50%', background: '#f6f6f6', padding: 3, boxSizing: 'border-box', objectFit: 'cover' }} />
+          <span style={{ marginLeft: 8, marginRight: 4, color: '#000', fontSize: 13 }}>Rizky Hidayat</span>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', padding: '6px 12px', color: DARK, fontSize: 13, lineHeight: '19.5px' }}>
+          <Icon svg={ICON.power} size={16} color={DANGER} fill="currentColor" stroke="none" viewBox="0 0 1024 1024" style={{ marginRight: 4 }} />
+          Logout
+        </div>
+      </div>
     </div>
   </header>
 );
 
-const Phone: React.FC = () => {
-  const f = useCurrentFrame();
-  const summary = f >= s(3.35) && f < SAVED; // Ringkasan Rambahan between the 6th arrow and save
-  const keypad = !summary;
-  const saved = f >= SAVED; // next end (Rambahan 2), running total 50
-
-  // Keypad state: the five arrows of this end (the 6th switches to the summary).
-  const five = saved ? [] : TAPS.slice(0, 5).filter((tp) => f >= tp.tap + 2);
-  const endTotal = five.reduce((a, tp) => a + VALUE(tp.label), 0);
-  const runTotal = saved ? 50 : endTotal; // after the end is committed the header counts the session
-  const xCount = saved ? 1 : five.filter((tp) => tp.label === 'X').length;
-  const tenCount = saved ? 1 : five.filter((tp) => tp.label === '10').length;
-
-  const pressedKey = (k: string) => TAPS.reduce((a, tp) => (tp.label === k ? Math.max(a, press(f, tp.tap)) : a), 0);
-
-  const keyRow: React.CSSProperties = { display: 'flex', gap: 8, height: 62 };
-  const keyBase: React.CSSProperties = {
-    flex: 1,
-    height: 64,
-    borderRadius: 14,
-    fontFamily: PJS,
-    fontSize: 28,
-    fontWeight: 800,
-    lineHeight: '30.8px',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    boxSizing: 'border-box',
-    textTransform: 'none',
-  };
-
-  const phone = (
-    <div style={{ position: 'absolute', left: 0, top: 0, width: 390, height: 844, transform: `scale(${PHONE_K})`, transformOrigin: '0 0' }}>
-      <div style={{ width: 390, height: 844, background: APP_BG, color: TXT, fontFamily: PJS, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-        {keypad ? (
-          <>
-            <ScoringHeader endNo={saved ? 2 : 1} running={runTotal} />
-            <main style={{ flex: 1, minHeight: 0, padding: '0 16px', display: 'flex', flexDirection: 'column', gap: 12, boxSizing: 'border-box' }}>
-              {/* .scoring-toolbar */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', alignItems: 'center', gap: 8, paddingTop: 11.5 }}>
-                <div style={{ display: 'inline-flex', width: '100%', background: SURF, border: `1px solid ${LINE}`, borderRadius: 8, padding: 3.2, boxSizing: 'border-box', height: 42.4 }}>
-                  {['Keypad', 'Plot'].map((label, i) => (
-                    <div
-                      key={label}
-                      style={{
-                        flex: 1,
-                        borderRadius: i === 0 ? 4 : 6.4,
-                        textAlign: 'center',
-                        fontFamily: PJS,
-                        fontSize: 14,
-                        lineHeight: '34px',
-                        fontWeight: 600,
-                        color: i === 0 ? TXT : TXT_DIM,
-                        background: i === 0 ? SURF : 'transparent',
-                        boxShadow: i === 0 ? '0 1px 3px rgba(0,0,0,0.08)' : 'none',
-                      }}
-                    >
-                      {label}
-                    </div>
-                  ))}
-                </div>
-                <div style={{ display: 'flex', gap: 8 }}>
-                  {[ICON.trophy, ICON.clock].map((svg) => (
-                    <div key={svg} style={{ width: 40, height: 40, borderRadius: 8, background: SURF, border: `1px solid ${LINE}`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box' }}>
-                      <Icon svg={svg} size={18} color={TXT} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* .end-total-panel */}
-              <div style={{ textAlign: 'center', marginTop: -3.2 }}>
-                <div style={{ fontFamily: PJS, fontSize: 11, lineHeight: '14px', fontWeight: 500, textTransform: 'uppercase', letterSpacing: '0.06em', color: TXT_DIM, marginBottom: 2 }}>
-                  Total Rambahan
-                </div>
-                <div style={{ fontFamily: PJS, fontSize: 30, lineHeight: '31.5px', fontWeight: 700, color: PRIMARY }}>{saved ? 0 : endTotal}</div>
-              </div>
-
-              {/* .end-slot-row */}
-              <div style={{ display: 'flex', justifyContent: 'center', gap: 6.4, flexWrap: 'wrap', marginTop: -2.4, marginBottom: -1.6 }}>
-                {[0, 1, 2, 3, 4, 5].map((i) => {
-                  const shot = saved ? undefined : five[i];
-                  if (!shot) {
-                    return <div key={`e${i}`} style={{ width: 32, height: 32, borderRadius: 8, background: SURF_HI, border: `2px dashed ${LINE}`, boxSizing: 'border-box', flex: 'none' }} />;
-                  }
-                  const st = chip(shot.label);
-                  return (
-                    <div key={`s${i}`} style={{ width: 32, height: 32, borderRadius: 8, background: st.bg, color: st.fg, border: st.border, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: PJS, fontSize: 14, fontWeight: 600, boxShadow: '0 8px 24px rgba(0,0,0,0.28)', opacity: t(f, shot.tap + 2, shot.tap + 6), flex: 'none' }}>
-                      {shot.label}
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* .score-inline-stats */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, padding: '8.8px 11.2px', background: SURF_LOW, border: `1px solid ${LINE}`, borderRadius: 13.6, boxSizing: 'border-box', fontSize: 13 }}>
-                <span style={{ color: TXT_DIM, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  Running Total <strong style={{ color: TXT, fontWeight: 700 }}>{saved ? 50 : endTotal}</strong>
+const SubNav: React.FC = () => {
+  const items: { label: string; icon: string }[] = [
+    { label: 'Dashboard', icon: ICON.home },
+    { label: 'Skoring Kualifikasi', icon: ICON.budrest },
+    { label: 'Skoring Eliminasi', icon: ICON.budrest },
+    { label: 'Dokumen', icon: ICON.file },
+  ];
+  return (
+    <div style={{ background: BLUE, color: '#fff' }}>
+      <div style={{ width: 1224, margin: '0 auto', padding: '0 12px', boxSizing: 'border-box' }}>
+        <ul style={{ display: 'flex', gap: 48, listStyle: 'none', margin: '0 0 16px', padding: '10px 0' }}>
+          {items.map((it, i) => (
+            <li key={it.label}>
+              <div style={{ display: 'block', padding: '8px 12px', borderRadius: 8, color: '#fff', background: i === 1 ? 'rgba(255,255,255,0.25)' : 'transparent' }}>
+                <span style={{ display: 'inline-block' }}>
+                  <Icon svg={it.icon} size={16} color="#fff" fill={i === 1 || i === 2 ? 'currentColor' : 'none'} stroke={i === 1 || i === 2 ? 'none' : '#fff'} />
                 </span>
-                <span style={{ color: TXT_DIM, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  Xs <strong style={{ color: TXT, fontWeight: 700 }}>{xCount}</strong> · 10s <strong style={{ color: TXT, fontWeight: 700 }}>{tenCount}</strong>
-                </span>
+                <span style={{ marginLeft: 8 }}>{it.label}</span>
               </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+};
 
-              {/* .stitch-keypad */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: '100%' }}>
-                {KEYPAD.map((row, r) => (
-                  <div key={r} style={keyRow}>
-                    {row.map((key) => {
-                      const pr = pressedKey(key.k);
-                      return (
-                        <div key={key.k} style={{ ...keyBase, background: key.bg, color: key.fg, border: key.border ?? 'none', boxShadow: pr > 0.5 ? 'inset 0 2px 4px rgba(0,0,0,0.2)' : '0 8px 24px rgba(0,0,0,0.28)', transform: `scale(${1 - 0.05 * pr})` }}>
-                          {key.k}
-                        </div>
-                      );
-                    })}
-                  </div>
-                ))}
-                <div style={{ ...keyRow, marginTop: 8 }}>
-                  <div style={{ width: 54.4, height: 56, borderRadius: 14, background: SURF, border: `1px solid ${LINE}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none', opacity: saved ? 0.5 : 1 }}>
-                    <Icon svg={ICON.rotate} size={18} color={TXT} />
-                  </div>
-                  <div style={{ flex: 1, height: 56, borderRadius: 14, background: PRIMARY, color: '#FFFFFF', fontFamily: PJS, fontSize: 17, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 16px rgba(212,0,26,0.35)', opacity: saved ? 0.5 : 1 }}>
-                    Akhiri &amp; Simpan
+const KnobRow: React.FC<{ label: string; options: string[]; active: string; marginTop?: number }> = ({ label, options, active, marginTop = 0 }) => (
+  <div style={{ display: 'flex', alignItems: 'center', minHeight: 32, marginTop }}>
+    <div style={{ flexShrink: 0, minWidth: 100, color: INK, fontWeight: 600 }}>{label}:</div>
+    <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: 6, flexGrow: 1 }}>
+      {options.map((o) => {
+        const on = o === active;
+        return (
+          <li key={o}>
+            <div
+              style={{
+                padding: '4px 8px',
+                border: `1px solid ${on ? BLUE : BLUE_400}`,
+                borderRadius: 8,
+                background: on ? PRI_50 : 'transparent',
+                boxShadow: on ? `0 0 0 1px ${BLUE}` : 'none',
+                color: on ? BLUE : BLUE_400,
+                fontWeight: 600,
+                lineHeight: '19.5px',
+              }}
+            >
+              {o}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+);
+
+/** Toolbar: category tabs (ToolbarHeader) + knobs (left) and actions (right) */
+const Toolbar: React.FC = () => (
+  <div>
+    <div style={{ background: '#fff', marginBottom: 4 }}>
+      <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex' }}>
+        {TABS.map((tab) => (
+          <li key={tab} style={{ flexGrow: 1 }}>
+            <div style={{ position: 'relative', width: '100%', padding: 12, background: '#fff', color: BLUE, fontWeight: 500, textAlign: 'center', boxSizing: 'border-box' }}>
+              {tab}
+              {tab === TABS[0] && <div style={{ position: 'absolute', left: 0, bottom: 0, width: '100%', height: 5, background: YELLOW }} />}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div style={{ background: '#fff', display: 'flex' }}>
+      <div style={{ flexGrow: 1, padding: 24 }}>
+        <KnobRow label="Kelas" options={['Dewasa', 'Remaja']} active="Dewasa" />
+        <KnobRow label="Jenis Regu" options={['Individu Putra', 'Individu Putri']} active="Individu Putra" marginTop={10} />
+      </div>
+      <div style={{ flexShrink: 0, marginTop: 'auto', padding: 24 }}>
+        <div>
+          {/* HorizontalSpaced: Babak Eliminasi, Cari peserta, Lihat Bagan */}
+          <div style={{ display: 'flex', gap: 8 }}>
+            <div style={{ flexGrow: 1, minWidth: 120, position: 'relative' }}>
+              <label style={{ display: 'inline-block', marginBottom: 8, color: BODY }}>Babak Eliminasi</label>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', minHeight: 38, boxSizing: 'border-box', border: '1px solid #cccccc', borderRadius: 4, background: '#fff' }}>
+                <div style={{ padding: '2px 8px', color: '#808080' }}>Pilih jumlah</div>
+                <div style={{ display: 'flex', alignItems: 'center', alignSelf: 'stretch' }}>
+                  <div style={{ width: 1, alignSelf: 'stretch', margin: '8px 0', background: '#cccccc' }} />
+                  <div style={{ padding: 8, display: 'flex' }}>
+                    <Icon svg={ICON.select} size={20} color="#cccccc" viewBox="0 0 20 20" fill="#cccccc" stroke="none" />
                   </div>
                 </div>
               </div>
-
-              {/* .text-action-row */}
-              <div style={{ display: 'flex', justifyContent: 'center', gap: 12, fontFamily: PJS, fontSize: 14, color: PRIMARY, paddingTop: 2 }}>
-                <span style={{ display: 'flex', alignItems: 'center', gap: 4.8 }}>
-                  <Icon svg={ICON.users} size={15} color={PRIMARY} />
-                  Multi-Archer
-                </span>
-                <span style={{ display: 'flex', alignItems: 'center', gap: 4.8 }}>
-                  <Icon svg={ICON.camera} size={15} color={PRIMARY} />
-                  OCR
-                </span>
+            </div>
+            <div style={{ flexGrow: 1, alignSelf: 'flex-end', position: 'relative' }}>
+              <div style={{ height: 36, boxSizing: 'border-box', padding: '8px 12px', border: '1px solid #ced4da', borderRadius: 4, background: '#fff', color: PLACE, fontSize: 12, lineHeight: '18px', opacity: 1 }}>
+                <span style={{ opacity: 0.6 }}>Cari peserta</span>
               </div>
-
-              {/* session notes textarea (cut by the shell) */}
-              <div style={{ height: 148, border: `1px solid ${LINE}`, borderRadius: 13.6, background: SURF, padding: '10px 12px', boxSizing: 'border-box', fontSize: 15, color: TXT_OUTLINE, fontFamily: PJS }}>
-                Catatan sesi, cuaca, mood, tuning...
+              <div style={{ position: 'absolute', right: 0, top: 4, bottom: 4, margin: 0, padding: '0 8px', borderRadius: 6, background: PRI_50, color: BLUE, display: 'flex', alignItems: 'center' }}>
+                <Icon svg={ICON.search} size={16} color={BLUE} />
               </div>
+            </div>
+            <div style={{ flexGrow: 1, alignSelf: 'flex-end' }}>
+              <div style={{ display: 'inline-block', minWidth: 0, padding: '7.52px 12px', border: `1px solid ${BLUE}`, borderRadius: 8, color: BLUE, lineHeight: '1.5', textAlign: 'center', verticalAlign: 'middle' }}>
+                <Icon svg={ICON.branch} size={20} color={BLUE} strokeWidth={1.5} />
+              </div>
+            </div>
+          </div>
+          {/* second row: Unduh Dokumen (block) and Lanjut ke Eliminasi */}
+          <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
+            <div style={{ flexGrow: 1 }}>
+              <div style={{ display: 'block', width: '100%', boxSizing: 'border-box', padding: '7.52px 12px', border: `1px solid ${BLUE}`, borderRadius: 8, color: BLUE, lineHeight: '1.5', textAlign: 'center', verticalAlign: 'middle' }}>
+                <span style={{ display: 'inline-flex', verticalAlign: 'middle' }}>
+                  <Icon svg={ICON.download} size={16} color={BLUE} />
+                </span>{' '}
+                <span>Unduh Dokumen</span>
+              </div>
+            </div>
+            <div style={{ flexGrow: 1, minWidth: 104, boxSizing: 'border-box', padding: '7.52px 12px', background: BLUE, border: `1px solid ${BLUE}`, borderRadius: 8, color: '#fff', lineHeight: '1.5', textAlign: 'center' }}>
+              Lanjut ke Eliminasi
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+);
 
-              {/* .scroll-list: saved end rows */}
-              {saved ? (
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 12px', borderRadius: 8, background: SURF_LOW, border: `1px solid ${LINE}`, boxSizing: 'border-box' }}>
-                  <strong style={{ fontFamily: PJS, fontSize: 11, lineHeight: '14px', fontWeight: 500, letterSpacing: '0.06em', color: TXT_DIM, minWidth: 32 }}>R1</strong>
-                  <span style={{ flex: 1, fontSize: 14, lineHeight: '18px', color: TXT, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>X#1 10#2 9#3 8#4 7#5 6#6</span>
-                  <b style={{ fontFamily: PJS, fontSize: 22, lineHeight: '28px', fontWeight: 600, color: PRIMARY, minWidth: 40, textAlign: 'right' }}>50</b>
-                </div>
-              ) : null}
-            </main>
-          </>
+/** Presence checkbox (rc-checkbox, blue when checked, grey when the editor locks the row) */
+const Presence: React.FC<{ disabled: boolean }> = ({ disabled }) => (
+  <span style={{ position: 'relative', display: 'inline-block', width: 16, height: 16, verticalAlign: 'middle' }}>
+    <span
+      style={{
+        position: 'absolute',
+        inset: 0,
+        boxSizing: 'border-box',
+        border: `1px solid ${disabled ? '#d9d9d9' : BLUE}`,
+        borderRadius: 2,
+        background: disabled ? '#f3f3f3' : BLUE,
+      }}
+    >
+      <span
+        style={{
+          position: 'absolute',
+          left: '25%',
+          top: '50%',
+          width: 5.71428571,
+          height: 9.14285714,
+          border: `2px solid ${disabled ? '#cccccc' : '#fff'}`,
+          borderTop: 0,
+          borderLeft: 0,
+          transform: 'rotate(45deg) scale(1) translate(-50%, -50%)',
+        }}
+      />
+    </span>
+  </span>
+);
+
+const ScoreTable: React.FC<{ f: number; open: boolean }> = ({ f, open }) => {
+  const done = f >= SAVE_AT;
+  const e = t(f, MOVE, MOVE_END, 0, 1, EASE_IN_OUT);
+  const th: React.CSSProperties = { padding: 12, color: INK, fontWeight: 600, textAlign: 'center', verticalAlign: 'top', borderBottom: `1px solid ${BORDER}` };
+  const td: React.CSSProperties = { padding: 2, borderBottom: `1px solid ${BORDER}`, verticalAlign: 'middle', textAlign: 'center' };
+  const name: React.CSSProperties = { textAlign: 'left' };
+
+  return (
+    <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-start' }}>
+      <div style={{ flexGrow: 1, minWidth: 0 }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 16, color: BODY, verticalAlign: 'top' }}>
+          <thead style={{ background: PRI_50, verticalAlign: 'bottom' }}>
+            <tr>
+              <th style={th}>
+                <Icon svg={ICON.budrest} size={24} color={RED} fill="currentColor" stroke="none" />
+              </th>
+              <th style={th}>
+                <Icon svg={ICON.medal} size={24} viewBox="0 0 28 28" stroke="none" />
+              </th>
+              <th style={{ ...th, ...name }}>Nama Peserta</th>
+              <th style={{ ...th, ...name }}>Klub</th>
+              {!open && (
+                <>
+                  <th style={th}>Sesi 1</th>
+                  <th style={th}>Sesi 2</th>
+                  <th style={th}>Jumlah Panah</th>
+                </>
+              )}
+              <th style={th}>Total</th>
+              {!open && (
+                <>
+                  <th style={th}>X+10</th>
+                  <th style={th}>X</th>
+                </>
+              )}
+              <th style={th} />
+            </tr>
+          </thead>
+          <tbody style={{ borderTop: `2px solid ${BODY}` }}>
+            {(e < 0.5 ? ARCHERS : AFTER_ORDER.map((n) => ARCHERS.find((x) => x.name === n)!)).map((a) => {
+              const i = ARCHERS.indexOf(a);
+              const after = a.after ?? a.before;
+              const st = done ? after : a.before;
+              const active = open && i === RAKA;
+              // Re-sort after the save: rows that change place dip out, the list swaps to the new
+              // order at the midpoint, and Raka's row lands with a brief tint that fades.
+              const moves = AFTER_ORDER.indexOf(a.name) !== i;
+              const dip = moves ? 1 - Math.sin(e * Math.PI) * 0.85 : 1;
+              const pos = (e < 0.5 ? ARCHERS : AFTER_ORDER.map((n) => ARCHERS.find((x) => x.name === n)!)).indexOf(a);
+              const rank = pos + 1;
+              const landed = i === RAKA ? t(f, MOVE_END - 6, MOVE_END + 2) * (1 - t(f, MOVE_END + 40, MOVE_END + 60)) : 0;
+              const rowFill = active ? GRAY_50 : landed > 0 ? `rgba(255,180,32,${0.18 * landed})` : '#fff';
+              // Cells carry the row's fill (tr backgrounds don't paint as a layer).
+              const tdr = { ...td, background: rowFill, opacity: dip };
+              return (
+                <tr key={a.name}>
+                  <td style={tdr}>{a.bud}</td>
+                  <td style={tdr}>{rank}</td>
+                  <td style={{ ...tdr, ...name, maxWidth: 200, whiteSpace: 'nowrap' }}>{a.name}</td>
+                  <td style={{ ...tdr, ...name, maxWidth: 300, whiteSpace: 'nowrap' }}>{a.club}</td>
+                  {!open && (
+                    <>
+                      <td style={tdr}>{st.total}</td>
+                      <td style={tdr} />
+                      <td style={tdr}>{st.arrows}</td>
+                    </>
+                  )}
+                  <td style={tdr}>{st.total}</td>
+                  {!open && (
+                    <>
+                      <td style={tdr}>{st.x10}</td>
+                      <td style={tdr}>{st.x}</td>
+                    </>
+                  )}
+                  <td style={tdr}>
+                    <div style={{ width: '100%', display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 16, whiteSpace: 'nowrap' }}>
+                      <Presence disabled={open} />
+                      <div style={{ padding: '6px 10px', color: BLUE, display: 'flex' }}>
+                        <Icon svg={active ? ICON.chevronLeft : ICON.chevronRight} size={16} color={BLUE} />
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+};
+
+/** One shot cell: react-select with the source's overrides (min 52 / max 64, focus ring, placeholder "-") */
+const ShotSelect: React.FC<{ value: string; focused: boolean }> = ({ value, focused }) => (
+  <div style={{ minWidth: 52, maxWidth: 64, width: '100%', position: 'relative' }}>
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        boxSizing: 'border-box',
+        position: 'relative',
+        background: '#fff',
+        border: `1px solid ${focused ? FOCUS : '#cccccc'}`,
+        borderRadius: 4,
+        boxShadow: focused ? `0 0 0 1px ${FOCUS}` : 'none',
+      }}
+    >
+      <div style={{ flex: 1, minWidth: 0, padding: '0 0 0 4px', display: 'flex', alignItems: 'center', overflow: 'hidden' }}>
+        {value ? (
+          <span style={{ color: '#333', textTransform: 'uppercase' }}>{value}</span>
         ) : (
-          <>
-            <SummaryHeader endNo={1} />
-            <main style={{ flex: 1, minHeight: 0, padding: '0 16px', display: 'flex', flexDirection: 'column', gap: 12, boxSizing: 'border-box' }}>
-              {/* .summary-panel */}
-              <section style={{ background: SURF_LOW, border: `1px solid ${LINE}`, borderRadius: 12, padding: '10px 14px', textAlign: 'center', boxSizing: 'border-box', marginTop: 11.5 }}>
-                <p style={{ margin: 0, fontFamily: PJS, fontSize: 11, lineHeight: '14px', fontWeight: 500, letterSpacing: '0.06em', textTransform: 'uppercase', color: TXT_DIM }}>Rambahan 1</p>
-                <div style={{ fontFamily: PJS, fontSize: 48, lineHeight: '52.8px', fontWeight: 700, color: PRIMARY, margin: '2px 0' }}>50</div>
-                <p style={{ margin: 0, fontFamily: PJS, fontSize: 14, lineHeight: '18px', color: TXT_DIM }}>Total berjalan 50 dari maksimal 720</p>
-              </section>
-
-              {/* .score-slots: 56px round chips */}
-              <div style={{ display: 'flex', justifyContent: 'center', gap: 8, flexWrap: 'wrap' }}>
-                {TAPS.map((tp, i) => {
-                  const st = chip(tp.label);
-                  return (
-                    <div key={i} style={{ width: 48, height: 48, borderRadius: '50%', background: st.bg, color: st.fg, border: st.border, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: PJS, fontSize: 18, fontWeight: 600, flex: 'none' }}>
-                      {tp.label}
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* .stats-grid */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                {[
-                  ['1', 'X'],
-                  ['0', 'Miss'],
-                ].map(([v, l]) => (
-                  <div key={l} style={{ background: SURF, border: `1px solid ${LINE}`, borderRadius: 12, padding: '10px 14px', textAlign: 'center', boxSizing: 'border-box', boxShadow: '0 8px 24px rgba(0,0,0,0.28)' }}>
-                    <div style={{ fontFamily: PJS, fontSize: 28, lineHeight: '33.6px', fontWeight: 700, color: PRIMARY }}>{v}</div>
-                    <div style={{ fontFamily: PJS, fontSize: 11, lineHeight: '14px', fontWeight: 500, letterSpacing: '0.06em', color: TXT_DIM, marginTop: 4 }}>{l}</div>
-                  </div>
-                ))}
-              </div>
-
-              {/* .auto-advance-bar */}
-              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 5.6 }}>
-                <div style={{ width: '100%', height: 4, background: SURF, borderRadius: 2, overflow: 'hidden' }}>
-                  <div style={{ width: `${100 - 100 * t(f, s(3.55), s(6.35))}%`, height: '100%', background: PRIMARY, borderRadius: 2 }} />
-                </div>
-                <span style={{ fontFamily: PJS, fontSize: 13, color: TXT_DIM, letterSpacing: '0.02em' }}>Otomatis lanjut dalam 3 detik…</span>
-              </div>
-
-              {/* Undo + Rambahan Berikutnya */}
-              <div style={{ display: 'flex', gap: 8 }}>
-                <div style={{ flex: 1, height: 64, background: SURF, border: `1px solid ${LINE}`, borderRadius: 12, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, fontFamily: PJS, fontSize: 17, fontWeight: 600, color: TXT }}>
-                  <Icon svg={ICON.rotate} size={16} color={TXT} />
-                  Undo
-                </div>
-                <div style={{ flex: 1, height: 64, background: PRIMARY, color: '#FFFFFF', borderRadius: 12, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: PJS, fontSize: 17, fontWeight: 700, lineHeight: '22px', boxShadow: '0 4px 16px rgba(212,0,26,0.35)' }}>
-                  <span>Rambahan<br />Berikutnya</span>
-                </div>
-              </div>
-            </main>
-          </>
+          <span style={{ color: PLACE, opacity: 0.6 }}>-</span>
         )}
       </div>
+      <div style={{ display: 'flex', alignItems: 'center', padding: '0 4px 0 0' }}>
+        <Icon svg={ICON.select} size={20} color="#cccccc" viewBox="0 0 20 20" fill="#cccccc" stroke="none" />
+      </div>
+    </div>
+  </div>
+);
+
+const Editor: React.FC<{ f: number }> = ({ f }) => {
+  const fade = t(f, OPEN_AT, OPEN_AT + 10);
+  const landed = SHOT_CLICK.map((c) => f >= c + 2);
+  const nLanded = landed.filter(Boolean).length;
+  // live footer and end total: each landed shot counts up over 8 frames
+  const e6 = SHOTS.reduce((a, v, j) => a + val(v) * t(f, SHOT_CLICK[j] + 2, SHOT_CLICK[j] + 10), 0);
+  const total = PRE_TOTAL + Math.round(e6);
+  const xPlus = PRE_X10 + SHOTS.filter((v, j) => landed[j] && isTen(v)).length;
+  const xCount = PRE_X + SHOTS.filter((v, j) => landed[j] && isX(v)).length;
+  const endTotal = Math.round(e6);
+  const focus = nLanded < SHOTS.length ? nLanded : -1; // the source moves focus to the next shot
+
+  const cell: React.CSSProperties = { padding: '8px 4px', textAlign: 'center', verticalAlign: 'middle', borderBottom: `1px solid ${BORDER}` };
+  const head: React.CSSProperties = { padding: 12, color: INK, fontWeight: 600, borderBottom: `1px solid ${BORDER}`, verticalAlign: 'top' };
+  const stat = (label: string, value: number, big?: boolean) => (
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, fontWeight: 600 }}>
+      <span>{label}</span>
+      <span style={{ fontSize: big ? 18 : undefined }}>{value}</span>
     </div>
   );
 
   return (
-    <div style={{ position: 'absolute', left: PHONE_X, top: PHONE_Y, width: 390 * PHONE_K, height: 844 * PHONE_K, overflow: 'hidden', background: BASE }}>
-      {phone}
-    </div>
-  );
-};
-
-// ---------- Leaderboard: myarchery.id live page, laid out at 1280 x 800 ----------
-const LB_X = 390;
-const LB_Y = 40;
-const LB_K = 0.94;
-const ROW_H = 45;
-
-type Row = { name: string; club: string; before: number; after: number; s1: number; x: number; ten: number; me?: boolean };
-const ROWS: Row[] = [
-  { name: 'Dimas Aditya', club: 'Padepokan Busur', before: 1, after: 1, s1: 301, x: 3, ten: 7 },
-  { name: 'Bagas Wicaksono', club: 'Klub Panahan Garuda', before: 2, after: 3, s1: 292, x: 1, ten: 6 },
-  { name: 'Galih Permana', club: 'Gelora Busur Timur', before: 3, after: 4, s1: 261, x: 2, ten: 4 },
-  { name: 'Raka Pratama', club: 'Klub Panahan Garuda', before: 4, after: 2, s1: 236, x: 2, ten: 5, me: true },
-  { name: 'Yoga Prasetyo', club: 'Sakti Archery Club', before: 5, after: 5, s1: 226, x: 1, ten: 4 },
-  { name: 'Ilham Maulana', club: 'Wirasatya Archery', before: 6, after: 6, s1: 209, x: 0, ten: 3 },
-  { name: 'Fajar Nugroho', club: 'Harapan Panah', before: 7, after: 7, s1: 188, x: 1, ten: 2 },
-  { name: 'Teguh Santoso', club: 'Taruna Busur', before: 8, after: 8, s1: 171, x: 0, ten: 1 },
-];
-
-// Text starts measured from the 1280 capture, card-relative (card x=355, width 870).
-const COLS = {
-  pos: { left: 20, w: 60 },
-  name: { left: 83, w: 246 },
-  kat: { left: 338, w: 62 },
-  club: { left: 408, w: 172 },
-  s1: { left: 593, w: 60 },
-  s2: { left: 656, w: 60 },
-  total: { left: 715, w: 64 },
-  x: { left: 789, w: 44 },
-  ten: { left: 833, w: 44 },
-};
-
-const Leaderboard: React.FC = () => {
-  const f = useCurrentFrame();
-  const clockSec = 46 + Math.floor(f / 30);
-  const clock = `14.${String(32 + Math.floor(clockSec / 60)).padStart(2, '0')}.${String(clockSec % 60).padStart(2, '0')}`;
-  const me = ROWS.find((r) => r.me)!;
-
-  const cell: React.CSSProperties = { position: 'absolute', top: 0, height: ROW_H, display: 'flex', alignItems: 'center', fontFamily: INTER, fontSize: 12.8, color: LB_MUTED, whiteSpace: 'nowrap', boxSizing: 'border-box' };
-  const head: React.CSSProperties = { position: 'absolute', top: 0, height: 32, display: 'flex', alignItems: 'center', fontSize: 12, fontWeight: 600, letterSpacing: '0.6px', color: LB_HEAD, textTransform: 'uppercase', whiteSpace: 'nowrap', boxSizing: 'border-box' };
-
-  return (
-    <div style={{ position: 'absolute', left: LB_X, top: LB_Y, width: 1280 * LB_K, height: 800 * LB_K, overflow: 'hidden', background: LB_PAGE }}>
-    <div style={{ position: 'absolute', left: 0, top: 0, width: 1280, height: 800, background: LB_PAGE, overflow: 'hidden', fontFamily: INTER, color: '#454545', transform: `scale(${LB_K})`, transformOrigin: '0 0' }}>
-      {/* header.main-header: 76px, white, shadow */}
-      <div style={{ position: 'absolute', left: 0, top: 0, width: 1280, height: 76, background: '#FFFFFF', borderBottom: `1px solid ${LB_BORDER}`, boxShadow: '0 2px 10px rgba(0,0,0,0.06)', boxSizing: 'border-box' }}>
-        <Img src={staticFile('myarchery/logo_myarhery.svg')} style={{ position: 'absolute', left: 56, top: 21, height: 34, width: 'auto' }} />
-        <div style={{ position: 'absolute', left: 0, right: 0, top: 27, textAlign: 'center', fontFamily: POPPINS, fontSize: 16, fontWeight: 500, letterSpacing: '0.4px', color: LB_NAVY }}>GARUDA ARCHERY OPEN 2026</div>
-        <div style={{ position: 'absolute', right: 56, top: 18, height: 40, display: 'flex', alignItems: 'center', gap: 22 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontFamily: INTER, fontSize: 16, fontWeight: 500, color: '#212529' }}>
-            <Icon svg={ICON.globe} size={19} color="#212529" />
-            Indonesia
-          </div>
-          <div style={{ height: 38, boxSizing: 'border-box', border: `1px solid ${LB_BLUE}`, borderRadius: 5, padding: '0 20px', display: 'flex', alignItems: 'center', gap: 8, color: LB_BLUE, fontFamily: INTER, fontSize: 16, fontWeight: 500 }}>
-            Pelanggan
-            <Icon svg={ICON.chevronDown} size={14} color={LB_BLUE} />
+    <div style={{ flex: 'none', width: 496, boxSizing: 'border-box', padding: 8, background: GRAY_50, opacity: fade, transform: `translateX(${(1 - fade) * 12}px)` }}>
+      {/* EditorHeader: session tabs, Akumulasi Skor, close */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+        <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', gap: 8 }}>
+          {[
+            { label: 'Sesi 1', on: true, off: false },
+            { label: 'Sesi 2', on: false, off: false },
+            { label: 'S-Off', on: false, off: true },
+          ].map((tab) => (
+            <li key={tab.label}>
+              <div style={{ position: 'relative', padding: '4px 8px 0', fontSize: 14, fontWeight: 600, color: tab.off ? GRAY_200 : tab.on ? BLUE : GRAY_400 }}>
+                {tab.label}
+                {tab.on && <div style={{ position: 'absolute', top: 0, left: 8, width: '40%', height: 2, background: BLUE_200 }} />}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          <span>Akumulasi Skor</span>
+          <span style={{ color: BLUE, fontSize: 14, fontWeight: 600 }}>{PRE_TOTAL}</span>
+          <div style={{ padding: '6px 10px', color: BLUE, display: 'flex' }}>
+            <Icon svg={ICON.x} size={16} color={BLUE} />
           </div>
         </div>
       </div>
 
-      {/* .btn-back */}
-      <div style={{ position: 'absolute', left: 56, top: 104, width: 210, height: 39.6, background: LB_BLUE, borderRadius: 6, color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, fontFamily: INTER, fontSize: 14.4, fontWeight: 500, boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)', boxSizing: 'border-box' }}>
-        <Icon svg={ICON.arrowLeft} size={15} color="#FFFFFF" />
-        Kembali Ke Detail Acara
+      {/* SessionBody: End x Shot grid */}
+      <div style={{ marginTop: 8 }}>
+        <div style={{ minWidth: 480, background: '#fff', borderRadius: 8 }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', margin: 0, color: BODY, verticalAlign: 'top' }}>
+            <thead>
+              <tr>
+                <th style={{ ...head, textAlign: 'center' }}>End</th>
+                <th style={head} colSpan={SHOTS.length}>
+                  Shot
+                </th>
+                <th style={{ ...head, textAlign: 'center' }}>Total</th>
+              </tr>
+            </thead>
+            <tbody style={{ borderTop: `2px solid ${BODY}` }}>
+              {[0, 1, 2, 3, 4, 5].map((r) => {
+                const vals = r < PRE_ENDS.length ? PRE_ENDS[r] : SHOTS.map((v, j) => (landed[j] ? v : ''));
+                const rowTotal = r < PRE_ENDS.length ? endSum(PRE_ENDS[r]) : endTotal;
+                return (
+                  <tr key={r}>
+                    <td style={cell}>{r + 1}</td>
+                    {vals.map((v, j) => (
+                      <td key={j} style={cell}>
+                        <ShotSelect value={v} focused={r === PRE_ENDS.length && focus === j} />
+                      </td>
+                    ))}
+                    <td style={cell}>{rowTotal}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        {/* SessionStatsFooter */}
+        <div style={{ padding: 12, display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 48 }}>
+          {stat('X+10:', xPlus)}
+          {stat('X:', xCount)}
+          {stat('Total:', total, true)}
+        </div>
       </div>
+    </div>
+  );
+};
 
-      {/* .category-sidebar: 270px */}
-      <div style={{ position: 'absolute', left: 56, top: 168, width: 270, background: '#FFFFFF', borderRadius: 12, boxSizing: 'border-box', overflow: 'hidden', boxShadow: '0 2px 4px rgba(0,0,0,0.075)' }}>
-        <div style={{ height: 45, padding: '0 14px', display: 'flex', alignItems: 'center', fontFamily: INTER, fontSize: 12.8, fontWeight: 600, letterSpacing: '0.512px', color: LB_BLUE, textTransform: 'uppercase', borderBottom: `1px solid ${LB_PAGE}`, boxSizing: 'border-box' }}>Kategori</div>
-        {([
-          ['Barebow U-12 7m Men', 18, false],
-          ['Barebow U-12 7m Women', 36, false],
-          ['Barebow TNI/POLRI/ASN 20m Men', 72, false],
-          ['Barebow TNI/POLRI/ASN 20m Women', 20, false],
-          ['Barebow Open 20m Men', 100, true],
-          ['Barebow Open 20m Women', 60, false],
-          ['Barebow Open 50m Men', 105, false],
-          ['Barebow Open 50m Women', 42, false],
-          ['Recurve & Std Bow U9 5m Men', 9, false],
-          ['Recurve & Std Bow U9 5m Women', 12, false],
-          ['Recurve & Std Bow U12 10m Men', 61, false],
-          ['Recurve & Std Bow U15 30m Men', 52, false],
-          ['Recurve Open 70m Men', 64, false],
-          ['Compound U15 30m Men', 23, false],
-          ['Compound Open 50m Men', 31, false],
-        ] as [string, number, boolean][]).map(([label, count, on]) => {
-          const wraps = label.length > 26;
-          return (
-            <div key={label} style={{ minHeight: 31.3, padding: '7px 14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, background: on ? '#EDF0F7' : 'transparent', borderLeft: `3px solid ${on ? LB_BLUE : 'transparent'}`, fontFamily: INTER, fontSize: 12.8, fontWeight: on ? 700 : 500, color: on ? LB_BLUE : '#4B5563', boxSizing: 'border-box' }}>
-              <span style={{ lineHeight: '16px', whiteSpace: wraps ? 'normal' : 'nowrap' }}>{label}</span>
-              <span style={{ flex: 'none', padding: '1px 7px', borderRadius: 9999, fontSize: 10.88, fontWeight: 700, background: LB_BLUE, color: '#FFFFFF' }}>{count}</span>
+const Page: React.FC<{ f: number }> = ({ f }) => {
+  const open = f >= OPEN_AT && f < SAVE_AT;
+  const toastIn = t(f, SAVE_AT, SAVE_AT + 6);
+  const toastOut = 1 - t(f, TOAST_OUT, TOAST_OUT + 10);
+  return (
+    <div style={{ position: 'absolute', left: 0, top: 0, width: APP_W, minHeight: 900, display: 'flex', flexDirection: 'column', background: BASE, color: BODY, fontSize: 13, lineHeight: 1.5 }}>
+      <Header />
+      <main style={{ flex: 1, paddingTop: 70 }}>
+        <SubNav />
+        {/* Container (1320, px 12) + ContentLayoutWrapper margins 40 / 80 */}
+        <div style={{ width: 1320, boxSizing: 'border-box', margin: '40px auto 80px', padding: '0 12px' }}>
+          <Toolbar />
+          <div style={{ background: '#fff', padding: '0 30px 30px' }}>
+            <div style={{ display: 'flex', alignItems: 'flex-start' }}>
+              <div style={{ flexGrow: 1, minWidth: 0 }}>
+                <ScoreTable f={f} open={open} />
+              </div>
+              {open && <Editor f={f} />}
             </div>
-          );
-        })}
-      </div>
-
-      {/* .view-switch tabs: 216x48 at x=435 */}
-      <div style={{ position: 'absolute', left: 435, top: 168, width: 216, height: 48, background: LB_BORDER, borderRadius: 9999, padding: 4, boxSizing: 'border-box', display: 'flex' }}>
-        <div style={{ width: 107, height: 40, background: '#FFFFFF', borderRadius: 9999, color: LB_BLUE, fontFamily: INTER, fontSize: 14.4, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 1px 3px rgba(0,0,0,0.12)' }}>Kualifikasi</div>
-        <div style={{ width: 97, height: 40, color: '#4B5563', fontFamily: INTER, fontSize: 14.4, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Eliminasi</div>
-      </div>
-
-      {/* LIVE badge (#DC3545, no dot) + Diperbarui */}
-      <div style={{ position: 'absolute', right: 56, top: 184, display: 'flex', alignItems: 'center', gap: 8 }}>
-        <span style={{ background: LB_LIVE, color: '#FFFFFF', fontFamily: INTER, fontSize: 12, fontWeight: 700, padding: '3px 4.8px', borderRadius: 4, letterSpacing: '0.2px' }}>LIVE</span>
-        <span style={{ fontFamily: INTER, fontSize: 12.8, color: LB_MUTED }}>Diperbarui {clock}</span>
-      </div>
-
-      {/* main card: col-lg-9, x=435, width 900 */}
-      <div style={{ position: 'absolute', left: 355, top: 232, width: 870, background: '#FFFFFF', borderRadius: 12, boxSizing: 'border-box', overflow: 'hidden', boxShadow: '0 2px 4px rgba(0,0,0,0.075)' }}>
-        {/* card header: 85px */}
-        <div style={{ height: 85, padding: '0 20px', borderBottom: `1px solid ${LB_PAGE}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div style={{ width: 44, height: 44, borderRadius: 8, background: '#EAF0FB', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}>
-            <Icon svg={ICON.sort} size={22} color={LB_BLUE} />
-          </div>
-          <div>
-            <div style={{ fontFamily: PJS, fontSize: 16.8, lineHeight: '25.2px', fontWeight: 700, color: LB_INK }}>Barebow Open 20m Men</div>
-            <div style={{ fontFamily: INTER, fontSize: 12.8, lineHeight: '19.2px', color: LB_MUTED }}>GARUDA ARCHERY OPEN 2026</div>
           </div>
         </div>
-
-        <div style={{ position: 'relative', width: '100%', height: 73 + 12 * ROW_H }}>
-        {/* table header: 73px, bg #F9FAFB, two-line 7m- / 1 */}
-        <div style={{ position: 'absolute', left: 0, top: 0, width: 870, height: 73, background: '#F9FAFB', borderBottom: `1px solid ${LB_BORDER}`, boxSizing: 'border-box', padding: '8px 16px' }}>
-          <div style={{ ...head, height: 57, left: COLS.pos.left }}>Pos.</div>
-          <div style={{ ...head, height: 57, left: COLS.name.left }}>Atlet</div>
-          <div style={{ ...head, height: 57, left: COLS.kat.left }}>Kat.</div>
-          <div style={{ ...head, height: 57, left: COLS.club.left }}>Negara</div>
-          <div style={{ ...head, height: 57, left: COLS.s1.left, width: COLS.s1.w, flexDirection: 'column', alignItems: 'center', justifyContent: 'center', lineHeight: '15px', textAlign: 'center' }}>
-            <span>7m-</span>
-            <span>1</span>
+      </main>
+      <footer style={{ flex: 'none', height: 60, background: BLUE_50, color: BODY, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        2026 &copy; MyArchery. Designed &amp; Developed by Reka Cipta Digital
+      </footer>
+      {/* react-hot-toast, top-centre at 80 px; success style = --ma-primary-blue-50 */}
+      {f >= SAVE_AT && f < TOAST_OUT + 10 && (
+        <div style={{ position: 'absolute', left: 0, top: 80, width: APP_W, display: 'flex', justifyContent: 'center', pointerEvents: 'none', opacity: toastIn * toastOut, transform: `translateY(${(1 - toastIn) * -6}px)` }}>
+          <div style={{ display: 'flex', alignItems: 'center', padding: '8px 10px', borderRadius: 8, background: PRI_50, color: '#363636', fontSize: 13, lineHeight: 1.3, boxShadow: '0 3px 10px rgba(0,0,0,0.1), 0 3px 3px rgba(0,0,0,0.05)' }}>
+            <span style={{ width: 20, height: 20, borderRadius: '50%', background: '#61d345', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M2.5 6.2L4.9 8.5L9.5 3.8" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+            <span style={{ margin: '4px 10px' }}>Berhasil simpan skor</span>
           </div>
-          <div style={{ ...head, height: 57, left: COLS.s2.left, width: COLS.s2.w, flexDirection: 'column', alignItems: 'center', justifyContent: 'center', lineHeight: '15px', textAlign: 'center' }}>
-            <span>7m-</span>
-            <span>2</span>
-          </div>
-          <div style={{ ...head, height: 57, left: COLS.total.left, width: COLS.total.w, justifyContent: 'center' }}>Total</div>
-          <div style={{ ...head, height: 57, left: COLS.x.left, width: COLS.x.w, justifyContent: 'center' }}>X</div>
-          <div style={{ ...head, height: 57, left: COLS.ten.left, width: COLS.ten.w, justifyContent: 'center' }}>10</div>
         </div>
-
-        {/* rows: slide by rank */}
-        {ROWS.map((r) => {
-          const rank = r.before + (r.after - r.before) * t(f, MOVE, MOVE_END);
-          const isMe = r.me === true;
-          const total = isMe ? Math.round(t(f, MOVE, MOVE + 22, me.s1, me.s1 + 58)) : r.s1;
-          const x = isMe ? (f >= MOVE + 12 ? me.x + 1 : me.x) : r.x;
-          const ten = isMe ? (f >= MOVE + 12 ? me.ten + 3 : me.ten) : r.ten;
-          return (
-            <div key={r.name} style={{ position: 'absolute', left: 0, top: 73 + (rank - 1) * ROW_H, width: 870, height: ROW_H, borderBottom: `1px solid ${LB_PAGE}`, boxSizing: 'border-box' }}>
-              <div style={{ ...cell, left: COLS.pos.left, width: COLS.pos.w, color: LB_MUTED }}>{Math.round(rank)}</div>
-              <div style={{ ...cell, left: COLS.name.left, width: COLS.name.w, fontWeight: 600, color: LB_NAME, textTransform: 'uppercase' }}>{r.name}</div>
-              <div style={{ ...cell, left: COLS.kat.left, width: COLS.kat.w }}>B20.M</div>
-              <div style={{ ...cell, left: COLS.club.left, width: COLS.club.w, overflow: 'hidden', textOverflow: 'ellipsis' }}>{r.club}</div>
-              <div style={{ ...cell, left: COLS.s1.left, width: COLS.s1.w, justifyContent: 'center' }}>{total}</div>
-              <div style={{ ...cell, left: COLS.s2.left, width: COLS.s2.w, justifyContent: 'center' }}>0</div>
-              <div style={{ ...cell, left: COLS.total.left, width: COLS.total.w, justifyContent: 'center', color: LB_INK }}>{total}</div>
-              <div style={{ ...cell, left: COLS.x.left, width: COLS.x.w, justifyContent: 'center' }}>{x}</div>
-              <div style={{ ...cell, left: COLS.ten.left, width: COLS.ten.w, justifyContent: 'center' }}>{ten}</div>
-            </div>
-          );
-        })}
-
-        {/* extra rows below the fold */}
-        {[
-          ['Putri Lestari', 'Archery Club Bandung Raya', 9, 164, 0, 3],
-          ['Hendra Kusuma', 'Busur Nusantara', 10, 150, 0, 2],
-          ['Sandi Wijaya', 'Gelora Busur Timur', 11, 147, 1, 1],
-          ['Adi Nugraha', 'Sakti Archery Club', 12, 139, 0, 1],
-        ].map(([name, club, pos, s1, x, ten]) => (
-          <div key={String(name)} style={{ position: 'absolute', left: 0, top: 73 + (Number(pos) - 1) * ROW_H, width: 870, height: ROW_H, borderBottom: `1px solid ${LB_PAGE}`, boxSizing: 'border-box' }}>
-            <div style={{ ...cell, left: COLS.pos.left, width: COLS.pos.w }}>{pos}</div>
-            <div style={{ ...cell, left: COLS.name.left, width: COLS.name.w, fontWeight: 600, color: LB_NAME, textTransform: 'uppercase' }}>{String(name)}</div>
-            <div style={{ ...cell, left: COLS.kat.left, width: COLS.kat.w }}>B20.M</div>
-            <div style={{ ...cell, left: COLS.club.left, width: COLS.club.w }}>{String(club)}</div>
-            <div style={{ ...cell, left: COLS.s1.left, width: COLS.s1.w, justifyContent: 'center' }}>{s1}</div>
-            <div style={{ ...cell, left: COLS.s2.left, width: COLS.s2.w, justifyContent: 'center' }}>0</div>
-            <div style={{ ...cell, left: COLS.total.left, width: COLS.total.w, justifyContent: 'center', color: LB_INK }}>{s1}</div>
-            <div style={{ ...cell, left: COLS.x.left, width: COLS.x.w, justifyContent: 'center' }}>{x}</div>
-            <div style={{ ...cell, left: COLS.ten.left, width: COLS.ten.w, justifyContent: 'center' }}>{ten}</div>
-          </div>
-        ))}
-        </div>
-      </div>
-    </div>
+      )}
     </div>
   );
 };
 
-/** Hand-drawn pencil loop that hugs the box: same look as the shared Circle but ~2px clearance. */
-const PencilLoop: React.FC<{ x: number; y: number; w: number; h: number; start: number; dur?: number; color?: string; width?: number }> = ({ x, y, w, h, start, dur = 18, color = PENCIL, width = 3 }) => {
-  const f = useCurrentFrame();
-  const p = t(f, start, start + dur, 0, 1, EASE_IN_OUT);
-  const cx = x + w / 2;
-  const cy = y + h / 2;
-  const rx = w / 2 + 8;
-  const ry = h / 2 + 2;
-  const d = `M ${cx - rx} ${cy + 1}
-    C ${cx - rx - 2} ${cy - ry}, ${cx + rx + 2} ${cy - ry - 2}, ${cx + rx + 1} ${cy + 1}
-    C ${cx + rx + 3} ${cy + ry + 1}, ${cx - rx - 1} ${cy + ry + 2}, ${cx - rx + 4} ${cy}
-    C ${cx - rx + 8} ${cy - ry * 0.5}, ${cx - rx * 0.1} ${cy - ry - 2}, ${cx + rx * 0.2} ${cy - ry - 1}`;
-  const len = 2 * Math.PI * Math.max(rx, ry) * 1.25;
-  return (
-    <svg style={{ position: 'absolute', inset: 0, overflow: 'visible', pointerEvents: 'none' }} width="100%" height="100%">
-      <path d={d} fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" strokeDasharray={len} strokeDashoffset={len * (1 - p)} />
-    </svg>
-  );
-};
+/* ---------- cursor path (canvas px) ---------- */
+const CLICKS = [OPEN_CLICK, ...SHOT_CLICK, CLOSE_CLICK];
+const CURSOR_KEYS: [number, number, number][] = (() => {
+  const keys: [number, number, number][] = [
+    [0, 700, 470],
+    [24, 820, 540],
+    [OPEN_CLICK, CHEV.x, CHEV.y],
+    [OPEN_CLICK + 18, CHEV.x, CHEV.y],
+  ];
+  let prev = { x: CHEV.x, y: CHEV.y };
+  SHOT_CLICK.forEach((c, j) => {
+    const target = { x: SHOT_X[j], y: SHOT_Y };
+    keys.push([c - 14, prev.x, prev.y], [c, target.x, target.y]);
+    prev = target;
+  });
+  keys.push([CLOSE_CLICK - 14, prev.x, prev.y], [CLOSE_CLICK, CLOSE.x, CLOSE.y], [CLOSE_CLICK + 20, REST.x, REST.y]);
+  return keys.map(([f, x, y]): [number, number, number] => [f, x * K, y * K]);
+})();
 
 const MyArchery: React.FC = () => {
   const f = useCurrentFrame();
-  // Fade out reaches full base by the last frame (TOTAL - 1), so frame 0 == last frame exactly.
-  const veil = Math.max(1 - t(f, 0, 12), t(f, TOTAL - 12, TOTAL - 1, 0, 1, EASE_IN_OUT));
-  // The circle sits on Raka Pratama's row at rank 2 after the move: card top + card header + table head + one row.
-  const CARD_X = 355;
-  const CARD_W = 870;
-  const CARD_Y = 232;
-  const rank2Top = LB_Y + (CARD_Y + 85 + 73 + ROW_H) * LB_K;
+  // Loop: frame 0 and the last frame are both the base colour (lib/motion loopOut rule);
+  // the page fades in over the first 6 frames (0.2 s) and fades to base over the last 12.
+  const veil = Math.max(1 - t(f, 0, 6), t(f, TOTAL - 12, TOTAL - 1, 0, 1, EASE_IN_OUT));
+  // Row of Raka Pratama after the move (rank 3): the Circle hugs it
+  const ROW3_TOP = ROW_TOP(2);
   return (
     <div style={{ position: 'absolute', inset: 0, background: BASE, overflow: 'hidden' }}>
-      <Phone />
-      <Leaderboard />
-      <PencilLoop x={LB_X + (CARD_X + 16) * LB_K} y={rank2Top} w={(COLS.club.left + COLS.club.w - 16) * LB_K} h={ROW_H * LB_K} start={CIRCLE_AT} color={PENCIL} width={3} />
-      <Note x={LB_X + CARD_X * LB_K} y={LB_Y + 800 * LB_K + 22} text="line to leaderboard in seconds" start={NOTE_AT} color={PENCIL} maxWidth={420} />
-      <div style={{ position: 'absolute', inset: 0, background: BASE, opacity: veil, pointerEvents: 'none' }} />
+      <AppFrame width={APP_W} background={BASE} fontFamily={INTER} color={BODY}>
+        <Page f={f} />
+      </AppFrame>
+      <Cursor keys={CURSOR_KEYS} clicks={CLICKS} />
+      {/* loop around the updated Total cell (x 978-1086 app) on Raka's new row */}
+      <Circle x={978 * K} y={ROW3_TOP * K} w={108 * K} h={ROW_H * K} start={CIRCLE_AT} color={PENCIL} width={3} />
+      <Note x={900 * K} y={748 * K} text={'scored at the desk,\nranked live'} start={NOTE_AT} color={PENCIL} maxWidth={440} />
+      <div style={{ position: 'absolute', inset: 0, background: BASE, opacity: veil, pointerEvents: 'none', zIndex: 60 }} />
     </div>
   );
 };

@@ -6,11 +6,11 @@ import fs from 'node:fs';
 const out = '../public/exhibits';
 fs.mkdirSync(out, { recursive: true });
 const argIdx = process.argv.indexOf('--only');
-const base = ['pro-archery', 'myarchery', 'campaignforge', 'opencode', 'blazz'];
+const base = ['pro-archery', 'pro-archery-shop', 'myarchery', 'campaignforge', 'opencode', 'blazz'];
 // Each exhibit has a landscape cut (<id>) and a portrait phone cut (<id>-m, 1080x1350).
 const ids = argIdx > -1 ? [process.argv[argIdx + 1]] : [...base, ...base.map((b) => `${b}-m`)];
 const posterFrame = {
-  'pro-archery-m': 150, 'myarchery-m': 200, 'campaignforge-m': 210, 'opencode-m': 100, 'blazz-m': 210, 'pro-archery': 150, myarchery: 200, campaignforge: 210, opencode: 150, blazz: 210 };
+  'pro-archery-m': 150, 'pro-archery-shop-m': 150, 'pro-archery-shop': 150, 'myarchery-m': 200, 'campaignforge-m': 210, 'opencode-m': 100, 'blazz-m': 210, 'pro-archery': 150, myarchery: 200, campaignforge: 210, opencode: 150, blazz: 210 };
 const run = (args) => execFileSync('npx', ['remotion', ...args], { stdio: 'inherit' });
 
 for (const id of ids) {

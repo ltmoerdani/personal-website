@@ -1,19 +1,18 @@
 import type { CamKey } from '../lib/Camera';
 
-// Portrait cut for the MyArchery exhibit (myarchery-m). Scene: src/exhibits/MyArchery.tsx.
-// Layout: phone (scoring app) x 24-395, y 36-838; live page x 390+ (card x 724-1541);
-// pencil loop round Raka's row (rank 2) x ~739-1258 at y 449-491; note x 724-1144 at y 814.
-// Timeline: taps 30-106, 6th arrow -> Ringkasan Rambahan at 106, save 130, next end 136,
-// row move 145-179, Circle 210-228, Note 219-254 (fully typed by 254, held to the fade).
-export const background = '#EEF1F4';
+// Portrait cut for the MyArchery admin exhibit (myarchery-m). Scene: src/exhibits/MyArchery.tsx.
+// Scene px (1600x1000): chevron of Raka Pratama's row ~ (1464, 722); score editor x 935-1487,
+// y 417-841; end-6 shot row y ~ 778; close X ~ (1458, 450); after the save the Total cell is
+// x 1073-1221 on row 3 (y 552-591); toast x 694-904, y 89-115; note x 1000-1260, y 831-900.
+// Timeline: chevron click 36 (editor 37), shots 70-160, close click 184 (toast 188),
+// rows reorder 192-206, circle 214-232, note 222-260.
+export const background = '#F8F8FB';
 export const keys: CamKey[] = [
-  [0, 209, 437, 1.66], // phone: header, keypad, save button in frame (view 651x813)
-  [150, 209, 437, 1.66], // hold through the taps, the summary switch and the save press
-  // z 1.6 (brief minimum): view x 653-1328, y 156-1000 — circled row (449-491) and full
-  // note (814-850, ends at x 1144) are both inside with margin.
-  [170, 991, 578, 1.6], // pan to the card before the rank move
-  [215, 991, 578, 1.6], // hold on the rank move and the loop drawing over row 2
-  [292, 991, 578, 1.6], // hold while the note types out (complete by 254) and is read
-  [318, 209, 437, 1.66], // back to the frame-0 framing as the fade begins
-  [330, 209, 437, 1.66], // identical to frame 0 for a seamless loop
+  [0, 1200, 475, 1.6], // full width: table, chevron, editor on open (view x 862-1537)
+  [55, 1200, 475, 1.6], // hold on the chevron click and the editor opening
+  [70, 1200, 560, 1.8], // zoom to the score grid before the first shot (view x 900-1500)
+  [170, 1200, 560, 1.8], // hold: six shots, footer X+10 / X / Total count up
+  [186, 1000, 490, 1.6], // move as the panel closes: toast, Total 266, row reorder, circle, note
+  [344, 1000, 490, 1.6], // hold (view x 662-1338, y 68-912): toast, circle and two-line note fully in
+  [360, 1200, 475, 1.6], // back to the frame-0 framing, identical to frame 0 (the loop fade hides the move)
 ];
