@@ -81,6 +81,10 @@ html:has(.home) { background: #EEF1F4; }
 
 .h-section { padding: var(--section-y) 0; }
 .h-section.on-ink { background: var(--ink-bg); color: var(--ink-text); }
+.h-stage { background: var(--ink-bg); color: var(--ink-text); }
+/* the stage runs up behind the sticky nav, so the bar reads as part of the night scene */
+.h-nav + main > .h-stage:first-child { margin-top: -64px; padding-top: 64px; }
+html:has(.home) { scroll-padding-top: 72px; }
 
 /* margin note: the editor's annotation. Not uppercase, not above the heading. */
 .h-note {
@@ -125,6 +129,11 @@ html:has(.home) { background: #EEF1F4; }
 .h-btn:active { transform: translateY(1px); }
 .h-btn--primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .h-btn--primary:hover { background: var(--accent-press); border-color: var(--accent-press); color: var(--on-accent); }
+/* on dark surfaces the primary turns pale so it stays the brightest thing */
+.on-ink .h-btn--primary { background: var(--accent-on-ink); border-color: var(--accent-on-ink); color: var(--ink-bg); }
+.on-ink .h-btn--primary:hover { background: var(--ink-text); border-color: var(--ink-text); color: var(--ink-bg); }
+.on-ink .h-btn:not(.h-btn--primary) { border-color: color-mix(in srgb, var(--ink-text) 45%, transparent); }
+.on-ink .h-btn:not(.h-btn--primary):hover { border-color: var(--ink-text); }
 .h-btn .h-arrow { transition: transform var(--dur-fast) var(--ease-out); }
 .h-btn:hover .h-arrow { transform: translateX(4px); }
 

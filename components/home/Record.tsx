@@ -4,6 +4,7 @@ import './styles/record.css';
 import Image from 'next/image';
 import { useLocale } from 'next-intl';
 import { T } from '@/components/T';
+import { Atmos } from './Atmos';
 
 /** The issuer's own mark, shown small beside the entry as attribution.
     Decorative: the issuer is named in the text. */
@@ -123,7 +124,8 @@ function Label({ mark, children }: { mark?: Mark; children: React.ReactNode }) {
 export function Record() {
   const en = useLocale() !== 'id';
   return (
-    <section id="record" className="h-section" aria-labelledby="record-title">
+    <section id="record" className="h-section h-record-section has-atmos" aria-labelledby="record-title">
+      <Atmos grid lamp ruler />
       <div className="h-frame">
         <aside className="h-margin">
           <p className="h-note">

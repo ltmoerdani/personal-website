@@ -3,6 +3,7 @@
 import './styles/practice.css';
 import './styles/help.css';
 import { Link } from '@/i18n/navigation';
+import { Atmos } from './Atmos';
 import { T } from '@/components/T';
 
 /**
@@ -93,7 +94,8 @@ const problems: Problem[] = [
 
 export function Help() {
   return (
-    <section id="help" className="h-section" aria-labelledby="help-title">
+    <section id="help" className="h-section has-atmos" aria-labelledby="help-title">
+      <Atmos spill grid lamp ruler />
       <div className="h-frame">
         <aside className="h-margin">
           <p className="h-note">

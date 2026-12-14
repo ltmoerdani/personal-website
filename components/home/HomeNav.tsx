@@ -22,15 +22,32 @@ export function HomeNav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [current, setCurrent] = useState<string | null>(null);
+  // Dark bar when a dark (.on-ink) section sits under the bar.
+  const [ink, setInk] = useState(false);
   const menuRef = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
 
-  // Rule under the bar only once the page has moved.
+  // Rule under the bar only once the page has moved; ink mode follows the
+  // section under the bar. Measured at most once per frame.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 8);
+      const el = document.elementsFromPoint(window.innerWidth / 2, 32).find((n) => !n.closest('.h-nav') && !!n.closest('main, .h-close'));
+      setInk(!!el?.closest('.on-ink'));
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   // Mark the section in the middle of the viewport as current.
@@ -99,19 +116,6 @@ export function HomeNav() {
       );
     });
 
-  const workWithMe = (onClick?: () => void) => (
-    <li>
-      <Link
-        href="/work-with-me"
-        className="h-nav__link"
-        aria-current={pathname === '/work-with-me' ? 'page' : undefined}
-        onClick={onClick}
-      >
-        <T en="Work with me" id="Kerja sama" />
-      </Link>
-    </li>
-  );
-
   const writing = (onClick?: () => void) => (
     <li>
       <Link href="/writing" className="h-nav__link" onClick={onClick}>
@@ -142,13 +146,15 @@ export function HomeNav() {
   );
 
   return (
-    <nav className={`h-nav ${scrolled ? 'is-scrolled' : ''}`} aria-label={locale === 'id' ? 'Utama' : 'Main'}>
+    <nav
+      className={`h-nav ${scrolled ? 'is-scrolled' : ''} ${ink ? 'is-ink' : ''}`.trim()}
+      aria-label={locale === 'id' ? 'Utama' : 'Main'}
+    >
       <div className="h-nav__bar">
         {mark}
 
         <ul className="h-nav__links">
           {links(sections.slice(0, 2))}
-          {workWithMe()}
           {links(sections.slice(2, 3))}
           {writing()}
           {links(sections.slice(3))}
@@ -156,6 +162,14 @@ export function HomeNav() {
 
         <div className="h-nav__end">
           {lang}
+          <Link
+            href="/work-with-me"
+            className="h-nav__cta"
+            aria-current={pathname === '/work-with-me' ? 'page' : undefined}
+          >
+            <T en="Work with me" id="Kerja sama" />
+            <span className="h-nav__cta-arrow" aria-hidden="true">→</span>
+          </Link>
           <button
             ref={menuRef}
             type="button"
@@ -181,11 +195,12 @@ export function HomeNav() {
       >
         <ul>
           {links(sections.slice(0, 2), () => setOpen(false))}
-          {workWithMe(() => setOpen(false))}
           {links(sections.slice(2, 3), () => setOpen(false))}
           {writing(() => setOpen(false))}
           {links(sections.slice(3), () => setOpen(false))}
         </ul>
+        {/* Below 560px the bar has no language toggle, so it lives here. */}
+        <div className="h-nav__sheet-lang">{lang}</div>
       </div>
     </nav>
   );

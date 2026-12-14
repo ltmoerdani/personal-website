@@ -4,6 +4,7 @@ import './styles/method.css';
 import { useLocale } from 'next-intl';
 import { T } from '@/components/T';
 import { Redline } from './Redline';
+import { Atmos } from './Atmos';
 import { useInView } from './useInView';
 
 const principles = [
@@ -58,7 +59,12 @@ function Correction() {
 
 export function Method() {
   return (
-    <section id="approach" className="h-section h-method" aria-labelledby="approach-title">
+    <section
+      id="approach"
+      className="h-section h-method on-ink has-atmos h-method--blueprint"
+      aria-labelledby="approach-title"
+    >
+      <Atmos grid lamp ruler />
       <div className="h-frame">
         <aside className="h-margin">
           <p className="h-note">

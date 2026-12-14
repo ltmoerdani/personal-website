@@ -1,11 +1,23 @@
 # 🧠 WORKLOG — ltmoerdani.com
 
 **Project:** ltmoerdani.com — Personal portfolio (Laksmana Tri Moerdani, Fractional CPO)
-**Updated:** 2026-07-12 | **Status:** In development
+**Updated:** 2026-12-15 | **Status:** In development
 
 ---
 
 ## ⚡ Session Handoff
+
+| Field | Value |
+|-------|-------|
+| **Last Session** | 2026-12-15 — Landing Atmosphere docs (`docs/design/landing-redesign.md`: Atmosphere section, Bans, Hero/Journey/Nav/Ledger/Closing notes). No commit made. |
+| **Worked On** | **LANDING ATMOSPHERE (docs only).** Documented the uncommitted landing pass on `feat/landing-redline`: drafting-table atmosphere (`Atmos`, `Lamp`, `DraftCanvas`, `atmos.css`), section rhythm, full-colour portrait and Journey logos, filled "Work with me" nav button with ink bar. Code was read, not changed. |
+| **Stopped At** | Design doc updated. Code changes (22 modified, 4 new files) are still uncommitted. |
+| **Next Action** | → (a) Owner reviews the atmosphere pass in the browser (desktop, tablet, phone, reduced motion). (b) Decide: align `DraftCanvas.tsx` header comment ("one still drawing") with the code (7 static strokes), and the Tokens note "Moves ≤ 16px" with `h-title-in` (28px) and the stage sink. (c) Commit when approved. |
+| **Open Issues** | (1) Uncommitted landing work on `feat/landing-redline`. (2) `DraftCanvas.tsx` comment says reduced motion draws one stroke; code draws seven. (3) `landing-redesign.md` Tokens "Moves ≤ 16px" and "all removed under reduced motion" no longer hold exactly (see Next Action b). (4) `GET /favicon.ico 404` — no favicon yet. (5) Next.js 16 `middleware.ts` deprecation warning (still functional, monitor). (6) Branch not yet merged to main. |
+
+---
+
+## ⚡ Previous Session (2026-07-12)
 
 | Field | Value |
 |-------|-------|
@@ -48,6 +60,11 @@
 ---
 
 ## ✅ COMPLETED (Recent)
+
+### 📅 2026-12-15 — Landing Atmosphere: docs for the lifted bans
+| ID | Tag | Task — Impact | Time |
+|----|-----|---------------|------|
+| DOC-10 | `docs` | `docs/design/landing-redesign.md` — Bans updated (gradients and infinite animations lifted on owner decision, rules pointing to Atmosphere); new "Atmosphere (15 Dec 2026)" section (art direction, layers, reduced-motion and touch rules, section rhythm table, `<Atmos>` props); Hero, Journey (tiles no longer greyscale), Nav (Work with me button, ink bar), Ledger and Closing (WhatsApp) notes corrected against the code | ~30min |
 
 ### 📅 2026-07-12 — Session 7: CampaignForge Case Study
 | ID | Tag | Task — Impact | Time |

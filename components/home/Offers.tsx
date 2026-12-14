@@ -7,6 +7,7 @@ import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { T } from '@/components/T';
 import { EMAIL, waLink } from '@/lib/contact';
+import { Atmos } from './Atmos';
 
 /**
  * The work-with-me page: four ways in, chosen by situation, not by service
@@ -258,31 +259,35 @@ export function Offers() {
 
   return (
     <>
-      <header id="top" className="h-section h-offers__intro">
-        <div className="h-frame">
-          <aside className="h-margin">
-            <p className="h-note">
-              <T
-                en="Prices depend on the scope, so we talk about them after the first conversation, once the problem is clear."
-                id="Harga tergantung cakupan kerja, jadi kita bicarakan setelah obrolan pertama, saat masalahnya sudah jelas."
-              />
-            </p>
-          </aside>
-          <div className="h-body">
-            <h1 className="h-offers__title">
-              <T en="Four ways to work together." id="Empat cara bekerja sama." />
-            </h1>
-            <p className="h-lead h-offers__lead">
-              <T
-                en="From one conversation about a problem, to leading your product for the long run. You don’t need to know which one you need: tell me what’s going on and I’ll suggest one."
-                id="Dari satu obrolan tentang masalah, sampai memimpin produk Anda dalam jangka panjang. Anda tidak perlu tahu mana yang dibutuhkan: ceritakan situasinya, nanti saya sarankan yang pas."
-              />
-            </p>
+      <div className="h-stage on-ink has-atmos">
+        <Atmos aurora vignette grid lamp canvas />
+        <header id="top" className="h-section h-offers__intro">
+          <div className="h-frame">
+            <aside className="h-margin">
+              <p className="h-note">
+                <T
+                  en="Prices depend on the scope, so we talk about them after the first conversation, once the problem is clear."
+                  id="Harga tergantung cakupan kerja, jadi kita bicarakan setelah obrolan pertama, saat masalahnya sudah jelas."
+                />
+              </p>
+            </aside>
+            <div className="h-body">
+              <h1 className="h-offers__title">
+                <T en="Four ways to work together." id="Empat cara bekerja sama." />
+              </h1>
+              <p className="h-lead h-offers__lead">
+                <T
+                  en="From one conversation about a problem, to leading your product for the long run. You don’t need to know which one you need: tell me what’s going on and I’ll suggest one."
+                  id="Dari satu obrolan tentang masalah, sampai memimpin produk Anda dalam jangka panjang. Anda tidak perlu tahu mana yang dibutuhkan: ceritakan situasinya, nanti saya sarankan yang pas."
+                />
+              </p>
+            </div>
           </div>
-        </div>
-      </header>
+        </header>
+      </div>
 
-      <section className="h-section h-offers__choose" aria-labelledby="choose-title">
+      <section className="h-section h-offers__choose has-atmos" aria-labelledby="choose-title">
+        <Atmos grid lamp ruler />
         <div className="h-frame">
           <aside className="h-margin">
             <p className="h-note">
@@ -312,7 +317,8 @@ export function Offers() {
         </div>
       </section>
 
-      <section className="h-section h-offers__list" aria-label={locale === 'id' ? 'Rincian tiap cara' : 'Each way in detail'}>
+      <section className="h-section h-offers__list has-atmos" aria-label={locale === 'id' ? 'Rincian tiap cara' : 'Each way in detail'}>
+        <Atmos grid lamp />
         <div className="h-frame">
           <div className="h-full h-offers__stack">
             {offers.map((o) => (
@@ -322,7 +328,8 @@ export function Offers() {
         </div>
       </section>
 
-      <section className="h-section on-ink h-offers__how" aria-labelledby="how-title">
+      <section className="h-section on-ink h-offers__how has-atmos" aria-labelledby="how-title">
+        <Atmos aurora vignette grid lamp />
         <div className="h-frame">
           <aside className="h-margin">
             <p className="h-note">
@@ -342,7 +349,8 @@ export function Offers() {
         </div>
       </section>
 
-      <section className="h-section h-offers__faq" aria-labelledby="faq-title">
+      <section className="h-section h-offers__faq has-atmos" aria-labelledby="faq-title">
+        <Atmos aurora paper grid lamp ruler />
         <div className="h-frame">
           <aside className="h-margin">
             <p className="h-note">

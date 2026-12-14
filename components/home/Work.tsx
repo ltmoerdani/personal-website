@@ -7,6 +7,7 @@ import { Link } from '@/i18n/navigation';
 import { T } from '@/components/T';
 import { useInstallCount, formatInstalls } from '@/lib/useInstallCount';
 import { Exhibit } from './Exhibit';
+import { Atmos } from './Atmos';
 
 /* ── Featured: Pro Archery, four phases in order ─────────────────────── */
 
@@ -59,7 +60,8 @@ function Featured() {
   const reached = Math.floor(p * (phases.length - 1) + 0.0001);
 
   return (
-    <article className="h-feat on-ink" aria-labelledby="feat-title">
+    <article className="h-feat on-ink has-atmos" aria-labelledby="feat-title">
+      <Atmos aurora vignette grid lamp />
       <div className="h-frame">
         <div className="h-margin">
           <p className="h-note">
@@ -336,7 +338,8 @@ export function Work() {
 
   return (
     <section id="work" className="h-work" aria-labelledby="work-title">
-      <div className="h-section h-work__head">
+      <div className="h-section h-work__head has-atmos">
+        <Atmos grid lamp ruler spill />
         <div className="h-frame">
           <aside className="h-margin">
             <p className="h-note">
@@ -356,7 +359,8 @@ export function Work() {
 
       <Featured />
 
-      <div className="h-section h-work__index">
+      <div className="h-section h-work__index has-atmos">
+        <Atmos grid lamp />
         <div className="h-frame">
           <aside className="h-margin">
             <p className="h-note">

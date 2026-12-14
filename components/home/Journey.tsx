@@ -4,6 +4,7 @@ import './styles/journey.css';
 import { useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { T } from '@/components/T';
+import { Atmos } from './Atmos';
 
 type Mark = { src: string; w: number; h: number; lockup?: boolean };
 
@@ -105,6 +106,7 @@ export function Journey() {
   const locale = useLocale();
   const [active, setActive] = useState(0);
   const items = useRef<(HTMLLIElement | null)[]>([]);
+  const listRef = useRef<HTMLOListElement | null>(null);
 
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -119,11 +121,41 @@ export function Journey() {
     return () => io.disconnect();
   }, []);
 
+  // Scroll progress rail: sets --jp (0 to 1) on the list while it passes the
+  // middle of the viewport. One frame per scroll burst; off for reduced motion.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      list.style.setProperty('--jp', '1');
+      return;
+    }
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = list.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (window.innerHeight * 0.5 - rect.top) / rect.height));
+      list.style.setProperty('--jp', String(p));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
   const now = locale === 'id' ? 'sekarang' : 'now';
   const a = entries[active];
 
   return (
-    <section id="timeline" className="h-section on-ink h-journey" aria-labelledby="timeline-title">
+    <section id="timeline" className="h-section on-ink h-journey has-atmos" aria-labelledby="timeline-title">
+      <Atmos aurora vignette grid lamp ruler />
       <div className="h-frame">
         <aside className="h-margin">
           <p className="h-note">2007 – 2026</p>
@@ -150,7 +182,7 @@ export function Journey() {
           </div>
         </div>
 
-        <ol className="h-body h-journey__list" reversed>
+        <ol ref={listRef} className="h-body h-journey__list" reversed>
           {entries.map((e, i) => (
             <li
               key={e.from + e.org}

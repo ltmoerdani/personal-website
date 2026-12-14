@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { T } from '@/components/T';
 import { useInView } from './useInView';
 import { PencilUnderline } from './Redline';
+import { Atmos } from './Atmos';
 import { useLocale } from 'next-intl';
 import { EMAIL, waLink } from '@/lib/contact';
 
@@ -33,7 +34,8 @@ export function Closing() {
   }
 
   return (
-    <footer id="contact" className="h-section on-ink h-close" aria-labelledby="contact-title">
+    <footer id="contact" className="h-section on-ink h-close has-atmos" aria-labelledby="contact-title">
+      <Atmos aurora vignette grid lamp />
       <div className="h-frame">
         <p className="h-note h-margin">
           <T

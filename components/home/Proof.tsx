@@ -3,6 +3,7 @@
 import './styles/proof.css';
 import { T } from '@/components/T';
 import { InView } from './useInView';
+import { Atmos } from './Atmos';
 
 type Quote = {
   name: string;
@@ -68,7 +69,8 @@ function Stars() {
 
 export function Proof() {
   return (
-    <section id="proof" className="h-section h-proof" aria-labelledby="proof-title">
+    <section id="proof" className="h-section h-proof has-atmos" aria-labelledby="proof-title">
+      <Atmos aurora paper grid lamp ruler />
       <div className="h-frame">
         <aside className="h-margin">
           <p className="h-note">

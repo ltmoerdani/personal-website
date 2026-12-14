@@ -1,5 +1,10 @@
-/* A ledger: rules do a job here (they separate entries in a record). */
-.h-ledger { padding-bottom: 0; }
+/* A ledger: rules do a job here (they separate entries in a record).
+   It sits on the dark stage under the hero, so its rules and labels are ink. */
+.h-ledger { padding-bottom: var(--s-9); --line: var(--ink-line); }
+.h-ledger .h-ledger__grid { border-top-color: color-mix(in srgb, var(--ink-text) 70%, transparent); }
+.h-ledger .h-ledger__cell + .h-ledger__cell { box-shadow: inset 1px 0 0 var(--ink-line); }
+.h-ledger .h-ledger__label { color: var(--ink-muted); }
+.h-ledger .h-ledger__value { color: var(--ink-text); }
 .h-ledger__grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));

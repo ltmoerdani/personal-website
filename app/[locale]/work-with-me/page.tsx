@@ -6,6 +6,7 @@ import { display, text } from '@/components/home/fonts';
 import { HomeNav } from '@/components/home/HomeNav';
 import { Offers } from '@/components/home/Offers';
 import { Closing } from '@/components/home/Closing';
+import { Lamp } from '@/components/home/Lamp';
 import { locales, defaultLocale, siteBaseUrl, type Locale } from '@/i18n/config';
 
 export function generateStaticParams() {
@@ -62,6 +63,8 @@ export default async function WorkWithMePage({
         <Offers />
       </main>
       <Closing />
+      <Lamp />
+      <div className="h-grain" aria-hidden="true" />
     </div>
   );
 }

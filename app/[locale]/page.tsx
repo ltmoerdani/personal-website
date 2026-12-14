@@ -12,6 +12,8 @@ import { Journey } from '@/components/home/Journey';
 import { Proof } from '@/components/home/Proof';
 import { Record } from '@/components/home/Record';
 import { Closing } from '@/components/home/Closing';
+import { Atmos } from '@/components/home/Atmos';
+import { Lamp } from '@/components/home/Lamp';
 import { siteBaseUrl } from '@/i18n/config';
 
 export default async function HomePage({
@@ -54,8 +56,13 @@ export default async function HomePage({
       </a>
       <HomeNav />
       <main id="main">
-        <Hero />
-        <Ledger />
+        {/* Hero and figures share one lit stage, so the light runs on
+            unbroken behind both and only breaks at the paper below. */}
+        <div className="h-stage on-ink has-atmos">
+          <Atmos aurora vignette grid lamp canvas />
+          <Hero />
+          <Ledger />
+        </div>
         <Help />
         <Work />
         <Practice />
@@ -65,6 +72,8 @@ export default async function HomePage({
         <Record />
       </main>
       <Closing />
+      <Lamp />
+      <div className="h-grain" aria-hidden="true" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}

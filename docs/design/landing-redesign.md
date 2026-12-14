@@ -35,34 +35,85 @@ Fonts: **Newsreader** (display, quotes; editorial newspaper voice with optical s
 Spacing scale: 4 8 12 16 24 32 48 64 96 128 160 (`--s-1` … `--s-11`).
 Type scale (rem): 0.875, 1, 1.125 (body), 1.375, 1.75, 2.25, 3, 4, display clamp.
 Radius: square corners (2px on buttons), portrait is a plain rectangle.
-Motion: `--dur-fast` 180ms, `--dur` 280ms, `--dur-slow` 400ms, ease `cubic-bezier(.2,.7,.2,1)`. Moves ≤ 16px. All removed under `prefers-reduced-motion`.
+Motion: `--dur-fast` 180ms, `--dur` 280ms, `--dur-slow` 400ms, ease `cubic-bezier(.2,.7,.2,1)`. Interface moves ≤ 16px; the scroll-driven section titles rise 28px (see Atmosphere). All motion is removed or frozen under `prefers-reduced-motion`.
 
 ## Bans (house rules)
 
-No gradients, eyebrows, middot pill rows, thick left borders, decorative 01/02/03, infinite animations, emoji icons, hype words. Accent only on: the pencil marks, the one primary CTA per screen, focus ring. One exception (owner request, 14 Dec 2026): the LinkedIn button in the closing is LinkedIn blue (#0A66C2, hover #004182), sized like the secondary "Copy address" button, because it reproduces the pre-redesign footer button from commit 79909e9. The colour is local to `closing.css` (`--li-blue`, `--li-blue-press`), not a Redline token. The email button stays the one primary action.
+No eyebrows, middot pill rows, thick left borders, decorative 01/02/03, emoji icons, hype words. Gradients and infinite animations were lifted from this list on purpose (owner decision, 15 Dec 2026, so the page feels less flat); the rules that replace them are in [Atmosphere](#atmosphere-15-dec-2026): every moving layer is decorative (`aria-hidden`, `pointer-events: none`), stops under `prefers-reduced-motion`, the cursor lamp is off on touch, and the hero canvas pauses off screen, runs at 30fps and caps DPR at 1.5. Accent only on: the pencil marks, the one primary CTA per screen, focus ring. One exception (owner request, 14 Dec 2026): the LinkedIn button in the closing is LinkedIn blue (#0A66C2, hover #004182), sized like the secondary "Copy address" button, because it reproduces the pre-redesign footer button from commit 79909e9. The colour is local to `closing.css` (`--li-blue`, `--li-blue-press`), not a Redline token. The email button stays the one primary action.
 
 ## Structure (each section has one job)
 
 | Section | id | Job | Signature moment |
 |---|---|---|---|
-| Nav | — | wayfinding, language, contact | current section marked with `aria-current` |
+| Nav | — | wayfinding, language, contact | current section marked with `aria-current`; a filled "Work with me" button at the right end of the bar (to `/work-with-me`); the bar turns ink while a dark section sits under it |
 | Hero | `top` | thesis + who | load choreography: pencil strikes "engineering", writes "clarity"; three hand-set lines |
-| Ledger | — | the numbers, as a ledger row | figures count up once in view |
+| Ledger | — | the numbers, as a ledger row | figures count up once in view; sits on the dark hero stage with ink rules and labels |
 | Practice | `practice` | three ways to work with Oci | typographic list, varied scale (not 3 cards) |
 | Work | `work` | proof of work | Pro Archery phases fill along a rail as you scroll; index as a two-column ledger |
 | Method | `approach` | how decisions get made | second pencil edit |
 | Journey | `timeline` | twenty years | sticky year numeral that changes as entries pass; each entry carries the employer's mark on a light tile |
 | Proof | `proof` | what clients said | rating cue, lead quote, feature card, four reviews |
 | Record | `record` | recognition + credentials | a real table/ledger; the issuer's mark beside each entry name |
-| Closing | `contact` | the one action | email (primary) with copy-to-clipboard; LinkedIn button in LinkedIn blue |
+| Closing | `contact` | the one action | email (primary) with copy-to-clipboard; WhatsApp in its brand green; LinkedIn button in LinkedIn blue |
+
+## Atmosphere (15 Dec 2026)
+
+**Owner decision.** The page read as flat. Gradients and infinite animations, banned under Bans, are allowed here on purpose, and only under the rules below. The hero portrait and the Journey employer logos are back in full colour (grayscale removed).
+
+**Art direction: a drafting table under a lamp.** The site is a plan being drawn. Paper carries a drafting grid (32px minor lines, 160px major). A lamp follows the pointer and brightens the grid where you look. Dark sections are the night shift, lit by slow blue light. Film grain sits over the whole page.
+
+**Layers** (`components/home/Atmos.tsx`, `components/home/styles/atmos.css`):
+
+- **Grid:** 32px minor and 160px major lines, faded at the edges. Anchored to each section's top-left, so the hero canvas snaps to the same lines.
+- **Lamp:** the same grid, brighter, shown only in a 200px circle around the pointer, with a soft 520px glow. `Lamp.tsx` (mounted once in `page.tsx`) is the only pointer listener; it writes `--lx`, `--ly`, `--lo` on each visible lamp layer, at most once per frame.
+- **Aurora:** three radial-gradient lights on 34s, 41s and 47s alternating loops. Dark sections use blue and violet; `paper` sections use pale tints.
+- **Canvas** (hero only, `DraftCanvas.tsx`): construction lines draw in, hold and fade. Horizontal and vertical runs and diagonals snap to the 32px grid, arcs carry compass points, and runs carry a mono length label. Some spawn near the pointer, and a fine pointer gets a crosshair with its grid coordinates. At most 9 strokes; 30fps; DPR capped at 1.5; paused when the hero is off screen or the tab is hidden.
+- **Ruler:** a 14px tick ruler along a section's top edge. Its scaleX follows scroll (CSS `view()` timeline, entry 0% to 80%); without view-timeline support it shows finished.
+- **Spill:** a 420px soft light from the dark section above, on the paper below the stage.
+- **Vignette:** darkens the edges of dark sections so text areas stay calm.
+- **Stage sink:** the hero's aurora and canvas drift 22vh slower than the page as it leaves (scroll-driven CSS, no JS).
+- **Grain:** one fixed SVG noise layer (`.h-grain`, 5%, static, `pointer-events: none`) in `page.tsx`.
+
+**Rules.** Every layer is decorative: the container is `aria-hidden="true"` and `pointer-events: none`, and no layer carries text or meaning. Under `prefers-reduced-motion`, the aurora stops, the lamp is hidden, the scroll ruler, compass and stage sink are skipped, and the canvas draws seven static strokes once. On touch screens (`hover: none`, `pointer: coarse`) the lamp is hidden in CSS, and `Lamp.tsx` exits without a fine pointer. Only the canvas pauses off screen; the CSS aurora runs whenever it is in the document.
+
+**Section rhythm** (top to bottom):
+
+| Section | Surface | Layers | Notes |
+|---|---|---|---|
+| Stage (hero and ledger) | ink | aurora, vignette, grid, lamp, canvas | one dark block, so the light runs unbroken behind the hero and figures; the Ledger has no layer of its own |
+| Help | paper | spill, grid, lamp, ruler | spill from the stage above |
+| Work head | paper | spill, grid, lamp, ruler | |
+| Work feature | ink | aurora, vignette, grid, lamp | the feature card |
+| Work index | paper | grid, lamp | |
+| Practice | paper, pale aurora | aurora (`paper`), grid, lamp, ruler | compass ornament on the right, `h-practice__compass`: an SVG that draws once on view and turns once every 180s; hidden below 900px |
+| Method | blueprint blue `#2238B8` | grid, lamp, ruler | radial gradients `#3552E6` and `#1A2A9C` over the blue; tokens re-pointed in `method.css` (`--ink-text` `#F4F6FF`, `--ink-muted` `#DCE3FF`, `--accent-on-ink` `#FFFFFF`, `--ink-line` white at 22%); the grid is white |
+| Journey | ink | aurora at 0.55, vignette, grid, lamp, ruler | progress rail left of the list (desktop only; `--jp` set from scroll, full under reduced motion); a soft glow behind the sticky year |
+| Proof | paper, pale aurora | aurora (`paper`), grid, lamp, ruler | the feature card is translucent (88% surface, 6px blur) over the aurora |
+| Record | surface (`--surface`) | grid, lamp, ruler | the surface colour separates it from the pale Proof above |
+| Closing | ink | aurora, vignette, grid, lamp | horizon glow along the bottom edge; the email button has an ambient ring (`box-shadow`, infinite, only with motion and a pointer, stops on hover) |
+
+Ink nav: while a `.on-ink` section sits under the bar, the nav switches to ink (`.h-nav.is-ink`).
+
+**`<Atmos>` props** (`components/home/Atmos.tsx`). The parent needs `has-atmos`, and `<Lamp />` must be mounted once for the lamp to work.
+
+| Prop | Layer |
+|---|---|
+| `grid` | drafting grid, edge-faded |
+| `lamp` | cursor lamp: brighter grid and glow around the pointer; sets `data-lamp` |
+| `aurora` | three drifting lights; dark colours unless `paper` |
+| `paper` | pale aurora tints (for paper sections) |
+| `spill` | 420px soft light from above |
+| `ruler` | 14px tick ruler on the top edge |
+| `vignette` | edge darkening for dark sections |
+| `canvas` | hero construction-line canvas (`DraftCanvas`) |
 
 ## Section notes
 
-**Hero.** Both languages set the headline in three hand-broken lines. English: "Most product failures" / "are ~~engineering~~ ‸" / "clarity problems." The struck word and its caret close line 2; the correction opens line 3, flush left. `Redline` is split into two exported halves, `RedlineFrom` (strike, optional caret) and `RedlineTo` (correction, caret optional, default on), so the two halves can sit on different lines; each half carries its own `is-on` and they animate as one sequence. The Indonesian headline still uses the combined `Redline` on line 3. At 480px and below the headline size is `clamp(1.875rem, 9.4vw, 2.75rem)` in place of `--t-display`, so the three hand-set lines hold down to 320px; from 481px up it is `--t-display`. Below 1200px the lead stacks above the two buttons, because the body column is then too narrow for both; at 1200px and up they sit side by side, the lead in the flexible column and the actions in an auto-width right column.
+**Hero.** Both languages set the headline in three hand-broken lines. English: "Most product failures" / "are ~~engineering~~ ‸" / "clarity problems." The struck word and its caret close line 2; the correction opens line 3, flush left. `Redline` is split into two exported halves, `RedlineFrom` (strike, optional caret) and `RedlineTo` (correction, caret optional, default on), so the two halves can sit on different lines; each half carries its own `is-on` and they animate as one sequence. The Indonesian headline still uses the combined `Redline` on line 3. At 480px and below the headline size is `clamp(1.875rem, 9.4vw, 2.75rem)` in place of `--t-display`, so the three hand-set lines hold down to 320px; from 481px up it is `--t-display`. Below 1200px the lead stacks above the two buttons, because the body column is then too narrow for both; at 1200px and up they sit side by side, the lead in the flexible column and the actions in an auto-width right column. The portrait is in full colour (owner request, 15 Dec 2026; the grayscale filter is gone) and sits in a frame with corner crop marks (`.h-hero__frame`). The construction-line canvas behind the stage is described under Atmosphere.
 
 **Work index.** "Products built, and one book" is a two-column ledger spanning the full frame (`h-full`, not the 9fr body column): a 1.5px `--text` rule on top, 1px `--line` rules between rows and between columns. Rows without an exhibit (JAKI, Novaliners) carry text only. The book closes the ledger on a full-width row; its cover shows at 220px on desktop and is never hover-only. The cursor-following preview (JS pointer loop plus fixed-position image box) is gone; a linked row now moves its title 12px and its arrow 4px on hover. Exhibits sit at the bottom of their cell (`margin-top: auto`) and their captions reserve two lines (`min-height: 2lh` at 900px and up), so both exhibits in a row start level. Below 900px the ledger is one column and the book cover becomes a 16:9 thumb.
 
-**Journey.** Each entry carries the employer's own mark on a light tile. From 1200px up the tiles sit in a third grid column at the right of the row; below 1200px a marks column would squeeze the role and text, so the year line takes `when marks` and the tiles sit right-aligned on it; below 420px, where two tiles no longer fit beside the year, they get their own row under it. Tiles are pure white (`#fff`, not `--surface`, because two logo files carry a baked-in white plate), 52px tall (44px on phones), with the 2px radius; the mark is capped at 132x28px (104x24px on phones), and its display width and ratio are set inline so the box is reserved before the lazy file loads and the row does not re-wrap. Resting tiles sit at 0.72 opacity in grayscale and return to full colour on the active entry; half opacity had turned the white plates into muddy grey boxes on the ink. Marks are decorative (`aria-hidden`, empty `alt`) because the organisation is named in the text. Every entry now carries its own logo: Pro Archery, Reka Cipta Digital, Plaza Digital Solusi, Trimedia Global Kreasi, Photomobs, McDermott International (the 2009–2011 badge lockup, not today's wordmark), and Batavianet plus BINUS Center as two tiles on the one 2007–2009 entry. The Plaza and Trimedia files are owner-supplied (Dropbox, 14 Dec 2026) and keep the name inside the lockup, per the owner's request; a lockup tile is taller (76px, 62px on phones) and its mark cap is 290x54px (224x42px), so the wordmark stays legible. Assets live in `public/logos/timeline/`.
+**Journey.** Each entry carries the employer's own mark on a light tile. From 1200px up the tiles sit in a third grid column at the right of the row; below 1200px a marks column would squeeze the role and text, so the year line takes `when marks` and the tiles sit right-aligned on it; below 420px, where two tiles no longer fit beside the year, they get their own row under it. Tiles are pure white (`#fff`, not `--surface`, because two logo files carry a baked-in white plate), 52px tall (44px on phones), with the 2px radius; the mark is capped at 132x28px (104x24px on phones), and its display width and ratio are set inline so the box is reserved before the lazy file loads and the row does not re-wrap. Tiles are always full colour at full opacity, resting or active (owner request, 15 Dec 2026; the earlier grayscale filter and 0.72 resting opacity are removed). Marks are decorative (`aria-hidden`, empty `alt`) because the organisation is named in the text. Every entry now carries its own logo: Pro Archery, Reka Cipta Digital, Plaza Digital Solusi, Trimedia Global Kreasi, Photomobs, McDermott International (the 2009–2011 badge lockup, not today's wordmark), and Batavianet plus BINUS Center as two tiles on the one 2007–2009 entry. The Plaza and Trimedia files are owner-supplied (Dropbox, 14 Dec 2026) and keep the name inside the lockup, per the owner's request; a lockup tile is taller (76px, 62px on phones) and its mark cap is 290x54px (224x42px), so the wordmark stays legible. Assets live in `public/logos/timeline/`.
 
 **Proof.** The body column runs: heading, intro paragraph, rating cue (five 15px SVG stars in ink, 5.0 in display type, "Fiverr · business plans for startups" behind a hairline), the lead quote (display type, opening mark hangs left), then a row with one filled `--surface` feature card (5fr) and the four remaining reviews on hairline rules in two columns (7fr) from 1200px up. Below 1200px the card stacks above the list. The list itself is two columns between 640px and 1199px and from 1200px up, one column otherwise. Each review's attribution sits at the bottom of its cell, so the handles line up across a row. Attributions are `handle | country` with a hairline separator. The accent is not used here: the stars are ink.
 
@@ -70,7 +121,7 @@ No gradients, eyebrows, middot pill rows, thick left borders, decorative 01/02/0
 
 **Copy.** CampaignForge in the Work index says "5 self-hostable landing pages" (EN) and "5 landing page yang bisa self-host" (ID). The OpenCode writing post (`lib/blog.ts`, EN and ID) says the status bar shows token counts and the percentage of the plan allowance used, not a money amount.
 
-**Closing.** Three actions in one row: the email button (primary, `--accent-on-ink` on the dark surface), "Copy address" (secondary, label flips to "Copied" for 2s, width held at 10.5em), and LinkedIn (secondary-sized, LinkedIn blue, official "in" mark as an inline SVG). The LinkedIn button is the owner-requested exception recorded under Bans; its hover overrides the generic `.on-ink .h-btn:hover` fill so it darkens to #004182 instead of turning white.
+**Closing.** Four actions in one row: the email button (primary, `--accent-on-ink` on the dark surface), "Copy address" (secondary, label flips to "Copied" for 2s, width held at 10.5em), WhatsApp (`.h-btn`, brand green `#25D366` with an ink label, local to `closing.css`), and LinkedIn (secondary-sized, LinkedIn blue, official "in" mark as an inline SVG). The LinkedIn button is the owner-requested exception recorded under Bans; its hover overrides the generic `.on-ink .h-btn:hover` fill so it darkens to #004182 instead of turning white.
 
 ## Facts to preserve
 
@@ -210,11 +261,11 @@ posters) at 4.0 MB (`du -sh`: 4.0M).
 A UX audit against the 30 Laws of UX (Yablonski), checked on rendered pages at 1440, 820 and 390px. Identity, tokens and copy voice unchanged. Changes and the law behind each:
 
 - **Practice** ends with "Not sure which one fits?" and a secondary button "Tell me where you are" to `#contact` (ID: "Belum yakin mana yang pas?" / "Ceritakan posisi Anda"). The heading asks the reader to pick, and the list had no way to act on the pick (Hick's Law, Goal-Gradient). The rows' hover shift is gone: they are not links, and motion implied they were (Law of Similarity).
-- **Nav** order is Work, Approach, Journey, Writing, Contact: contact last, where visitors look for it (Jakob's Law, Serial Position). The mobile sheet moves focus to its first link on open and back to the Menu button on Escape or Close.
+- **Nav** order is How I help, Work, How I work, Writing, Contact (Journey has no nav item): contact last, where visitors look for it (Jakob's Law, Serial Position). "Work with me" is no longer a text link; it is a filled button at the right end of the bar (15 Dec 2026, owner request). The mobile sheet moves focus to its first link on open and back to the Menu button on Escape or Close.
 - **Ledger** no longer leaves an empty ruled cell: from 600 to 1099px it is three figures over two wider ones (a 6-column grid), and on phones the fifth figure takes the full row (Law of Prägnanz, Common Region).
 - **Hero** buttons are full width and stacked at 480px and below (Fitts's Law).
 - **Proof** intro no longer repeats 5.0, which the heading and the rating cue already state (Occam's Razor). EN: "What I can’t tell you yet is whether this approach scales past a handful of sessions per founder. So far it hasn’t needed to."
 - **Exhibits** start their first play at 0.3s: every clip opens on blank paper and fades in, so starting at 0 swapped the poster for a blank frame (Doherty Threshold, perceived performance). The loop still fades through the paper (manual `onEnded` rewind to 0, `loop` attribute removed). The caption row is now the figure's `figcaption` (it was a `figcaption` nested in a `div`, which is invalid).
 - **Accessibility:** the document `lang` follows the locale (`components/HtmlLang.tsx`; the root layout's `lang="id"` was wrong on /en). Ledger `aria-label`, the badge alt text and the Record header cells are localised; external Work rows announce that they open a new tab.
 
-Known and left as is: the closing row has two filled blues (email in `--accent-on-ink`, LinkedIn in LinkedIn blue), an owner decision recorded under Bans; it weakens the email button's isolation (Von Restorff). Novaliners and JAKI have no exhibit.
+Known and left as is: the closing row has three filled colours (email in `--accent-on-ink`, WhatsApp green, LinkedIn blue), the LinkedIn colour an owner decision recorded under Bans; it weakens the email button's isolation (Von Restorff). Novaliners and JAKI have no exhibit.

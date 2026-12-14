@@ -1,11 +1,23 @@
 .h-journey__lead { margin-top: var(--s-5); }
 
+/* calmer than the hero: the night shift should sit behind the text, not compete */
+.h-journey .h-atmos__aurora { opacity: 0.55; }
+
 .h-journey__year { margin-top: var(--s-9); }
 .h-journey__sticky {
   position: sticky;
   top: 30vh;
   display: flex;
   flex-direction: column;
+}
+/* soft glow behind the year. Sticky is a positioned box, so this anchors to it. */
+.h-journey__sticky::before {
+  content: '';
+  position: absolute;
+  inset: -40% -60%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(110, 135, 255, 0.22), transparent);
+  pointer-events: none;
 }
 .h-journey__num {
   font-family: var(--f-display);
@@ -27,9 +39,31 @@
 @keyframes h-tick { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 .h-journey__list {
+  position: relative;
   list-style: none;
   margin-top: var(--s-9);
   border-top: 1px solid var(--ink-line);
+}
+/* scroll progress rail, left of the list: a faint track, and a bright fill
+   that grows with --jp (set from Journey.tsx on scroll). Desktop only. */
+@media (min-width: 900px) {
+  .h-journey__list::before,
+  .h-journey__list::after {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    pointer-events: none;
+  }
+  .h-journey__list::before { background: var(--ink-line); }
+  .h-journey__list::after {
+    background: var(--accent-on-ink);
+    transform-origin: top;
+    transform: scaleY(var(--jp, 0));
+    box-shadow: 0 0 12px rgba(157, 176, 255, 0.6);
+  }
 }
 .h-journey__item {
   display: grid;
@@ -43,19 +77,15 @@
   transition: color var(--dur) var(--ease-out);
 }
 /* Each employer's own mark, on a light tile so the colours survive the dark
-   page. Pure white, not --surface: two of the files carry a white plate. */
+   page. Pure white, not --surface: two of the files carry a white plate.
+   Always full colour and full opacity, resting or active: the logos are the
+   point of the row, so they are never greyed out. */
 .h-journey__marks {
   grid-area: marks;
   align-self: start;
   display: flex;
   gap: var(--s-2);
-  /* Resting tiles lose their colour, not their light: half opacity turned
-     the white plates into muddy grey boxes on the ink. */
-  opacity: 0.72;
-  filter: grayscale(1);
-  transition: opacity var(--dur) var(--ease-out), filter var(--dur) var(--ease-out);
 }
-.h-journey__item.is-active .h-journey__marks { opacity: 1; filter: none; }
 .h-journey__mark {
   height: 52px;
   padding: 0 var(--s-4);

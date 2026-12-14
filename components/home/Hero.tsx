@@ -29,6 +29,7 @@ export function Hero() {
       <div className="h-frame">
         <aside className="h-margin h-hero__margin">
           <figure className="h-hero__portrait">
+            <span className="h-hero__frame">
             <Image
               src="/profile.png"
               alt={id ? 'Potret Oci Moerdani' : 'Portrait of Oci Moerdani'}
@@ -37,6 +38,7 @@ export function Hero() {
               priority
               sizes="(max-width: 899px) 40vw, 260px"
             />
+            </span>
             <figcaption className="h-note">
               <T
                 en="Laksmana (Oci) Tri Moerdani, Jakarta. Co-founder of Reka Cipta Digital. Twenty years in digital work, clients on three continents."

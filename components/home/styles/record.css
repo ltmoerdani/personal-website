@@ -1,6 +1,9 @@
 /* ── Record: a real ledger. Tables are allowed here and nowhere else.
    Uses only tokens from tokens.css. See docs/design/landing-redesign.md */
 
+/* the section sits on the surface colour so it reads apart from the pale Proof above */
+.h-record-section { background: var(--surface); }
+
 .h-record {
   position: relative;
   width: 100%;
@@ -93,7 +96,7 @@
     transition: background-color var(--dur-fast) var(--ease-out);
   }
   .h-record tbody tr:hover {
-    background: var(--surface);
+    background: var(--bg);
   }
 }
 

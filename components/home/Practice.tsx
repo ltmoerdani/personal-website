@@ -3,6 +3,7 @@
 import './styles/practice.css';
 import { T } from '@/components/T';
 import { Link } from '@/i18n/navigation';
+import { Atmos } from './Atmos';
 
 type Row = {
   key: string;
@@ -39,9 +40,45 @@ const rows: Row[] = [
   },
 ];
 
+/* Compass ornament: 400x400 viewBox, centre (200,200). Angles run clockwise
+   from twelve o'clock. Computed once at module level so the markup is stable. */
+const C = 200;
+const f = (n: number) => n.toFixed(2);
+function at(r: number, deg: number): [string, string] {
+  const a = (deg * Math.PI) / 180;
+  return [f(C + r * Math.sin(a)), f(C - r * Math.cos(a))];
+}
+const TICKS = Array.from({ length: 24 }, (_, i) => {
+  const [x1, y1] = at(190, i * 15);
+  const [x2, y2] = at(178, i * 15);
+  return `M${x1} ${y1}L${x2} ${y2}`;
+}).join('');
+const [arcX1, arcY1] = at(165, -30);
+const [arcX2, arcY2] = at(165, 80);
+const ARC = `M${arcX1} ${arcY1}A165 165 0 0 1 ${arcX2} ${arcY2}`;
+const AXES = 'M0 200H400M200 0V400';
+
+function Compass() {
+  const hair = { fill: 'none', strokeWidth: 1, vectorEffect: 'non-scaling-stroke' } as const;
+  return (
+    <svg className="h-practice__compass" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+      <g className="h-practice__spin">
+        <circle cx={C} cy={C} r={190} pathLength={1} stroke="rgba(43,69,212,0.18)" {...hair} />
+        <circle cx={C} cy={C} r={140} pathLength={1} stroke="rgba(43,69,212,0.18)" {...hair} />
+        <circle cx={C} cy={C} r={70} pathLength={1} stroke="rgba(43,69,212,0.18)" {...hair} />
+        <path d={AXES} pathLength={1} stroke="rgba(43,69,212,0.12)" {...hair} />
+        <path d={TICKS} pathLength={1} stroke="rgba(43,69,212,0.18)" {...hair} />
+        <path d={ARC} pathLength={1} stroke="#2B45D4" strokeOpacity={0.5} strokeWidth={1.5} fill="none" vectorEffect="non-scaling-stroke" />
+      </g>
+    </svg>
+  );
+}
+
 export function Practice() {
   return (
-    <section id="practice" className="h-section" aria-labelledby="practice-title">
+    <section id="practice" className="h-section has-atmos h-practice" aria-labelledby="practice-title">
+      <Atmos aurora paper grid lamp ruler />
+      <Compass />
       <div className="h-frame">
         <aside className="h-margin">
           <p className="h-note">
