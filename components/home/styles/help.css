@@ -1,0 +1,51 @@
+/* Help: the client's problem in their own words, then what I do, then where
+   it was done before. Reuses the practice ledger rows; only the type differs.
+   Tokens come from ./tokens.css (scoped under .home). */
+
+.h-help__problem {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: var(--t-xl);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 72;
+  max-width: 24ch;
+}
+
+.h-help__answer {
+  margin: 0;
+  display: grid;
+  gap: var(--s-3);
+  max-width: 46ch;
+}
+
+.h-help__do {
+  margin: 0;
+  font-size: var(--t-md);
+  line-height: 1.5;
+}
+
+.h-help__proof {
+  margin: 0;
+  font-size: var(--t-sm);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.h-help__label {
+  display: block;
+  margin-bottom: var(--s-1);
+  font-size: var(--t-xs);
+  color: var(--text-muted);
+}
+
+/* The example is a link where a case study exists: show that it is one. */
+.h-help__proof .h-link {
+  color: var(--text);
+  text-decoration-color: var(--line);
+}
+.h-help__proof .h-link:hover,
+.h-help__proof .h-link:focus-visible {
+  text-decoration-color: currentColor;
+}

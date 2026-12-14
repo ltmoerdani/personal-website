@@ -70,10 +70,10 @@ export function Ledger() {
 
   const figures: Figure[] = [
     { value: 20, en: 'years in digital work', id: 'tahun di dunia digital' },
-    { value: 700, suffix: '+', en: 'products in the Pro Archery live catalogue', id: 'produk di katalog live Pro Archery' },
-    { value: 8000, suffix: '+', en: 'active users on MyArchery.id', id: 'pengguna aktif di MyArchery.id' },
-    { value: installs, en: 'installs of OpenCode for Copilot Chat, rated 5.0', id: 'instalasi OpenCode for Copilot Chat, rating 5.0' },
-    { value: 3, en: 'continents of clients', id: 'benua klien' },
+    { value: 700, suffix: '+', en: 'products in the Pro Archery system I lead', id: 'produk di sistem Pro Archery yang saya pimpin' },
+    { value: 8000, suffix: '+', en: 'active users on MyArchery.id, the archery event app', id: 'pengguna aktif MyArchery.id, aplikasi event panahan' },
+    { value: installs, en: 'installs of my free tool for programmers, rated 5.0', id: 'instalasi alat gratis saya untuk programmer, rating 5.0' },
+    { value: 3, en: 'continents where my clients are', id: 'benua tempat klien saya berada' },
   ];
 
   return (

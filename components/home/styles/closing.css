@@ -81,3 +81,59 @@
 }
 
 .h-close__base a { min-height: 44px; display: inline-flex; align-items: center; margin: -12px 0; }
+
+/* What happens after writing in: three numbered steps, read in a glance. */
+.h-close__steps {
+  list-style: none;
+  counter-reset: step;
+  margin: var(--s-7) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-5);
+  max-width: 62rem;
+  color: var(--ink-muted);
+  font-size: var(--t-md);
+  line-height: 1.5;
+}
+.h-close__steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2.25em minmax(0, 1fr);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--ink-line);
+}
+.h-close__steps li::before {
+  content: counter(step);
+  font-family: var(--f-display);
+  font-size: var(--t-lg);
+  line-height: 1.1;
+  color: var(--ink-text);
+  font-variant-numeric: lining-nums;
+}
+@media (min-width: 900px) {
+  .h-close__steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-6);
+  }
+  .h-close__steps li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-3);
+  }
+}
+
+/* WhatsApp, in its own brand green. Ink text on #25D366 is about 9:1; white
+   on it fails 4.5:1, so the label stays dark. Local, like LinkedIn above. */
+.h-close .h-close__wa {
+  background: #25D366;
+  border-color: #25D366;
+  color: #0C1722;
+}
+.h-close .h-btn.h-close__wa:hover {
+  background: #1EBE5A;
+  border-color: #1EBE5A;
+  color: #0C1722;
+}
+.h-close .h-btn.h-close__wa:focus-visible {
+  outline: 2px solid var(--accent-on-ink);
+  outline-offset: 3px;
+}

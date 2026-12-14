@@ -26,8 +26,10 @@
   font-variation-settings: 'opsz' 72;
 }
 
+/* One step up, not two: the plain name ("Part-time head of product") is
+   longer than the old "Fractional CPO" and broke into four lines at 4xl. */
 .h-practice__role--main {
-  font-size: var(--t-4xl);
+  font-size: var(--t-3xl);
 }
 
 .h-practice__desc {
@@ -61,5 +63,15 @@
   font-family: var(--f-display);
   font-style: italic;
   font-size: var(--t-lg);
+  color: var(--text-muted);
+}
+
+/* The industry name, kept for readers who search for it, under the plain one. */
+.h-practice__alias {
+  display: block;
+  margin-top: var(--s-2);
+  font-family: var(--f-text);
+  font-size: var(--t-sm);
+  letter-spacing: 0;
   color: var(--text-muted);
 }

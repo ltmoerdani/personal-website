@@ -23,47 +23,47 @@ type Entry = {
 const entries: Entry[] = [
   {
     from: '2024', to: null, roleEn: 'Fractional CPO', roleId: 'Fractional CPO', org: 'Pro Archery',
-    en: 'Not advising from a deck. Making product decisions that move revenue.',
-    id: 'Bukan memberi saran dari deck. Mengambil keputusan produk yang menggerakkan revenue.',
+    en: 'Part-time head of product. Making the product decisions that move sales, not advising from the sidelines.',
+    id: 'Kepala produk paruh waktu. Mengambil keputusan produk yang menggerakkan penjualan, bukan memberi saran dari pinggir.',
     marks: [{ src: '/logos/timeline/pro-archery.png', w: 640, h: 132 }],
   },
   {
     from: '2021', to: null, roleEn: 'Co-founder', roleId: 'Co-founder', org: 'Reka Cipta Digital',
-    en: 'A remote-first agency built on one rule: name the problem in a sentence, then build the smallest thing that proves or kills the assumption.',
-    id: 'Agensi remote-first dengan satu aturan: sebutkan masalahnya dalam satu kalimat, lalu bangun hal terkecil yang membuktikan atau mematikan asumsinya.',
+    en: 'A remote-working team that plans and builds software for businesses, on one rule: name the problem in one sentence, then build the smallest thing that shows whether the idea works.',
+    id: 'Tim jarak jauh yang merancang dan membangun software untuk bisnis, dengan satu aturan: sebutkan masalahnya dalam satu kalimat, lalu bangun hal terkecil yang menunjukkan apakah idenya jalan.',
     marks: [{ src: '/logos/timeline/reka-cipta-digital.png', w: 816, h: 156 }],
   },
   {
     from: '2020', to: '2021', roleEn: 'Head of Product', roleId: 'Head of Product', org: 'Plaza Digital Solusi',
-    en: '40% jump in product adoption; build cycles halved. Less a strategy than a series of small bets that mostly held.',
-    id: 'Adopsi produk naik 40%; siklus build terpangkas separuh. Bukan strategi besar, serangkaian taruhan kecil yang kebanyakan bertahan.',
+    en: '40% more people using the product; new versions shipped in half the time. Less a big strategy than a string of small experiments, most of which worked.',
+    id: 'Pemakai produk naik 40%; versi baru selesai dalam separuh waktu. Bukan strategi besar, tapi serangkaian percobaan kecil yang kebanyakan berhasil.',
     // Owner-supplied file (Dropbox, 14 Dec 2026): full lockup, mark and name.
     marks: [{ src: '/logos/timeline/plaza-digital-solusi.png', w: 560, h: 166, lockup: true }],
   },
   {
     from: '2018', to: '2020', roleEn: 'Product Manager', roleId: 'Product Manager', org: 'Plaza Digital Solusi',
-    en: 'MyHalalTrip and Pesantren Go Digital (with Telkom Indonesia). Users ranged from daily-app fluent to first-time smartphone. +35% active users.',
+    en: 'MyHalalTrip and Pesantren Go Digital (with Telkom Indonesia). Users ranged from people on apps every day to people holding a smartphone for the first time. +35% active users.',
     id: 'MyHalalTrip dan Pesantren Go Digital (bersama Telkom Indonesia). Pengguna dari yang fasih aplikasi sampai pertama kali pegang smartphone. Pengguna aktif +35%.',
     // Owner-supplied file (Dropbox, 14 Dec 2026): full lockup, mark and name.
     marks: [{ src: '/logos/timeline/plaza-digital-solusi.png', w: 560, h: 166, lockup: true }],
   },
   {
     from: '2015', to: '2018', roleEn: 'Project Manager', roleId: 'Project Manager', org: 'Trimedia Global Kreasi',
-    en: "What this period quietly built became RCD’s operating model: small teams, clear ownership, no ambiguity about what done looks like.",
-    id: 'Periode ini diam-diam jadi fondasi cara kerja RCD: tim kecil, kepemilikan jelas, semua paham apa artinya selesai.',
+    en: "What this period quietly built became how Reka Cipta Digital works: small teams, clear owners, and everyone knows what ‘done’ means.",
+    id: 'Periode ini diam-diam jadi fondasi cara kerja Reka Cipta Digital: tim kecil, penanggung jawab yang jelas, semua paham apa artinya selesai.',
     // Owner-supplied file (Dropbox, 14 Dec 2026): full lockup, mark and name.
     marks: [{ src: '/logos/timeline/trimedia-global-kreasi.png', w: 560, h: 192, lockup: true }],
   },
   {
     from: '2014', to: '2015', roleEn: 'Founder', roleId: 'Founder', org: 'Photomobs',
-    en: "Learned more about product-market fit from what didn’t sell than from what did.",
-    id: 'Lebih banyak belajar product-market fit dari produk yang nggak laku ketimbang yang laku.',
+    en: "Learned more about what customers will pay for from what didn’t sell than from what did.",
+    id: 'Lebih banyak belajar soal apa yang mau dibayar pelanggan dari produk yang nggak laku ketimbang yang laku.',
     marks: [{ src: '/logos/timeline/photomobs.png', w: 717, h: 200 }],
   },
   {
     from: '2009', to: '2011', roleEn: 'Database Engineer', roleId: 'Database Engineer', org: 'McDermott International',
-    en: 'Offshore engineering, Batam and Thailand. Where the habit of thinking in systems started.',
-    id: 'Offshore engineering, Batam dan Thailand. Dari sinilah kebiasaan berpikir sistemik bermula.',
+    en: 'Offshore oil and gas engineering, Batam and Thailand. Where the habit of seeing how each part of a system affects the others started.',
+    id: 'Proyek engineering lepas pantai (minyak dan gas), Batam dan Thailand. Dari sinilah kebiasaan melihat bagaimana tiap bagian sistem saling memengaruhi bermula.',
     // The badge lockup the company used in those years, not today's wordmark.
     marks: [{ src: '/logos/timeline/mcdermott.png', w: 300, h: 73 }],
   },

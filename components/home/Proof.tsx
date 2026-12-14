@@ -73,8 +73,8 @@ export function Proof() {
         <aside className="h-margin">
           <p className="h-note">
             <T
-              en="Reviews from business-plan clients on Fiverr. Early-stage founder consulting, direct clients and referrals."
-              id="Ulasan klien business plan di Fiverr. Konsultasi founder early-stage, klien langsung dan referral."
+              en="Reviews from founders who hired me on Fiverr to write a business plan. My other consulting work comes from direct clients and referrals."
+              id="Ulasan dari founder yang menyewa saya di Fiverr untuk menyusun business plan. Pekerjaan konsultasi lainnya datang dari klien langsung dan referral."
             />
           </p>
         </aside>
@@ -97,8 +97,8 @@ export function Proof() {
 
           <p className="h-lead h-proof__intro">
             <T
-              en="What I can’t tell you yet is whether this approach scales past a handful of sessions per founder. So far it hasn’t needed to."
-              id="Yang belum bisa saya janjikan: apakah pendekatan ini bisa diskalakan lebih dari beberapa sesi per founder. Sejauh ini belum perlu."
+              en="They hired me to turn an idea into a business plan they could take to investors. What they mention: I listen, I understand the business, and I deliver fast."
+              id="Mereka menyewa saya untuk mengubah ide menjadi business plan yang siap dibawa ke investor. Yang mereka sebut: saya mendengarkan, memahami bisnisnya, dan cepat menyelesaikan."
             />
           </p>
 

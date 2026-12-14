@@ -26,12 +26,12 @@ export async function generateMetadata({
 
   const title =
     active === 'id'
-      ? 'Fractional CPO & co-founder Reka Cipta Digital · Oci Moerdani'
-      : 'Fractional CPO & co-founder of Reka Cipta Digital · Oci Moerdani';
+      ? 'Oci Moerdani · Kepala produk paruh waktu (Fractional CPO), Jakarta'
+      : 'Oci Moerdani · Part-time head of product (Fractional CPO), Jakarta';
   const description =
     active === 'id'
-      ? 'Fractional CPO dan co-founder Reka Cipta Digital. Dua puluh tahun di dunia digital, membantu perusahaan membangun produk yang tepat, bukan sekadar sebuah produk.'
-      : 'Fractional CPO and co-founder of Reka Cipta Digital. Twenty years in digital work, helping companies build the right product, not just a product.';
+      ? 'Saya membantu bisnis menentukan software yang benar-benar dibutuhkan, merencanakannya dengan urutan yang tepat, dan memimpin pembangunannya sampai berjalan. Dua puluh tahun di dunia digital; co-founder Reka Cipta Digital.'
+      : 'I help businesses work out what software they actually need, plan it in the right order, and lead the build until it runs. Twenty years in digital work; co-founder of Reka Cipta Digital.';
 
   // hreflang alternates — every page declares both locale variants.
   const path = ''; // root; sub-pages will override metadata via their own generateMetadata

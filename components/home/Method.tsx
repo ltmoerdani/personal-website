@@ -9,30 +9,30 @@ import { useInView } from './useInView';
 const principles = [
   {
     key: 'sentence',
-    titleEn: 'Name the problem in a sentence',
+    titleEn: 'Name the problem in one sentence',
     titleId: 'Sebutkan masalahnya dalam satu kalimat',
     bodyEn:
-      "Then build the smallest thing that proves or kills the assumption. If the problem doesn’t fit in a sentence, the project isn’t ready, no matter how good the deck looks.",
+      "Then build the smallest version that shows whether the idea works. If the problem can’t be said in one sentence, it isn’t ready to build, however good the presentation looks. This is what keeps you from paying for the wrong thing.",
     bodyId:
-      'Lalu bangun hal terkecil yang membuktikan atau mematikan asumsinya. Kalau masalahnya tidak muat dalam satu kalimat, proyeknya belum siap, sebagus apa pun presentasinya.',
+      'Lalu bangun versi terkecil yang bisa menunjukkan apakah idenya jalan. Kalau masalahnya tidak bisa diucapkan dalam satu kalimat, proyeknya belum siap dibangun, sebagus apa pun presentasinya. Inilah yang menjaga Anda dari membayar untuk hal yang salah.',
   },
   {
     key: 'sequence',
-    titleEn: 'Sequence beats speed',
-    titleId: 'Urutan mengalahkan kecepatan',
+    titleEn: 'The right order beats speed',
+    titleId: 'Urutan yang benar mengalahkan kecepatan',
     bodyEn:
-      'At Pro Archery I wanted the consumer platform first. Two months with the inventory mess showed it would only expose the same chaos prettied up. Each phase has to work before the next begins.',
+      'At Pro Archery I first wanted to start with the online shop for customers. Two months inside the messy stock records showed me it would only put the same mess behind a nicer screen. Each step has to work before the next one begins.',
     bodyId:
-      'Di Pro Archery saya awalnya ingin mulai dari platform konsumen. Tapi dua bulan bergelut dengan inventori bikin saya sadar: itu cuma menutupi kekacauan yang sama dengan tampilan lebih rapi. Tiap fase harus jalan dulu sebelum fase berikutnya.',
+      'Di Pro Archery saya awalnya ingin mulai dari toko online untuk pembeli. Tapi dua bulan berurusan dengan data stok yang berantakan bikin saya sadar: itu cuma menaruh kekacauan yang sama di balik tampilan yang lebih rapi. Tiap tahap harus jalan dulu sebelum tahap berikutnya.',
   },
   {
     key: 'cfo',
-    titleEn: 'Words a CFO would sign off on',
-    titleId: 'Kata-kata yang berani diteken CFO',
+    titleEn: 'Goals the person paying would approve',
+    titleId: 'Tujuan yang disetujui pemegang anggaran',
     bodyEn:
-      "The failures I’ve watched weren’t process failures. The product owner was never forced to define what the business actually needed, in words a CFO would sign off on. That definition is the job.",
+      "The failed projects I’ve seen didn’t fail on process. Nobody was made to write down what the business actually needed, in plain words the person holding the budget would sign. Writing that down is my job.",
     bodyId:
-      'Kegagalan yang saya lihat bukan soal proses. Pemilik produknya nggak pernah dipaksa nulis apa yang bisnis sebenarnya butuh, dalam bahasa yang berani diteken CFO. Itulah pekerjaan yang sebenarnya.',
+      'Proyek gagal yang pernah saya lihat bukan gagal karena prosesnya. Tidak ada yang diminta menuliskan apa yang sebenarnya dibutuhkan bisnis, dalam bahasa sederhana yang mau disetujui pemegang anggaran. Menuliskan itu adalah pekerjaan saya.',
   },
 ];
 
@@ -44,11 +44,11 @@ function Correction() {
   return (
     <p ref={ref} className="h-method__edit">
       <span className="h-sr">
-        {id ? 'Rencana awal: platform konsumen dulu. Diperbaiki: inventori dulu.' : 'First plan: consumer platform first. Corrected: inventory first.'}
+        {id ? 'Rencana awal: toko online dulu. Diperbaiki: data stok dulu.' : 'First plan: online shop first. Corrected: stock records first.'}
       </span>
       <Redline
-        from={id ? 'Platform konsumen dulu.' : 'Consumer platform first.'}
-        to={id ? 'Inventori dulu.' : 'Inventory first.'}
+        from={id ? 'Toko online dulu.' : 'Online shop first.'}
+        to={id ? 'Data stok dulu.' : 'Stock records first.'}
         play={inView}
         delay={120}
       />
@@ -68,8 +68,8 @@ export function Method() {
         <div className="h-body">
           <h2 id="approach-title" className="h-title">
             <T
-              en="Forcing clarity before the money and the building start."
-              id="Memaksa kejelasan sebelum uang dan pembangunan dimulai."
+              en="Agree on what the business needs before any money goes into building."
+              id="Sepakati dulu apa yang dibutuhkan bisnis, sebelum uang keluar untuk membangun."
             />
           </h2>
 

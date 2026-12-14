@@ -15,21 +15,26 @@ const rows: Row[] = [
   {
     key: 'fractional-cpo',
     main: true,
-    role: 'Fractional CPO',
-    en: 'Inside organizations, not advising from a slide deck. Leading product at Pro Archery: roadmap, team, priorities. Decisions that move revenue.',
-    id: 'Di dalam organisasi, bukan sekadar ngasih saran dari slide deck. Memimpin produk di Pro Archery: roadmap, tim, prioritas. Keputusan yang menggerakkan revenue.',
+    role: (
+      <>
+        <T en="Part-time head of product" id="Kepala produk paruh waktu" />
+        <span className="h-practice__alias">(Fractional CPO)</span>
+      </>
+    ),
+    en: 'For companies that need software but have no senior person to lead it. I join your team part-time, decide what gets built first, and lead the developers until it runs. I do this now for Pro Archery.',
+    id: 'Untuk perusahaan yang butuh software tapi belum punya orang senior untuk memimpinnya. Saya bergabung paruh waktu, menentukan apa yang dibangun lebih dulu, dan memimpin tim developer sampai berjalan. Saat ini saya menjalankan peran ini di Pro Archery.',
   },
   {
     key: 'builder',
-    role: 'Builder',
-    en: 'MyArchery.id, Blazz, OpenCode for Copilot Chat. Each started as a business problem and ships today. Technology came after, the same order every time.',
-    id: 'MyArchery.id, Blazz, OpenCode for Copilot Chat. Semua berawal dari masalah bisnis dan berjalan sampai hari ini. Teknologinya menyusul, urutannya selalu sama.',
+    role: <T en="Plan and build it" id="Dirancang dan dibangun" />,
+    en: 'For a clear problem that needs an app or a system. I plan it, build it with a small team, and stay until people are using it. MyArchery.id and Blazz were built this way.',
+    id: 'Untuk masalah yang jelas dan butuh aplikasi atau sistem. Saya rancang, bangun bersama tim kecil, dan tetap mendampingi sampai benar-benar dipakai. MyArchery.id dan Blazz dibangun dengan cara ini.',
   },
   {
     key: 'founder-consulting',
-    role: <T en="Founder consulting" id="Konsultan founder" />,
-    en: 'Turning a raw concept into something that survives a real conversation with an investor. A few focused sessions, not months. Rated 5.0.',
-    id: 'Mengubah konsep mentah jadi materi yang siap dilontarkan ke investor. Beberapa sesi fokus, bukan berbulan-bulan. Rating 5.0.',
+    role: <T en="Founder sessions" id="Sesi untuk founder" />,
+    en: 'For founders with an idea who need a business plan investors will take seriously. A few focused sessions, not months. Rated 5.0 on Fiverr, the freelance marketplace.',
+    id: 'Untuk founder yang punya ide dan butuh rencana bisnis (business plan) yang dipercaya investor. Beberapa sesi fokus, bukan berbulan-bulan. Rating 5.0 di Fiverr, platform jasa freelance.',
   },
 ];
 
@@ -48,8 +53,8 @@ export function Practice() {
         <div className="h-body">
           <h2 className="h-title" id="practice-title">
             <T
-              en="Three ways in. Pick the one that fits where you are."
-              id="Tiga cara masuk. Pilih yang paling pas dengan posisi Anda."
+              en="Three ways to work with me."
+              id="Tiga cara bekerja sama dengan saya."
             />
           </h2>
           <dl className="h-practice__list">
@@ -70,7 +75,7 @@ export function Practice() {
               <T en="Not sure which one fits?" id="Belum yakin mana yang pas?" />
             </span>
             <a href="#contact" className="h-btn">
-              <T en="Tell me where you are" id="Ceritakan posisi Anda" />
+              <T en="Tell me the situation and I’ll suggest one" id="Ceritakan situasinya, nanti saya sarankan yang pas" />
               <span className="h-arrow" aria-hidden="true">→</span>
             </a>
           </p>

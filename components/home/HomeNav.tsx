@@ -7,9 +7,10 @@ import { Link } from '@/i18n/navigation';
 import { T } from '@/components/T';
 
 const sections = [
+  { id: 'help', en: 'How I help', idn: 'Yang saya bantu' },
   { id: 'work', en: 'Work', idn: 'Karya' },
-  { id: 'approach', en: 'Approach', idn: 'Cara kerja' },
-  { id: 'timeline', en: 'Journey', idn: 'Perjalanan' },
+  { id: 'practice', en: 'Services', idn: 'Layanan' },
+  { id: 'approach', en: 'How I work', idn: 'Cara kerja' },
   { id: 'contact', en: 'Contact', idn: 'Kontak' },
 ];
 
@@ -32,8 +33,8 @@ export function HomeNav() {
   // Mark the section in the middle of the viewport as current.
   useEffect(() => {
     // Watch every landmark section, so the mark clears over sections
-    // that have no nav item (practice, proof, record).
-    const els = ['top', 'practice', 'work', 'approach', 'timeline', 'proof', 'record', 'contact']
+    // that have no nav item (timeline, proof, record).
+    const els = ['top', 'help', 'work', 'practice', 'approach', 'timeline', 'proof', 'record', 'contact']
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => !!el);
     const io = new IntersectionObserver(

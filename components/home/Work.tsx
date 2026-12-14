@@ -12,10 +12,10 @@ import { Exhibit } from './Exhibit';
 
 // Dates from the Pro Archery repos' git history (Inventory, api-gateway, shops), Dec 2026.
 const phases = [
-  { en: 'Internal inventory', id: 'Inventori internal', whenEn: 'November 2024', whenId: 'November 2024' },
-  { en: 'Multi-store transactions', id: 'Transaksi multi-toko', whenEn: '2025', whenId: '2025' },
-  { en: 'Warehouse-to-storefront UX', id: 'UX gudang ke etalase', whenEn: 'August 2026', whenId: 'Agustus 2026' },
-  { en: 'Consumer platform', id: 'Platform konsumen', whenEn: 'In trial since September 2026', whenId: 'Uji coba sejak September 2026' },
+  { en: 'Stock records in one place', id: 'Data stok di satu tempat', whenEn: 'November 2024', whenId: 'November 2024' },
+  { en: 'Sales across the stores', id: 'Penjualan di toko-toko', whenEn: '2025', whenId: '2025' },
+  { en: 'Warehouse linked to the online shop', id: 'Gudang tersambung ke toko online', whenEn: 'August 2026', whenId: 'Agustus 2026' },
+  { en: 'Online shop for customers', id: 'Toko online untuk pembeli', whenEn: 'In trial since September 2026', whenId: 'Uji coba sejak September 2026' },
 ];
 
 /** 0 → 1 as the element travels from 85% to 35% of the viewport height. */
@@ -63,7 +63,7 @@ function Featured() {
       <div className="h-frame">
         <div className="h-margin">
           <p className="h-note">
-            <T en="Fractional CPO, October 2024 to now." id="Fractional CPO, Oktober 2024 sampai sekarang." />
+            <T en="Part-time head of product (Fractional CPO), October 2024 to now." id="Kepala produk paruh waktu (Fractional CPO), Oktober 2024 sampai sekarang." />
           </p>
         </div>
         <div className="h-body">
@@ -71,13 +71,13 @@ function Featured() {
           <div className="h-feat__intro">
             <p className="h-feat__body">
               <T
-                en="No product function existed before this. Four phases, and each phase had to work before the next one started."
-                id="Sebelumnya tidak ada fungsi produk sama sekali. Empat fase, dan tiap fase harus jalan dulu sebelum fase berikutnya dimulai."
+                en="Pro Archery sells archery equipment in its stores and is now opening an online shop. When I joined, no one was leading the product side and the stock records were a mess. We fixed it in four steps, and each step had to work before the next one started."
+                id="Pro Archery menjual perlengkapan panahan di toko-tokonya dan kini sedang membuka toko online. Saat saya masuk, belum ada yang memimpin sisi produk dan data stoknya berantakan. Kami membenahinya dalam empat tahap, dan tiap tahap harus jalan dulu sebelum tahap berikutnya dimulai."
               />
             </p>
             <dl className="h-feat__stats">
               <div>
-                <dt><T en="Products in the live catalogue" id="Produk di katalog live" /></dt>
+                <dt><T en="Products in one shared stock list" id="Produk dalam satu data stok yang sama" /></dt>
                 <dd className="num">700+</dd>
               </div>
             </dl>
@@ -111,8 +111,8 @@ function Featured() {
             id="pro-archery"
             letter="A.1"
             onInk
-            captionEn="Back office: a product is published, then the point of sale sells from the same stock."
-            captionId="Back office: produk dipublikasikan, lalu kasir menjual dari stok yang sama."
+            captionEn="Behind the counter: a product goes online, and the cashier sells from the same stock."
+            captionId="Di balik layar: produk ditayangkan online, lalu kasir menjual dari stok yang sama."
             altEn="Pro Archery inventory: the cursor publishes a product to e-commerce through a confirmation dialog, opens the point of sale and adds items until the grand total rises."
             altId="Inventori Pro Archery: kursor memublikasikan produk ke e-commerce lewat dialog konfirmasi, membuka kasir, lalu menambah barang sampai grand total naik."
           />
@@ -163,17 +163,17 @@ function useEntries(): Entry[] {
       key: 'myarchery',
       title: 'MyArchery.id',
       bodyEn:
-        'The platform most archery clubs in Indonesia now run their events on. Built from inside the sport, not from a pitch deck. I hold a Grade C judge license.',
+        'Archery clubs use it to run their competitions: archers sign up, scores are entered, rankings appear. Most clubs in Indonesia now run their events on it. Built from inside the sport: I am a licensed archery judge.',
       bodyId:
-        'Platform yang kini dipakai mayoritas klub panahan Indonesia untuk menjalankan event. Dibangun dari dalam olahraganya, bukan dari pitch deck. Saya pemegang lisensi juri Grade C.',
-      metaEn: 'Sports platform, SaaS. 8,000+ active users.',
-      metaId: 'Platform olahraga, SaaS. 8.000+ pengguna aktif.',
+        'Klub panahan memakainya untuk menjalankan kompetisi: atlet mendaftar, skor dicatat, peringkat langsung tampil. Kini mayoritas klub panahan Indonesia menjalankan event-nya di sini. Dibangun dari dalam olahraganya: saya juri panahan berlisensi.',
+      metaEn: 'Sports app for clubs and event organisers. 8,000+ active users.',
+      metaId: 'Aplikasi olahraga untuk klub dan panitia. 8.000+ pengguna aktif.',
       href: '/case/myarchery',
       exhibit: {
         id: 'myarchery',
         letter: 'B',
-        captionEn: 'The organiser’s scoring desk: one end entered, the ranking re-sorts.',
-        captionId: 'Meja skoring panitia: satu rambahan diisi, peringkat langsung tersusun ulang.',
+        captionEn: 'The organiser’s scoring screen: enter one round of arrows, and the ranking updates itself.',
+        captionId: 'Layar skor panitia: satu putaran tembakan diisi, peringkat langsung diperbarui sendiri.',
         altEn: 'The MyArchery admin qualification scoring screen: an operator opens an archer, enters six arrows for an end, saves, and the archer moves up the ranking table.',
         altId: 'Layar skoring kualifikasi admin MyArchery: operator membuka satu pemanah, mengisi enam anak panah untuk satu rambahan, menyimpan, lalu pemanah itu naik di tabel peringkat.',
       },
@@ -182,17 +182,17 @@ function useEntries(): Entry[] {
       key: 'campaignforge',
       title: 'CampaignForge',
       bodyEn:
-        'Turns one brief into 5 ad copies, 5 self-hostable landing pages and a 3-email sequence, then deploys to Meta, Vercel and Brevo in one click. Built in two weeks.',
+        'For people who earn a commission by promoting other companies’ products. Describe the product once, and it writes 5 ads, 5 sales pages and 3 welcome emails, then sets them up on three platforms in one click. Built in two weeks.',
       bodyId:
-        'Mengubah satu brief jadi 5 ad copy, 5 landing page yang bisa self-host, dan 3 email sequence, lalu deploy ke Meta, Vercel, dan Brevo dalam satu klik. Dibangun dua minggu.',
-      metaEn: 'AI tool for affiliates, Next.js.',
-      metaId: 'AI tool untuk affiliate, Next.js.',
+        'Untuk orang yang mendapat komisi dari mempromosikan produk perusahaan lain. Cukup jelaskan produknya sekali, lalu alat ini menulis 5 iklan, 5 halaman penjualan, dan 3 email sambutan, kemudian memasangnya di tiga platform dalam satu klik. Dibangun dalam dua minggu.',
+      metaEn: 'AI tool. Sends the work to Meta (Facebook and Instagram ads), Vercel (web pages) and Brevo (email).',
+      metaId: 'Alat AI. Hasilnya dikirim ke Meta (iklan Facebook dan Instagram), Vercel (halaman web), dan Brevo (email).',
       href: '/case/campaign-forge',
       exhibit: {
         id: 'campaignforge',
         letter: 'C',
-        captionEn: 'One brief in; ad copies, landing pages and emails out.',
-        captionId: 'Satu brief masuk; ad copy, landing page, dan email keluar.',
+        captionEn: 'One product description in; ads, sales pages and emails out.',
+        captionId: 'Satu deskripsi produk masuk; iklan, halaman penjualan, dan email keluar.',
         altEn: 'A product brief is typed and generated into five ad copies, five landing pages and three emails.',
         altId: 'Brief produk diketik lalu dihasilkan menjadi lima ad copy, lima landing page, dan tiga email.',
       },
@@ -205,17 +205,17 @@ function useEntries(): Entry[] {
         </>
       ),
       bodyEn:
-        '30+ frontier AI models inside GitHub Copilot Chat, at a fraction of Copilot Pro+ cost. Same UI, same Agent Mode, no context switching.',
+        'A free add-on for programmers. It lets them use 30+ of the newest AI models inside the coding assistant they already use, for a fraction of what the paid plan costs. Nothing new to learn.',
       bodyId:
-        '30+ model AI frontier di dalam GitHub Copilot Chat, dengan biaya sebagian kecil dari Copilot Pro+. UI yang sama, Agent Mode yang sama, tanpa pindah konteks.',
-      metaEn: `Open source dev tool. ${n} installs, rated 5.0.`,
-      metaId: `Dev tool open source. ${n} instalasi, rating 5.0.`,
+        'Add-on gratis untuk programmer. Mereka bisa memakai 30+ model AI terbaru di dalam asisten coding yang sudah mereka pakai, dengan biaya jauh di bawah paket berbayarnya. Tidak ada yang perlu dipelajari ulang.',
+      metaEn: `Free, open-source tool for GitHub Copilot Chat. ${n} installs, rated 5.0.`,
+      metaId: `Alat open source gratis untuk GitHub Copilot Chat. ${n} instalasi, rating 5.0.`,
       href: '/case/opencode',
       exhibit: {
         id: 'opencode',
         letter: 'D',
-        captionEn: 'More models in the same Copilot Chat picker, with usage in the status bar.',
-        captionId: 'Lebih banyak model di pemilih Copilot Chat yang sama, dengan pemakaian di status bar.',
+        captionEn: 'More AI models in the same picker, with usage shown at the bottom of the screen.',
+        captionId: 'Lebih banyak model AI di menu pilihan yang sama, dengan pemakaian tampil di bawah layar.',
         altEn: 'VS Code with Copilot Chat: a model is picked from the extended list, a prompt is sent and answered, and the usage meter ticks up.',
         altId: 'VS Code dengan Copilot Chat: model dipilih dari daftar tambahan, prompt dikirim dan dijawab, lalu meter pemakaian naik.',
       },
@@ -224,11 +224,11 @@ function useEntries(): Entry[] {
       key: 'blazz',
       title: 'Blazz',
       bodyEn:
-        'WhatsApp-native SaaS for Indonesian SMEs. Built where business actually happens: inside the chat, not in a slide deck.',
+        'Many Indonesian small businesses sell through WhatsApp. Blazz helps them keep up with customer chats: the AI suggests a reply, and a person puts it in and sends it.',
       bodyId:
-        'SaaS WhatsApp untuk UKM Indonesia. Dibangun di tempat bisnis beneran terjadi: di dalam chat, bukan di slide deck.',
-      metaEn: 'B2B SaaS on WhatsApp, for SMEs.',
-      metaId: 'B2B SaaS di WhatsApp, untuk UKM.',
+        'Banyak UKM Indonesia berjualan lewat WhatsApp. Blazz membantu mereka melayani chat pelanggan: AI mengusulkan balasan, lalu orangnya memasukkan dan mengirim.',
+      metaEn: 'WhatsApp software for small businesses.',
+      metaId: 'Software WhatsApp untuk UKM.',
       exhibit: {
         id: 'blazz',
         letter: 'E',
@@ -246,21 +246,21 @@ function useEntries(): Entry[] {
         </>
       ),
       bodyEn:
-        "Road and bridge condition monitoring for Indonesia’s national roads authority. A bridge that goes unreported stays broken.",
+        "Helps Indonesia’s national roads authority keep track of road and bridge conditions, so damage gets reported instead of overlooked. A bridge nobody reports stays broken.",
       bodyId:
-        'Pemantauan kondisi jalan dan jembatan untuk Ditjen Bina Marga. Jembatan yang nggak dilaporkan ya tetap rusak.',
-      metaEn: 'GovTech, IoT dashboard.',
-      metaId: 'GovTech, dashboard IoT.',
+        'Membantu Ditjen Bina Marga memantau kondisi jalan dan jembatan nasional, supaya kerusakan tercatat dan tidak terlewat. Jembatan yang tidak dilaporkan akan tetap rusak.',
+      metaEn: 'Government, monitoring screen with field sensors.',
+      metaId: 'Pemerintahan, layar pemantauan dengan sensor lapangan.',
     },
     {
       key: 'novaliners',
       title: 'Novaliners',
       bodyEn:
-        'Revenue Navigation: reads a business owner’s verified state, names what is still unknown, and returns the next step it can defend. Gemini via Vertex AI on Cloud Run.',
+        'Helps a business owner decide what to do next to grow sales. It looks at what is known about the business, points out what is still unknown, and suggests one next step it can justify.',
       bodyId:
-        'Revenue Navigation: membaca keadaan terverifikasi pemilik usaha, menyebut apa yang belum diketahui, lalu memberi langkah berikutnya yang bisa dipertanggungjawabkan. Gemini via Vertex AI di Cloud Run.',
-      metaEn: 'Decision tool, live on Cloud Run. AI Builder Cup 2026 entry.',
-      metaId: 'Alat pengambilan keputusan, live di Cloud Run. Peserta AI Builder Cup 2026.',
+        'Membantu pemilik usaha memutuskan langkah berikutnya untuk menaikkan penjualan. Alat ini membaca apa yang sudah diketahui tentang usahanya, menunjukkan apa yang belum diketahui, lalu menyarankan satu langkah yang bisa dipertanggungjawabkan.',
+      metaEn: 'Decision tool built on Google’s AI (Gemini). AI Builder Cup 2026 entry.',
+      metaId: 'Alat bantu keputusan dengan AI Google (Gemini). Peserta AI Builder Cup 2026.',
       href: 'https://novaliners-4sphntnsyq-et.a.run.app',
       external: true,
     },
@@ -268,8 +268,8 @@ function useEntries(): Entry[] {
       key: 'book',
       title: 'Cara Validasi Ide Bisnis dalam Waktu Cepat',
       bodyEn:
-        'A self-published 7-day framework for validating a business idea, before the money and the building start.',
-      bodyId: 'Framework 7 hari untuk memvalidasi ide bisnis, sebelum uang dan pembangunan dimulai.',
+        'A 7-day method to check whether people will pay for a business idea, before you spend money building it.',
+      bodyId: 'Metode 7 hari untuk mengecek apakah orang mau membayar sebuah ide bisnis, sebelum uang keluar untuk membangunnya.',
       metaEn: 'Book. validasiidebisnis.com',
       metaId: 'Buku. validasiidebisnis.com',
       href: 'https://validasiidebisnis.com',
@@ -340,14 +340,14 @@ export function Work() {
         <div className="h-frame">
           <aside className="h-margin">
             <p className="h-note">
-              <T en="The technology came after." id="Teknologinya menyusul." />
+              <T en="The problem first. The technology after." id="Masalahnya dulu. Teknologinya menyusul." />
             </p>
           </aside>
           <div className="h-body">
             <h2 id="work-title" className="h-title">
               <T
-                en="Every one of these started as a business problem."
-                id="Semuanya berangkat dari masalah bisnis."
+                en="Each of these started with a business problem. Here is the problem, and what was built."
+                id="Semuanya berangkat dari masalah bisnis. Ini masalahnya, dan apa yang dibangun."
               />
             </h2>
           </div>
@@ -360,7 +360,7 @@ export function Work() {
         <div className="h-frame">
           <aside className="h-margin">
             <p className="h-note">
-              <T en="Products built, and one book." id="Produk yang dibangun, dan satu buku." />
+              <T en="Other things I have built, and one book." id="Hal lain yang saya bangun, dan satu buku." />
             </p>
           </aside>
           {/* Two columns across the full frame: the index is a ledger, not a

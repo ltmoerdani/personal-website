@@ -33,12 +33,12 @@ const awards: Award[] = [
     year: '2026',
     title: 'Meet the Builders, Google Gen AI Academy APAC',
     noteEn:
-      'Novaliners selected and published among 1,000 builders. Entered the AI Builder Cup 2026; not shortlisted for the Singapore finale.',
+      'Novaliners selected and published among 1,000 builders. Entered the AI Builder Cup 2026; did not reach the final in Singapore.',
     noteId:
-      'Novaliners terpilih dan dipublikasikan di antara 1.000 builder. Ikut AI Builder Cup 2026; tidak lolos shortlist finale Singapura.',
+      'Novaliners terpilih dan dipublikasikan di antara 1.000 builder. Ikut AI Builder Cup 2026; tidak lolos ke final di Singapura.',
     href: 'https://hacktoskill.com/opsteam/APAC2026/Laksmana_Tri_Moerdani_Novaliners_MeetTheBuilders.webm',
-    linkEn: 'Watch the 90-second submission ↗',
-    linkId: 'Tonton submission 90 detik ↗',
+    linkEn: 'Watch the 90-second entry video ↗',
+    linkId: 'Tonton video pengajuan 90 detik ↗',
     // No mark here: the issued badge below the table is this entry's artifact.
   },
   {
@@ -53,8 +53,8 @@ const awards: Award[] = [
   {
     year: '2016',
     title: 'Alpha Startups ID #Batch 1, 1337 Ventures',
-    noteEn: 'Pre-accelerator program',
-    noteId: 'Program pre-accelerator',
+    noteEn: 'Early-stage startup programme',
+    noteId: 'Program pembinaan startup tahap awal',
     mark: { src: '/logos/record/1337-ventures.png', w: 256, h: 132 },
   },
   {
@@ -69,9 +69,9 @@ const credentials: Credential[] = [
     titleEn: 'Licensed Grade C Archery Judge',
     titleId: 'Juri Panahan Berlisensi Grade C',
     noteEn:
-      '+ Wakabid Media & Database, Perpani Jakarta Timur, verified domain authority, not a personal claim',
+      '+ Deputy head of Media & Database, Perpani Jakarta Timur (archery federation): recognised expertise in the sport, not a personal claim',
     noteId:
-      '+ Wakabid Media & Database, Perpani Jakarta Timur, otoritas domain terverifikasi, bukan klaim personal',
+      '+ Wakil Ketua Bidang Media & Database, Perpani Jakarta Timur: keahlian di bidang panahan yang diakui, bukan klaim pribadi',
     mark: { src: '/logos/record/perpani.png', w: 251, h: 256 },
   },
   {
@@ -127,7 +127,7 @@ export function Record() {
       <div className="h-frame">
         <aside className="h-margin">
           <p className="h-note">
-            <T en="Things a third party signed." id="Hal-hal yang ditandatangani pihak ketiga." />
+            <T en="Awards and credentials, each one issued by someone else, with a link where one exists." id="Penghargaan dan kredensial, semuanya diterbitkan pihak lain, dengan tautan bila ada." />
           </p>
         </aside>
 
@@ -196,8 +196,8 @@ export function Record() {
                 <T en="Google Gen AI APAC Builder 2026" id="Google Gen AI APAC Builder 2026" />
               </span>{' '}
               <T
-                en="Issued for Novaliners by Hack2skill and Google Cloud. Every project that goes live on the Meet the Builders roster earns one."
-                id="Diterbitkan untuk Novaliners oleh Hack2skill dan Google Cloud. Setiap proyek yang tayang di roster Meet the Builders mendapatkannya."
+                en="Issued for Novaliners by Hack2skill and Google Cloud. Every project published on the Meet the Builders list receives one."
+                id="Diterbitkan untuk Novaliners oleh Hack2skill dan Google Cloud. Setiap proyek yang tayang di daftar Meet the Builders menerimanya."
               />{' '}
               <a
                 className="h-link"
@@ -205,7 +205,7 @@ export function Record() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <T en="Check the roster ↗" id="Cek roster ↗" />
+                <T en="See the list of builders ↗" id="Lihat daftar builder ↗" />
               </a>
             </figcaption>
           </figure>

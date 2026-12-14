@@ -4,6 +4,7 @@ import { display, text } from '@/components/home/fonts';
 import { HomeNav } from '@/components/home/HomeNav';
 import { Hero } from '@/components/home/Hero';
 import { Ledger } from '@/components/home/Ledger';
+import { Help } from '@/components/home/Help';
 import { Practice } from '@/components/home/Practice';
 import { Work } from '@/components/home/Work';
 import { Method } from '@/components/home/Method';
@@ -30,6 +31,7 @@ export default async function HomePage({
     url: `${siteBaseUrl}/${locale}`,
     image: `${siteBaseUrl}/profile.png`,
     email: 'mailto:hello@ltmoerdani.com',
+    telephone: '+62816108641',
     address: { '@type': 'PostalAddress', addressLocality: 'Jakarta', addressCountry: 'ID' },
     worksFor: { '@type': 'Organization', name: 'Reka Cipta Digital' },
     alumniOf: [
@@ -54,8 +56,9 @@ export default async function HomePage({
       <main id="main">
         <Hero />
         <Ledger />
-        <Practice />
+        <Help />
         <Work />
+        <Practice />
         <Method />
         <Journey />
         <Proof />

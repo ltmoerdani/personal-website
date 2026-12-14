@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { T } from '@/components/T';
-import { Redline, RedlineFrom, RedlineTo } from './Redline';
+import { Redline } from './Redline';
 
 /**
  * Load choreography (total ≈ 1.5s, each move ≤ 400ms):
@@ -39,8 +39,8 @@ export function Hero() {
             />
             <figcaption className="h-note">
               <T
-                en="Laksmana (Oci) Tri Moerdani, Jakarta. Twenty years in digital work, clients on three continents."
-                id="Laksmana (Oci) Tri Moerdani, Jakarta. Dua puluh tahun di dunia digital, klien di tiga benua."
+                en="Laksmana (Oci) Tri Moerdani, Jakarta. Co-founder of Reka Cipta Digital. Twenty years in digital work, clients on three continents."
+                id="Laksmana (Oci) Tri Moerdani, Jakarta. Co-founder Reka Cipta Digital. Dua puluh tahun di dunia digital, klien di tiga benua."
               />
             </figcaption>
           </figure>
@@ -50,29 +50,30 @@ export function Hero() {
           <h1 className="h-hero__title">
             <span className="h-sr">
               {id
-                ? 'Kebanyakan produk gagal bukan karena engineering, tapi karena tidak jelas.'
-                : 'Most product failures aren’t engineering problems. They’re clarity problems.'}
+                ? 'Saya bantu bisnis membangun aplikasi yang berguna, bukan sekadar keren.'
+                : 'I help businesses build the software they need, not just the software they want.'}
             </span>
+            {/* Three lines set by hand. The pencil strikes "want" and writes
+                "need": the whole practice in one edit, readable by anyone. */}
             <span aria-hidden="true">
               {id ? (
                 <>
-                  <Line i={0}>Kebanyakan produk</Line>
-                  <Line i={1}>gagal karena masalah</Line>
+                  {/* Measured against the column (max ≈ 9.07em per line):
+                      "yang diinginkan → dibutuhkan." needs 9.98em and wraps to a
+                      fourth line; "keren → berguna" keeps a full sentence in three
+                      (7.11 / 8.64 / 8.64em). */}
+                  <Line i={0}>Saya bantu bisnis</Line>
+                  <Line i={1}>membangun aplikasi</Line>
                   <Line i={2}>
-                    <Redline from="engineering" to="kejelasan." play={play} delay={650} />
+                    yang <Redline from="keren" to="berguna." play={play} delay={650} />
                   </Line>
                 </>
               ) : (
                 <>
-                  {/* Three lines, set by hand like the Indonesian version: the
-                      struck word and its caret end line 2, the correction opens
-                      line 3 so "clarity" sits flush with the lines above. */}
-                  <Line i={0}>Most product failures</Line>
-                  <Line i={1}>
-                    are <RedlineFrom from="engineering" caret play={play} delay={650} />
-                  </Line>
+                  <Line i={0}>I help businesses</Line>
+                  <Line i={1}>build the software</Line>
                   <Line i={2}>
-                    <RedlineTo to="clarity" caret={false} play={play} delay={650} /> problems.
+                    they <Redline from="want" to="need." play={play} delay={650} />
                   </Line>
                 </>
               )}
@@ -82,17 +83,17 @@ export function Hero() {
           <div className="h-hero__foot">
             <p className="h-hero__lead">
               <T
-                en="Fractional CPO and co-founder of Reka Cipta Digital. Twenty years in digital work, most of it learning the hard way which product decisions actually hold up."
-                id="Fractional CPO dan co-founder Reka Cipta Digital. Dua puluh tahun di dunia digital, sebagian besarnya habis untuk belajar mana keputusan produk yang benar-benar bertahan dan mana yang tidak."
+                en="I’m Oci Moerdani, a part-time head of product (Fractional CPO) in Jakarta. Bring me a business problem; no technical words needed. I work out what has to be built, plan it in the right order, and lead the team until it runs."
+                id="Saya Oci Moerdani, kepala produk paruh waktu (Fractional CPO) di Jakarta. Ceritakan masalah bisnisnya, tidak perlu bahasa teknis. Saya tentukan apa yang perlu dibangun, susun urutannya dengan benar, dan pimpin timnya sampai berjalan."
               />
             </p>
             <div className="h-hero__actions">
               <a href="#contact" className="h-btn h-btn--primary">
-                <T en="Start a conversation" id="Mulai obrolan" />
+                <T en="Tell me about your problem" id="Ceritakan masalah Anda" />
                 <span className="h-arrow" aria-hidden="true">→</span>
               </a>
-              <a href="#work" className="h-btn">
-                <T en="See the work" id="Lihat karya" />
+              <a href="#help" className="h-btn">
+                <T en="See what I can help with" id="Lihat yang bisa saya bantu" />
                 <span className="h-arrow h-arrow--down" aria-hidden="true">↓</span>
               </a>
             </div>

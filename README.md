@@ -1,18 +1,20 @@
 # ltmoerdani.com
 
-> This website is not a portfolio. It is an argument.
+> This website is not a portfolio. It is a plain-language page that anyone can understand, and it helps the right visitor find their own problem.
 
-Most consultant sites work like a brochure: big name, service list, client logos, a button that says "Contact Me." This one opens with a question, filters out the wrong visitor in the first ten seconds, and builds a case the rest of the way down. Problem. Thesis. Evidence. Conversation.
+Most consultant sites work like a brochure: big name, service list, client logos, a button that says "Contact Me." This one is written so anyone can follow it. It opens with business problems a visitor might recognise, shows what Oci does about them and the proof behind it, and ends with one clear next step. Problem. Help. Proof. Conversation.
 
-The site belongs to **Laksmana (Oci) Tri Moerdani**, a fractional Chief Product Officer based in Jakarta who works inside companies that have stopped being clear with themselves about what they are building.
+The site belongs to **Laksmana (Oci) Tri Moerdani**, a part-time head of product (fractional CPO) based in Jakarta. Oci helps businesses work out what software they need, plan it in the right order, and lead the team until it runs.
 
 ---
 
 ## Why this repo exists
 
-The website's single job is not clicks. Not anonymous form submissions. Not newsletter signups. The job is one qualified conversation: someone who already knows, before they open the contact form, exactly why they are reaching out.
+The website's single job is not clicks. Not anonymous form submissions. Not newsletter signups. The job is one qualified conversation: someone with a business problem who can say what is not working, even if they do not know what the solution is called.
 
-Every decision in this codebase serves that job. The hero headline does not sell Oci. It makes the *wrong* reader leave. The case studies do not list features. They show how a specific product failure was traced back to a sentence that nobody had written down. The timeline does not brag about titles. It shows twenty years of the same pattern, repeated under different job descriptions.
+Every decision in this codebase serves that job. The hero is written so anyone can understand it, with no jargon to decode. It says what Oci does and sends visitors to the problems section, where they can find their own situation. The case studies do not list features. They show how a specific product failure was traced back to a sentence that nobody had written down. The timeline does not brag about titles. It shows twenty years of the same pattern, repeated under different job descriptions.
+
+**Who the homepage is for:** business owners, founders and decision makers, including people who are not technical and may not know the technical solution to their problem. They only need a business problem to start. Peers still find depth in Method, Journey, Record and the case studies.
 
 If you came here looking for a tech stack to copy, the stack is deliberately boring. The interesting part is the editorial logic underneath.
 
@@ -20,28 +22,30 @@ If you came here looking for a tech stack to copy, the stack is deliberately bor
 
 ## What is actually inside
 
-A single-page argument with three case study deep-dives hanging off it.
+A single homepage written for non-technical readers first, with three case study deep-dives behind it. The evaluation behind the current structure (heuristic scores, a persona walk-through and the questions for testing with real people) is in [`docs/landing-audience-audit.md`](docs/landing-audience-audit.md). Those scores are heuristic, not user test results.
 
 ```
 Homepage flow (in order, no accident):
-  Nav → Hero → StatsMarquee → Positioning → CaseStudies → Approach
-       → Timeline → Rating → Testimonials → Credentials → Contact
+  Nav → Hero → Ledger → Help → Work → Practice → Method
+       → Journey → Proof → Record → Closing
 ```
 
 Each section does one thing and gets out of the way.
 
 | Section | What it is really doing |
 |---|---|
-| `Hero` | Filters the audience. The right reader leans in, the wrong one bounces. |
-| `StatsMarquee` | Social proof without a logos wall. |
-| `Positioning` | The thesis: three pillars, one of them will not apply to you. |
-| `CaseStudies` | Evidence. Each links to a long-form deep dive. |
-| `Approach` | How Oci works. Named steps, not a process diagram. |
-| `Timeline` | Twenty years, one pattern. Credibility without resume-speak. |
-| `Rating` | One number. 5.0. No stars animation. |
-| `Testimonials` | Voice of customer, in their words. |
-| `Credentials` | Formal bio for the reader who needs paper. |
-| `Contact` | The ask. One form, one job. |
+| `Hero` | Says in plain words who Oci is and what Oci can help with. The headline names the business problem, not the method. Two buttons: tell me your problem, or see what I can help with. |
+| `Ledger` | Numbers, each with a label that explains itself. |
+| `Help` | "Does any of this sound like your business?" Five problems in the client's own words, what I do about each, and proof from past work with links to case studies. |
+| `Work` | Projects. Each opens with who it is for and what problem it solved. |
+| `Practice` | "Three ways to work with me": part-time head of product (Fractional CPO), plan and build it, and founder sessions. Each starts with who it is for. |
+| `Method` | How I work, in plain language. Where peers find the depth. |
+| `Journey` | Twenty years, one pattern. Credibility without resume-speak. |
+| `Proof` | Reviews from clients, with context on who wrote them and for what service. |
+| `Record` | Track record of programmes, competitions and awards, in plain language. |
+| `Closing` | The ask. A direct headline, then three numbered steps of what happens after you write in. |
+
+Technology is still on the page as evidence, in small meta lines under each project and case. Readers who want the stack find it; everyone else reads the benefit first.
 
 ### Case studies
 
@@ -131,7 +135,7 @@ ltmoerdani/
 ├── app/
 │   ├── [locale]/           # locale segment (en | id)
 │   │   ├── layout.tsx      # html lang, fonts, NextIntlClientProvider
-│   │   ├── page.tsx        # homepage (the argument)
+│   │   ├── page.tsx        # homepage (plain-language landing page)
 │   │   ├── not-found.tsx   # locale-aware 404
 │   │   └── case/
 │   │       ├── myarchery/
@@ -214,6 +218,7 @@ If you are a developer evaluating Oci for work and you want to see how the codeb
 | `docs/architecture/` | Design decisions, indexed by date |
 | `docs/bug-fixes/` | Problems and how they were traced |
 | `docs/design/` | Visual and editorial decisions |
+| `docs/landing-audience-audit.md` | Homepage evaluation for non-technical readers: heuristic scores, persona walk-through, questions for testing with real people |
 
 Start with `project-context.md`. It is the source of truth for why this site is shaped the way it is.
 
@@ -227,6 +232,6 @@ All code in this repository is © Laksmana Tri Moerdani. The source is visible f
 
 ## Contact
 
-The site is the argument. The contact form is the conclusion.
+The site explains the problem and the help. The closing section is the next step.
 
-If you are a founder or CEO whose product is running but whose direction has started to blur, the form at [ltmoerdani.com](https://ltmoerdani.com) is the right door. Everything else, including this README, is preamble.
+If you run or lead a business that has a problem the software should solve, or should have solved, the closing section at [ltmoerdani.com](https://ltmoerdani.com) is the right door. You do not need the technical words. Write in by email or WhatsApp, or reach out on LinkedIn. Everything else, including this README, is preamble.
