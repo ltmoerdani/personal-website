@@ -57,6 +57,18 @@
   font-size: var(--t-md);
 }
 
+/* the issuer's own mark, small, as attribution beside the entry. Inline, so
+   the title keeps the row's text baseline. */
+.h-record__label { display: inline; }
+.h-record__mark {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: var(--s-3);
+  height: auto;
+  max-width: 96px;
+  max-height: 32px;
+}
+
 .h-record__note {
   color: var(--text-muted);
   font-size: var(--t-sm);

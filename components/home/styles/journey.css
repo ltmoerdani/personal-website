@@ -33,14 +33,40 @@
 }
 .h-journey__item {
   display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr);
-  grid-template-areas: 'when role' 'when text';
+  grid-template-columns: 9rem minmax(0, 1fr) auto;
+  grid-template-areas: 'when role marks' 'when text marks';
   column-gap: var(--s-6);
   row-gap: var(--s-2);
   padding: var(--s-6) 0;
   border-bottom: 1px solid var(--ink-line);
   color: var(--ink-muted);
   transition: color var(--dur) var(--ease-out);
+}
+/* Each employer's own mark, on a light tile so the colours survive the dark
+   page. Pure white, not --surface: two of the files carry a white plate. */
+.h-journey__marks {
+  grid-area: marks;
+  align-self: start;
+  display: flex;
+  gap: var(--s-2);
+  opacity: 0.5;
+  transition: opacity var(--dur) var(--ease-out);
+}
+.h-journey__item.is-active .h-journey__marks { opacity: 1; }
+.h-journey__mark {
+  height: 52px;
+  padding: 0 var(--s-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: var(--r);
+}
+.h-journey__mark img {
+  display: block;
+  height: auto;
+  max-width: 132px;
+  max-height: 28px;
 }
 .h-journey__when { grid-area: when; font-size: var(--t-sm); padding-top: 0.35em; }
 .h-journey__role {
@@ -59,9 +85,29 @@
 .h-journey__item.is-active .h-journey__text { color: var(--ink-muted); }
 .h-journey__item .h-journey__org, .h-journey__item .h-journey__text { color: inherit; }
 
+/* Below 1200px a marks column would squeeze the role and text, so the marks
+   move up onto the year line, right-aligned, and the text gets the full width. */
+@media (max-width: 1199px) {
+  .h-journey__item {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: 'when marks' 'role role' 'text text';
+  }
+  .h-journey__marks { align-self: center; justify-self: end; }
+}
+
 @media (max-width: 899px) {
   .h-journey__year { display: none; }
   .h-journey__list { margin-top: var(--s-7); }
-  .h-journey__item { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'when' 'role' 'text'; }
   .h-journey__when { padding-top: 0; }
+  .h-journey__mark { height: 44px; }
+  .h-journey__mark img { max-width: 104px; max-height: 24px; }
+}
+
+/* Narrow phones: two tiles no longer fit beside the year, so they get a row. */
+@media (max-width: 419px) {
+  .h-journey__item {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'when' 'marks' 'role' 'text';
+  }
+  .h-journey__marks { justify-self: start; margin-top: var(--s-1); }
 }

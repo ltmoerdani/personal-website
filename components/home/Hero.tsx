@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { T } from '@/components/T';
-import { Redline } from './Redline';
+import { Redline, RedlineFrom, RedlineTo } from './Redline';
 
 /**
  * Load choreography (total ≈ 1.5s, each move ≤ 400ms):
@@ -64,11 +64,16 @@ export function Hero() {
                 </>
               ) : (
                 <>
+                  {/* Three lines, set by hand like the Indonesian version: the
+                      struck word and its caret end line 2, the correction opens
+                      line 3 so "clarity" sits flush with the lines above. */}
                   <Line i={0}>Most product failures</Line>
-                  <Line i={1}>are{' '}
-                    <Redline from="engineering" to="clarity" play={play} delay={650} />
+                  <Line i={1}>
+                    are <RedlineFrom from="engineering" caret play={play} delay={650} />
                   </Line>
-                  <Line i={2}>problems.</Line>
+                  <Line i={2}>
+                    <RedlineTo to="clarity" caret={false} play={play} delay={650} /> problems.
+                  </Line>
                 </>
               )}
             </span>

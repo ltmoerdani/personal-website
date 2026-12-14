@@ -38,12 +38,34 @@
   justify-content: center;
 }
 
+/* secondary: LinkedIn, in its own brand blue. White on #0A66C2 is 5.69:1;
+   the hover fill #004182 is 10.10:1. Local to this file on purpose: these are
+   LinkedIn's colours, not part of the Redline system. */
+.h-close {
+  --li-blue: #0A66C2;
+  --li-blue-press: #004182;
+}
+
 .h-close .h-close__li {
-  min-height: 48px;
-  display: inline-flex;
-  align-items: center;
-  padding: 0 var(--s-3);
-  color: var(--ink-text);
+  background: var(--li-blue);
+  border-color: var(--li-blue);
+  color: #FFFFFF;
+}
+
+/* beat `.on-ink .h-btn:hover` so the button stays LinkedIn blue, darker */
+.h-close .h-btn.h-close__li:hover {
+  background: var(--li-blue-press);
+  border-color: var(--li-blue-press);
+  color: #FFFFFF;
+}
+
+.h-close .h-btn.h-close__li:focus-visible {
+  outline: 2px solid var(--accent-on-ink);
+  outline-offset: 3px;
+}
+
+.h-close .h-close__li-icon {
+  flex: none;
 }
 
 .h-close__base {

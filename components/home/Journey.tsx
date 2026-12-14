@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { T } from '@/components/T';
 
+type Mark = { src: string; w: number; h: number };
+
 type Entry = {
   from: string;
   to: string | null; // null = ongoing
@@ -13,6 +15,9 @@ type Entry = {
   org: string;
   en: string;
   id: string;
+  /** The organisation's own logo, shown on a light tile. Decorative: the org
+      name is already in the text. */
+  marks?: Mark[];
 };
 
 const entries: Entry[] = [
@@ -20,43 +25,81 @@ const entries: Entry[] = [
     from: '2024', to: null, roleEn: 'Fractional CPO', roleId: 'Fractional CPO', org: 'Pro Archery',
     en: 'Not advising from a deck. Making product decisions that move revenue.',
     id: 'Bukan memberi saran dari deck. Mengambil keputusan produk yang menggerakkan revenue.',
+    marks: [{ src: '/logos/timeline/pro-archery.png', w: 640, h: 132 }],
   },
   {
     from: '2021', to: null, roleEn: 'Co-founder', roleId: 'Co-founder', org: 'Reka Cipta Digital',
     en: 'A remote-first agency built on one rule: name the problem in a sentence, then build the smallest thing that proves or kills the assumption.',
     id: 'Agensi remote-first dengan satu aturan: sebutkan masalahnya dalam satu kalimat, lalu bangun hal terkecil yang membuktikan atau mematikan asumsinya.',
+    marks: [{ src: '/logos/timeline/reka-cipta-digital.png', w: 816, h: 156 }],
   },
   {
     from: '2020', to: '2021', roleEn: 'Head of Product', roleId: 'Head of Product', org: 'Plaza Digital Solusi',
     en: '40% jump in product adoption; build cycles halved. Less a strategy than a series of small bets that mostly held.',
     id: 'Adopsi produk naik 40%; siklus build terpangkas separuh. Bukan strategi besar, serangkaian taruhan kecil yang kebanyakan bertahan.',
+    // Owner-supplied file (Dropbox, 14 Dec 2026): the mark alone, cut from the
+    // stacked lockup.
+    marks: [{ src: '/logos/timeline/plaza-digital-solusi.png', w: 192, h: 192 }],
   },
   {
     from: '2018', to: '2020', roleEn: 'Product Manager', roleId: 'Product Manager', org: 'Plaza Digital Solusi',
     en: 'MyHalalTrip and Pesantren Go Digital (with Telkom Indonesia). Users ranged from daily-app fluent to first-time smartphone. +35% active users.',
     id: 'MyHalalTrip dan Pesantren Go Digital (bersama Telkom Indonesia). Pengguna dari yang fasih aplikasi sampai pertama kali pegang smartphone. Pengguna aktif +35%.',
+    // Owner-supplied file (Dropbox, 14 Dec 2026): the mark alone, cut from the
+    // stacked lockup.
+    marks: [{ src: '/logos/timeline/plaza-digital-solusi.png', w: 192, h: 192 }],
   },
   {
     from: '2015', to: '2018', roleEn: 'Project Manager', roleId: 'Project Manager', org: 'Trimedia Global Kreasi',
     en: "What this period quietly built became RCD’s operating model: small teams, clear ownership, no ambiguity about what done looks like.",
     id: 'Periode ini diam-diam jadi fondasi cara kerja RCD: tim kecil, kepemilikan jelas, semua paham apa artinya selesai.',
+    // Owner-supplied file (Dropbox, 14 Dec 2026): the mark alone, cut from the
+    // full lockup because the wordmark is illegible at 28px on a tile.
+    marks: [{ src: '/logos/timeline/trimedia-global-kreasi.png', w: 264, h: 162 }],
   },
   {
     from: '2014', to: '2015', roleEn: 'Founder', roleId: 'Founder', org: 'Photomobs',
     en: "Learned more about product-market fit from what didn’t sell than from what did.",
     id: 'Lebih banyak belajar product-market fit dari produk yang nggak laku ketimbang yang laku.',
+    marks: [{ src: '/logos/timeline/photomobs.png', w: 717, h: 200 }],
   },
   {
     from: '2009', to: '2011', roleEn: 'Database Engineer', roleId: 'Database Engineer', org: 'McDermott International',
     en: 'Offshore engineering, Batam and Thailand. Where the habit of thinking in systems started.',
     id: 'Offshore engineering, Batam dan Thailand. Dari sinilah kebiasaan berpikir sistemik bermula.',
+    // The badge lockup the company used in those years, not today's wordmark.
+    marks: [{ src: '/logos/timeline/mcdermott.png', w: 300, h: 73 }],
   },
   {
     from: '2007', to: '2009', roleEn: 'Web Designer and Instructor', roleId: 'Web Designer dan Instruktur', org: 'Batavianet / BINUS Center',
     en: "First lesson worth keeping: explaining technical work clearly to people who aren’t technical is its own skill.",
     id: 'Pelajaran pertama yang sampai sekarang saya pegang: menjelaskan hal teknis dengan jelas ke orang non-teknis itu keahlian tersendiri.',
+    marks: [
+      { src: '/logos/timeline/batavianet.png', w: 260, h: 80 },
+      { src: '/logos/timeline/binus-center.svg', w: 482, h: 155 },
+    ],
   },
 ];
+
+/** The logo at its display size, with the box reserved before the file loads
+    so the row does not re-wrap when a lazy image arrives. */
+function Logo({ m }: { m: Mark }) {
+  const k = Math.min(132 / m.w, 28 / m.h);
+  return (
+    <span className="h-journey__mark">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={m.src}
+        alt=""
+        width={m.w}
+        height={m.h}
+        style={{ width: Math.round(m.w * k), aspectRatio: `${m.w} / ${m.h}` }}
+        loading="lazy"
+        decoding="async"
+      />
+    </span>
+  );
+}
 
 export function Journey() {
   const locale = useLocale();
@@ -127,6 +170,13 @@ export function Journey() {
               <p className="h-journey__text">
                 <T en={e.en} id={e.id} />
               </p>
+              {e.marks && (
+                <span className="h-journey__marks" aria-hidden="true">
+                  {e.marks.map((m) => (
+                    <Logo key={m.src} m={m} />
+                  ))}
+                </span>
+              )}
             </li>
           ))}
         </ol>

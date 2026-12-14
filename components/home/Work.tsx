@@ -140,6 +140,8 @@ type Entry = {
   metaId: string;
   href?: string;
   external?: boolean;
+  /** Spans both columns: the book closes the index. */
+  wide?: boolean;
   img?: { src: string; w: number; h: number; altEn: string; altId: string; pos?: string };
   exhibit?: { id: string; letter: string; captionEn: string; captionId: string; altEn: string; altId: string };
 };
@@ -171,9 +173,9 @@ function useEntries(): Entry[] {
       key: 'campaignforge',
       title: 'CampaignForge',
       bodyEn:
-        'Turns one brief into 5 ad copies, a self-hostable landing page and a 3-email sequence, then deploys to Meta, Vercel and Brevo in one click. Built in two weeks.',
+        'Turns one brief into 5 ad copies, 5 self-hostable landing pages and a 3-email sequence, then deploys to Meta, Vercel and Brevo in one click. Built in two weeks.',
       bodyId:
-        'Mengubah satu brief jadi 5 ad copy, landing page yang bisa self-host, dan 3 email sequence, lalu deploy ke Meta, Vercel, dan Brevo dalam satu klik. Dibangun dua minggu.',
+        'Mengubah satu brief jadi 5 ad copy, 5 landing page yang bisa self-host, dan 3 email sequence, lalu deploy ke Meta, Vercel, dan Brevo dalam satu klik. Dibangun dua minggu.',
       metaEn: 'AI tool for affiliates, Next.js.',
       metaId: 'AI tool untuk affiliate, Next.js.',
       href: '/case/campaign-forge',
@@ -263,59 +265,13 @@ function useEntries(): Entry[] {
       metaId: 'Buku. validasiidebisnis.com',
       href: 'https://validasiidebisnis.com',
       external: true,
+      wide: true,
       img: { src: '/ebook-validasi-ide-bisnis.webp', w: 1024, h: 901, altEn: 'Book cover', altId: 'Sampul buku', pos: '50% 50%' },
     },
   ];
 }
 
-/** Cursor-following preview, desktop pointers only. Moves with transform. */
-function usePreview() {
-  const box = useRef<HTMLDivElement | null>(null);
-  const [active, setActive] = useState<string | null>(null);
-  const target = useRef({ x: 0, y: 0 });
-  const pos = useRef({ x: 0, y: 0 });
-
-  useEffect(() => {
-    const fine = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)');
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!fine.matches) return;
-    let raf = 0;
-    const loop = () => {
-      const k = still ? 1 : 0.18;
-      pos.current.x += (target.current.x - pos.current.x) * k;
-      pos.current.y += (target.current.y - pos.current.y) * k;
-      if (box.current) {
-        box.current.style.transform = `translate3d(${pos.current.x}px, ${pos.current.y}px, 0)`;
-      }
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    // Scrolling moves rows out from under a still cursor: drop the preview.
-    const hide = () => setActive(null);
-    window.addEventListener('scroll', hide, { passive: true });
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', hide);
-    };
-  }, []);
-
-  // The preview lives in the (empty) margin column and only follows the
-  // cursor vertically, so it never covers the text being read.
-  const onMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== 'mouse' || !box.current) return;
-    const margin = e.currentTarget.querySelector('.h-margin');
-    if (!margin) return;
-    const r = margin.getBoundingClientRect();
-    box.current.style.width = `${Math.min(r.width, 360)}px`;
-    const h = box.current.offsetHeight;
-    target.current = { x: r.left, y: e.clientY - h / 2 };
-    if (!active) pos.current = { ...target.current };
-  };
-
-  return { box, active, setActive, onMove };
-}
-
-function Row({ e, onEnter, onLeave }: { e: Entry; onEnter: () => void; onLeave: () => void }) {
+function Row({ e }: { e: Entry }) {
   const inner = (
     <>
       {e.img && (
@@ -325,7 +281,7 @@ function Row({ e, onEnter, onLeave }: { e: Entry; onEnter: () => void; onLeave: 
             alt=""
             width={e.img.w}
             height={e.img.h}
-            sizes="(max-width: 899px) 92vw, 1px"
+            sizes="(max-width: 899px) 92vw, 220px"
             style={{ objectPosition: e.img.pos ?? '50% 50%' }}
           />
         </span>
@@ -343,21 +299,20 @@ function Row({ e, onEnter, onLeave }: { e: Entry; onEnter: () => void; onLeave: 
     </>
   );
 
-  // Only rows with an image drive the hover preview; exhibit rows show their loop inline.
-  const handlers = e.img ? { onPointerEnter: onEnter, onPointerLeave: onLeave, onFocus: onEnter, onBlur: onLeave } : {};
+  const cls = `h-work__row${e.wide ? ' is-wide' : ''}`;
 
   if (!e.href) {
-    return <div className="h-work__row is-static">{inner}</div>;
+    return <div className={`${cls} is-static`}>{inner}</div>;
   }
   if (e.external) {
     return (
-      <a className="h-work__row" href={e.href} target="_blank" rel="noopener noreferrer" {...handlers}>
+      <a className={cls} href={e.href} target="_blank" rel="noopener noreferrer">
         {inner}
       </a>
     );
   }
   return (
-    <Link className="h-work__row" href={e.href} {...handlers}>
+    <Link className={cls} href={e.href}>
       {inner}
     </Link>
   );
@@ -365,8 +320,6 @@ function Row({ e, onEnter, onLeave }: { e: Entry; onEnter: () => void; onLeave: 
 
 export function Work() {
   const entries = useEntries();
-  const { box, active, setActive, onMove } = usePreview();
-  const current = entries.find((e) => e.key === active && e.img);
 
   return (
     <section id="work" className="h-work" aria-labelledby="work-title">
@@ -390,21 +343,19 @@ export function Work() {
 
       <Featured />
 
-      <div className="h-section h-work__index" onPointerMove={onMove} onPointerLeave={() => setActive(null)}>
+      <div className="h-section h-work__index">
         <div className="h-frame">
           <aside className="h-margin">
             <p className="h-note">
               <T en="Products built, and one book." id="Produk yang dibangun, dan satu buku." />
             </p>
           </aside>
-          <ul className="h-body h-work__list">
+          {/* Two columns across the full frame: the index is a ledger, not a
+              stack of full-width rows. The book closes it on a full-width row. */}
+          <ul className="h-full h-work__list">
             {entries.map((e) => (
-              <li key={e.key}>
-                <Row
-                  e={e}
-                  onEnter={() => setActive(e.key)}
-                  onLeave={() => setActive((a) => (a === e.key ? null : a))}
-                />
+              <li key={e.key} className={e.wide ? 'is-wide' : undefined}>
+                <Row e={e} />
                 {e.exhibit && (
                   <div className="h-work__exhibit">
                     <Exhibit {...e.exhibit} />
@@ -413,23 +364,6 @@ export function Work() {
               </li>
             ))}
           </ul>
-        </div>
-
-        <div ref={box} className={`h-work__preview ${current ? 'is-on' : ''}`} aria-hidden="true">
-          {entries
-            .filter((e) => e.img)
-            .map((e) => (
-              <Image
-                key={e.key}
-                src={e.img!.src}
-                alt=""
-                width={e.img!.w}
-                height={e.img!.h}
-                sizes="360px"
-                className={active === e.key ? 'is-on' : ''}
-                style={{ objectPosition: e.img!.pos ?? '50% 50%' }}
-              />
-            ))}
         </div>
       </div>
     </section>

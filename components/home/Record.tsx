@@ -4,6 +4,10 @@ import './styles/record.css';
 import Image from 'next/image';
 import { T } from '@/components/T';
 
+/** The issuer's own mark, shown small beside the entry as attribution.
+    Decorative: the issuer is named in the text. */
+type Mark = { src: string; w: number; h: number };
+
 type Award = {
   year: string;
   title: string;
@@ -12,6 +16,7 @@ type Award = {
   href?: string;
   linkEn?: string;
   linkId?: string;
+  mark?: Mark;
 };
 
 type Credential = {
@@ -19,6 +24,7 @@ type Credential = {
   titleId: string;
   noteEn: string;
   noteId: string;
+  mark?: Mark;
 };
 
 const awards: Award[] = [
@@ -32,22 +38,28 @@ const awards: Award[] = [
     href: 'https://hacktoskill.com/opsteam/APAC2026/Laksmana_Tri_Moerdani_Novaliners_MeetTheBuilders.webm',
     linkEn: 'Watch the 90-second submission ↗',
     linkId: 'Tonton submission 90 detik ↗',
+    // No mark here: the issued badge below the table is this entry's artifact.
   },
   {
     year: '2023',
     title: 'PitchFest Series, AMSI',
     noteEn: 'On behalf of Reka Cipta Digital',
     noteId: 'Atas nama Reka Cipta Digital',
+    // Asosiasi Muslim Startup Indonesia (owner, 14 Dec 2026), not the
+    // venture-capital association whose acronym is also AMSI.
+    mark: { src: '/logos/record/amsi.png', w: 128, h: 128 },
   },
   {
     year: '2016',
     title: 'Alpha Startups ID #Batch 1, 1337 Ventures',
     noteEn: 'Pre-accelerator program',
     noteId: 'Program pre-accelerator',
+    mark: { src: '/logos/record/1337-ventures.png', w: 256, h: 132 },
   },
   {
     year: '2013',
     title: '2nd Winner Business Coach, SBM ITB ESTAR',
+    mark: { src: '/logos/record/sbm-itb.png', w: 250, h: 81 },
   },
 ];
 
@@ -59,18 +71,21 @@ const credentials: Credential[] = [
       '+ Wakabid Media & Database, Perpani Jakarta Timur, verified domain authority, not a personal claim',
     noteId:
       '+ Wakabid Media & Database, Perpani Jakarta Timur, otoritas domain terverifikasi, bukan klaim personal',
+    mark: { src: '/logos/record/perpani.png', w: 251, h: 256 },
   },
   {
     titleEn: 'MBA Entrepreneurship',
     titleId: 'MBA Entrepreneurship',
     noteEn: 'Institut Teknologi Bandung',
     noteId: 'Institut Teknologi Bandung',
+    mark: { src: '/logos/record/itb.png', w: 256, h: 256 },
   },
   {
     titleEn: 'S.Kom., S.Si Mathematics & Computer Science',
     titleId: 'S.Kom., S.Si Mathematics & Computer Science',
     noteEn: 'BINUS University',
     noteId: 'BINUS University',
+    mark: { src: '/logos/record/binus-university.svg', w: 123, h: 73 },
   },
   {
     titleEn: 'Languages',
@@ -79,6 +94,30 @@ const credentials: Credential[] = [
     noteId: 'Indonesia (native), Inggris (profesional)',
   },
 ];
+
+function Label({ mark, children }: { mark?: Mark; children: React.ReactNode }) {
+  // Display size is set inline (with the ratio) so the box is reserved before
+  // the lazy file loads and the row does not grow under the reader.
+  const k = mark ? Math.min(96 / mark.w, 32 / mark.h) : 1;
+  return (
+    <span className="h-record__label">
+      {mark && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          className="h-record__mark"
+          src={mark.src}
+          alt=""
+          width={mark.w}
+          height={mark.h}
+          style={{ width: Math.round(mark.w * k), aspectRatio: `${mark.w} / ${mark.h}` }}
+          loading="lazy"
+          decoding="async"
+        />
+      )}
+      <span>{children}</span>
+    </span>
+  );
+}
 
 export function Record() {
   return (
@@ -118,7 +157,9 @@ export function Record() {
                   <th scope="row" className="num h-record__year">
                     {a.year}
                   </th>
-                  <td className="h-record__name">{a.title}</td>
+                  <td className="h-record__name">
+                    <Label mark={a.mark}>{a.title}</Label>
+                  </td>
                   <td className="h-record__note">
                     {a.noteEn && <T en={a.noteEn} id={a.noteId ?? a.noteEn} />}
                     {a.href && (
@@ -185,7 +226,9 @@ export function Record() {
               {credentials.map((c) => (
                 <tr key={c.titleEn}>
                   <th scope="row" className="h-record__name">
-                    <T en={c.titleEn} id={c.titleId} />
+                    <Label mark={c.mark}>
+                      <T en={c.titleEn} id={c.titleId} />
+                    </Label>
                   </th>
                   <td className="h-record__note">
                     <T en={c.noteEn} id={c.noteId} />

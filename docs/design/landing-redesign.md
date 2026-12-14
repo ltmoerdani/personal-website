@@ -39,26 +39,42 @@ Motion: `--dur-fast` 180ms, `--dur` 280ms, `--dur-slow` 400ms, ease `cubic-bezie
 
 ## Bans (house rules)
 
-No gradients, eyebrows, middot pill rows, thick left borders, decorative 01/02/03, infinite animations, emoji icons, hype words. Accent only on: the pencil marks, the one primary CTA per screen, focus ring.
+No gradients, eyebrows, middot pill rows, thick left borders, decorative 01/02/03, infinite animations, emoji icons, hype words. Accent only on: the pencil marks, the one primary CTA per screen, focus ring. One exception (owner request, 14 Dec 2026): the LinkedIn button in the closing is LinkedIn blue (#0A66C2, hover #004182), sized like the secondary "Copy address" button, because it reproduces the pre-redesign footer button from commit 79909e9. The colour is local to `closing.css` (`--li-blue`, `--li-blue-press`), not a Redline token. The email button stays the one primary action.
 
 ## Structure (each section has one job)
 
 | Section | id | Job | Signature moment |
 |---|---|---|---|
 | Nav | — | wayfinding, language, contact | current section marked with `aria-current` |
-| Hero | `top` | thesis + who | load choreography: sentence sets, pencil strikes "engineering", writes "clarity" |
+| Hero | `top` | thesis + who | load choreography: pencil strikes "engineering", writes "clarity"; three hand-set lines |
 | Ledger | — | the numbers, as a ledger row | figures count up once in view |
 | Practice | `practice` | three ways to work with Oci | typographic list, varied scale (not 3 cards) |
-| Work | `work` | proof of work | Pro Archery phases fill along a rail as you scroll; index list with cursor-following preview |
+| Work | `work` | proof of work | Pro Archery phases fill along a rail as you scroll; index as a two-column ledger |
 | Method | `approach` | how decisions get made | second pencil edit |
-| Journey | `timeline` | twenty years | sticky year numeral that changes as entries pass |
-| Proof | `proof` | what clients said | one large lead quote + a column of the rest, hanging quote marks |
-| Record | `record` | recognition + credentials | a real table/ledger |
-| Closing | `contact` | the one action | email with copy-to-clipboard feedback |
+| Journey | `timeline` | twenty years | sticky year numeral that changes as entries pass; each entry carries the employer's mark on a light tile |
+| Proof | `proof` | what clients said | rating cue, lead quote, feature card, four reviews |
+| Record | `record` | recognition + credentials | a real table/ledger; the issuer's mark beside each entry name |
+| Closing | `contact` | the one action | email (primary) with copy-to-clipboard; LinkedIn button in LinkedIn blue |
+
+## Section notes
+
+**Hero.** Both languages set the headline in three hand-broken lines. English: "Most product failures" / "are ~~engineering~~ ‸" / "clarity problems." The struck word and its caret close line 2; the correction opens line 3, flush left. `Redline` is split into two exported halves, `RedlineFrom` (strike, optional caret) and `RedlineTo` (correction, caret optional, default on), so the two halves can sit on different lines; each half carries its own `is-on` and they animate as one sequence. The Indonesian headline still uses the combined `Redline` on line 3. At 480px and below the headline size is `clamp(1.875rem, 9.4vw, 2.75rem)` in place of `--t-display`, so the three hand-set lines hold down to 320px; from 481px up it is `--t-display`. Below 1200px the lead stacks above the two buttons, because the body column is then too narrow for both; at 1200px and up they sit side by side, the lead in the flexible column and the actions in an auto-width right column.
+
+**Work index.** "Products built, and one book" is a two-column ledger spanning the full frame (`h-full`, not the 9fr body column): a 1.5px `--text` rule on top, 1px `--line` rules between rows and between columns. Rows without an exhibit (JAKI, Novaliners) carry text only. The book closes the ledger on a full-width row; its cover shows at 220px on desktop and is never hover-only. The cursor-following preview (JS pointer loop plus fixed-position image box) is gone; a linked row now moves its title 12px and its arrow 4px on hover. Exhibits sit at the bottom of their cell (`margin-top: auto`) and their captions reserve two lines (`min-height: 2lh` at 900px and up), so both exhibits in a row start level. Below 900px the ledger is one column and the book cover becomes a 16:9 thumb.
+
+**Journey.** Each entry carries the employer's own mark on a light tile. From 1200px up the tiles sit in a third grid column at the right of the row; below 1200px a marks column would squeeze the role and text, so the year line takes `when marks` and the tiles sit right-aligned on it; below 420px, where two tiles no longer fit beside the year, they get their own row under it. Tiles are pure white (`#fff`, not `--surface`, because two logo files carry a baked-in white plate), 52px tall (44px on phones), with the 2px radius; the mark is capped at 132x28px (104x24px on phones), and its display width and ratio are set inline so the box is reserved before the lazy file loads and the row does not re-wrap. Tiles sit at 0.5 opacity and rise to 1 on the active entry, matching the rest of the active-state emphasis. Marks are decorative (`aria-hidden`, empty `alt`) because the organisation is named in the text. Every entry now carries its own logo: Pro Archery, Reka Cipta Digital, Plaza Digital Solusi, Trimedia Global Kreasi, Photomobs, McDermott International (the 2009–2011 badge lockup, not today's wordmark), and Batavianet plus BINUS Center as two tiles on the one 2007–2009 entry. The Plaza and Trimedia files are owner-supplied (Dropbox, 14 Dec 2026); each is the mark alone, cut from a stacked lockup because the wordmark is illegible at 28px on a tile. Assets live in `public/logos/timeline/`.
+
+**Proof.** The body column runs: heading, intro paragraph, rating cue (five 15px SVG stars in ink, 5.0 in display type, "Fiverr · business plans for startups" behind a hairline), the lead quote (display type, opening mark hangs left), then a row with one filled `--surface` feature card (5fr) and the four remaining reviews on hairline rules in two columns (7fr) from 1200px up. Below 1200px the card stacks above the list. The list itself is two columns between 640px and 1199px and from 1200px up, one column otherwise. Each review's attribution sits at the bottom of its cell, so the handles line up across a row. Attributions are `handle | country` with a hairline separator. The accent is not used here: the stars are ink.
+
+**Record.** The issuer's mark sits small beside the entry name in both tables (`max-width: 96px`, `max-height: 32px`), as attribution, decorative (`alt=""`) because the issuer is named in the text. The mark is inline (`inline-block`, `vertical-align: middle`), so the title keeps the row's text baseline; its display width and ratio are set inline so the box is reserved before the lazy file loads. Recognition: Asosiasi Muslim Startup Indonesia (owner-confirmed 14 Dec 2026; its acronym is also used by the venture-capital association, so the issuer had to be pinned down), 1337 Ventures (its published logo is a black plate, shown as is) and SBM ITB (2019-era colour lockup, the only colour version the school publishes). No mark on "Meet the Builders", whose issued badge is the figure under the table. Credentials: PERPANI national emblem (judge licence), ITB (MBA), BINUS University (S.Kom.). None for Languages. Assets live in `public/logos/record/`.
+
+**Copy.** CampaignForge in the Work index says "5 self-hostable landing pages" (EN) and "5 landing page yang bisa self-host" (ID). The OpenCode writing post (`lib/blog.ts`, EN and ID) says the status bar shows token counts and the percentage of the plan allowance used, not a money amount.
+
+**Closing.** Three actions in one row: the email button (primary, `--accent-on-ink` on the dark surface), "Copy address" (secondary, label flips to "Copied" for 2s, width held at 10.5em), and LinkedIn (secondary-sized, LinkedIn blue, official "in" mark as an inline SVG). The LinkedIn button is the owner-requested exception recorded under Bans; its hover overrides the generic `.on-ink .h-btn:hover` fill so it darkens to #004182 instead of turning white.
 
 ## Facts to preserve
 
-All facts in the old components are carried over unchanged (8,000+ MyArchery users, live OpenCode installs via `/api/installs`, 3 continents, 20 years, 5.0 rating, the timeline roles and dates, awards, credentials, email, LinkedIn). MyArchery is 8,000+ everywhere (owner decision, 14 Dec 2026).
+All facts in the old components are carried over unchanged (8,000+ MyArchery users, live OpenCode installs via `/api/installs`, 3 continents, 20 years, 5.0 rating, the timeline roles and dates, awards, credentials, email, LinkedIn), except the two copy corrections above: CampaignForge says five landing pages, and the OpenCode status bar is described as token counts and plan percentages. MyArchery is 8,000+ everywhere (owner decision, 14 Dec 2026).
 
 **Meet the Builders entry (owner decision, 14 Dec 2026).** Novaliners appears in the
 `Meet the Builders` roster of the Google Gen AI Academy APAC Edition 2026
@@ -78,6 +94,10 @@ desktop and 132px on phones. Readable text on the badge: *Google Cloud, Google, 
 Builder 2026, featured*. It is rendered once, in `Record`, as a `figure` under the awards
 table with a caption that names the issuer and links to the roster. One badge per page; the
 Record section is the only place tables and issued artifacts are allowed.
+
+**Proof provenance (14 Dec 2026).** The six quotes in `Proof` are verbatim Fiverr reviews, all for business plans and all rated 5.0. The platform (Fiverr), the service (business plans for startups), each reviewer's handle and their country are documented; dates, per-quote scores and per-quote channel are not documented anywhere, so the section shows only platform, service, handle and country.
+
+**Organisation marks provenance (14 Dec 2026).** The Journey and Record marks are third-party trademarks, taken from each organisation's own website (two from the Wayback Machine because the sites are gone), shown only to say where the work or the credential came from. They are not endorsements. The marks are unmodified except for resizing and, for Pro Archery, repainting its white wordmark dark so it reads on a light tile. The Fiverr logo is deliberately not in the Proof rating cue: Fiverr's terms restrict using its mark alongside seller ratings as marketing, so the cue stays text ("Fiverr · business plans for startups").
 
 ## Exhibits (round 2, 14 Dec 2026)
 
