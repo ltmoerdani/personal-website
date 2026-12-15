@@ -106,8 +106,8 @@
   .h-hero__actions .h-btn { flex: 1 1 100%; justify-content: space-between; }
 }
 
-/* ── the 3D stage (Hero3D, hero3d/scene.ts): a town of modules growing out of
-   its plan, drawn on a transparent canvas over the page's paper. It runs up
+/* ── the 3D stage (Hero3D, hero3d/scene.ts): a business's paperwork becoming
+   one working system, drawn on a transparent canvas over the page's paper. It runs up
    behind the nav and fades out toward the headline and the figures below, so
    the scene sits in the open space and never under the words. */
 .h-hero__gl {
@@ -128,28 +128,36 @@
 }
 .h-hero__gl.is-on { opacity: 1; }
 .h-hero__gl canvas { display: block; width: 100%; height: 100%; }
-/* with the scene on, the flat construction lines step back in the hero */
-.h-stage.has-3d .h-atmos__canvas { opacity: 0.35; transition: opacity 1200ms var(--ease-out); }
+/* with the scene on, the pencil layer (construction lines, the crosshair and
+   its grid numbers) steps back a little but stays legible on the paper, and
+   the flat grid fades out where the scene draws its own, so two grids never
+   cross. The lamp still lights the grid wherever the pointer goes. */
+.h-stage.has-3d .h-atmos__canvas { opacity: 0.75; transition: opacity 1200ms var(--ease-out); }
+.h-stage.has-3d .h-atmos__grid {
+  -webkit-mask-image: radial-gradient(80% 75% at 22% 30%, #000 25%, transparent 75%);
+  mask-image: radial-gradient(80% 75% at 22% 30%, #000 25%, transparent 75%);
+}
 
 @media (max-width: 899px) {
-  /* tablet: the town stands bottom right, beside the portrait caption */
+  /* tablet: the headline is short, so the system stands to its right and
+     fades out before the lead */
   .h-hero__gl {
     -webkit-mask-image:
-      linear-gradient(90deg, transparent 42%, #000 66%),
-      linear-gradient(transparent 52%, #000 68%, #000 92%, transparent 100%);
+      linear-gradient(90deg, transparent 50%, #000 60%),
+      linear-gradient(#000 30%, transparent 37%);
     mask-image:
-      linear-gradient(90deg, transparent 42%, #000 66%),
-      linear-gradient(transparent 52%, #000 68%, #000 92%, transparent 100%);
+      linear-gradient(90deg, transparent 50%, #000 60%),
+      linear-gradient(#000 30%, transparent 37%);
   }
 }
 @media (max-width: 599px) {
-  /* phone: a small town top right, faint, fading before the lead */
+  /* phone: a small system right of the first lines, gone before the lead */
   .h-hero__gl {
-    -webkit-mask-image: linear-gradient(#000 12%, transparent 26%);
-    mask-image: linear-gradient(#000 12%, transparent 26%);
+    -webkit-mask-image: linear-gradient(#000 16%, transparent 21%);
+    mask-image: linear-gradient(#000 16%, transparent 21%);
   }
-  .h-hero__gl.is-on { opacity: 0.5; }
+  .h-hero__gl.is-on { opacity: 0.8; }
 }
-/* where a long line runs over the town (the ID headline is wider), a paper
-   halo lifts each letter off the modules behind it */
-.h-stage.has-3d .h-hero__line { text-shadow: 0 0 2px rgba(238, 241, 244, 0.9), 0 0 22px rgba(238, 241, 244, 0.95); }
+/* where a long line runs over the scene (the ID headline is wider), a paper
+   halo lifts each letter off the objects behind it */
+.h-stage.has-3d .h-hero__line { text-shadow: 0 0 2px rgba(248, 249, 251, 0.9), 0 0 22px rgba(248, 249, 251, 0.95); }

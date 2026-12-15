@@ -83,7 +83,13 @@ html:has(.home) { background: #EEF1F4; }
 .h-section.on-ink { background: var(--ink-bg); color: var(--ink-text); }
 .h-stage { background: var(--ink-bg); color: var(--ink-text); }
 /* the hero's stage is daylight: the page's own paper, with the scene drawn on it */
-.h-stage--light { background: var(--bg); color: var(--text); }
+/* hero stage paper: brighter than the page, so --bg is overridden here (Ledger inherits it).
+   The bottom ~18% fades into the page's #EEF1F4, where the Help section (transparent) begins. */
+.h-stage--light {
+  --bg: #F8F9FB;
+  background: linear-gradient(var(--bg) 0, var(--bg) 82%, #EEF1F4 100%);
+  color: var(--text);
+}
 /* the stage runs up behind the sticky nav, so the bar reads as part of the scene */
 .h-nav + main > .h-stage:first-child { margin-top: -64px; padding-top: 64px; }
 html:has(.home) { scroll-padding-top: 72px; }

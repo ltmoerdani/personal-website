@@ -67,7 +67,7 @@ No eyebrows, middot pill rows, thick left borders, decorative 01/02/03, emoji ic
 - **Grid:** 32px minor and 160px major lines, faded at the edges. Anchored to each section's top-left, so the hero canvas snaps to the same lines.
 - **Lamp:** the same grid, brighter, shown only in a 200px circle around the pointer, with a soft 520px glow. `Lamp.tsx` (mounted once in `page.tsx`) is the only pointer listener; it writes `--lx`, `--ly`, `--lo` on each visible lamp layer, at most once per frame.
 - **Aurora:** three radial-gradient lights on 34s, 41s and 47s alternating loops. Dark sections use blue and violet; `paper` sections use pale tints.
-- **Canvas** (hero only, `DraftCanvas.tsx`): construction lines draw in, hold and fade, in `--accent` on the light stage (`.on-ink` keeps `--accent-on-ink`). Horizontal and vertical runs and diagonals snap to the 32px grid, arcs carry compass points, and runs carry a mono length label. Some spawn near the pointer, and a fine pointer gets a crosshair with its grid coordinates. At most 9 strokes; 30fps; DPR capped at 1.5; paused when the hero is off screen or the tab is hidden.
+- **Canvas** (hero only, `DraftCanvas.tsx`): construction lines draw in, hold and fade, in `--accent` on the light stage (`.on-ink` keeps `--accent-on-ink`). Horizontal and vertical runs and diagonals snap to the 32px grid, arcs carry compass points, and runs carry a mono length label. Some spawn near the pointer, and a fine pointer gets a crosshair with its grid coordinates. The pointer layer is back on the light stage (`Atmos` mounts `grid lamp canvas` again, vignette off): with the 3D scene on, the canvas sits at 0.75 opacity, and the flat grid is masked to the upper left so it does not cross the scene's own grid; the lamp still lights the grid anywhere. At most 9 strokes; 30fps; DPR capped at 1.5; paused when the hero is off screen or the tab is hidden.
 - **Ruler:** a 14px tick ruler along a section's top edge. Its scaleX follows scroll (CSS `view()` timeline, entry 0% to 80%); without view-timeline support it shows finished.
 - **Spill:** a 420px soft light from the section above, on the paper below it.
 - **Vignette:** darkens the edges of dark sections so text areas stay calm.
@@ -111,6 +111,8 @@ Ink nav: while a `.on-ink` section sits under the bar, the nav switches to ink (
 
 **Status.** The scene was rewritten the same day. The first version was a dark glass tower on the navy stage: 12 PBR glass plates with blueprint outlines, helical connectors, bloom and a studio HDRI. The owner rejected it as too dark, heavy and passive, "like a dark blue sheet of paper". The direction that replaced it: bring life into the bright design, not replace it with a dark animated scene. The glass tower and its post-processing are gone from `hero3d/scene.ts`, which was rewritten in full. `Hero3D.tsx` and `hero3d/tier.ts` were kept.
 
+**Superseded (iteration 3).** The abstract module town described below was replaced, because its boxes read as generic city blocks, or as a bar chart, with no meaning. See the iteration 3 subsection at the end of this section.
+
 **Idea.** A plan on paper grows into a working system. The scene uses the page's own drafting language: blue construction lines first, then solid white modules built on those lines, then wires and traffic. It is a town of 7 by 6 plots, not a tower. The canvas is transparent and sits over the light stage, so the paper shows through. The scene is in `components/home/Hero3D.tsx` and `components/home/hero3d/scene.ts`. Its town is generated from a seeded random source, so it is the same on every visit.
 
 **Build sequence** (one pass on load, then the scene keeps running):
@@ -145,7 +147,7 @@ One module is solid brand blue (#2B45D4): "the need". On desktop in English it s
 - The canvas (`.h-hero__gl`) sits inside the hero header, behind the content. It runs up behind the nav.
 - A CSS mask fades it toward the headline (left) and the figures (bottom), retuned for the light stage.
 - With the scene on, the headline letters get a paper-coloured halo (`rgba(238,241,244,…)`, `.h-stage.has-3d .h-hero__line`), so the drawing does not sit behind the text at full contrast.
-- With the scene on, the `DraftCanvas` construction lines dim to 0.45 in the stage.
+- With the scene on, the `DraftCanvas` layer is raised to 0.75 opacity on the light stage (it was 0.35 for the dark stage, which hid the crosshair and coordinates on white paper).
 
 **Performance.**
 - Tiers `none`, `low`, `mid` and `high` come from `components/home/hero3d/tier.ts`, based on WebGL2 support, the GPU renderer string, core count, device memory and pointer type. Add `?tier=low` (or any tier) to the URL to test a tier.
@@ -160,6 +162,62 @@ One module is solid brand blue (#2B45D4): "the need". On desktop in English it s
 - Context loss: the canvas fades out and the CSS stage remains.
 
 **Dependency.** `three` (r187), unchanged. Remotion is not used for this scene. The Bans section does not forbid WebGL or new dependencies, so nothing in it needs superseding.
+
+### Hero 3D, iteration 3: from paperwork to one working system
+
+**Brief (owner, 15 Dec 2026).** Keep the bright blueprint direction: white paper, a subtle grid, isometric view, blue accent, moving lines, staged construction. Replace the generic boxes with objects that mean something for "I help businesses build the software they need". The animation has five phases: Emergence, Construction, Connection, Activation and Operation. It must read for a visitor who is not technical. The paper must be brighter, because the previous paper read blue-grey.
+
+**Three directions explored.**
+1. **One app assembled** (blueprint to working software). One large isometric phone or browser is assembled layer by layer: wireframe, then components, then live data. It says "software" well but says little about "business", and it does not show the owner's real work, which spans shop, stock and chat. Once built, there is little left to watch.
+2. **Miniature business district** (living digital architecture). A shop, warehouse, office, phone and server form a small town joined by data roads. It is the easiest to read, but with no "before" it shows a result, not the help.
+3. **From paperwork to one system** (business problem to solution). Chosen. Described below.
+
+**The chosen direction.** Loose paper slips, receipts and notes lie scattered on the drawing. They stand for the manual state that the Help section describes: stock written down in several places, paper and spreadsheets, the same work done again and again. Then the scene runs in order:
+1. **Emergence:** the blueprint lines draw in, and the slips lie on the paper.
+2. **Construction:** the slips are gathered into planned plots, and recognisable miniatures are built from them around one blue data core, "the need". In the English headline the core sits below the word "need". The miniatures are a shop with an awning (sales), stock shelves with cartons, a phone with chat bubbles (WhatsApp orders), a laptop showing an online shop, a dashboard with a live bar chart, gears (automation of repetitive work) and a printer that issues reports.
+3. **Connection:** wires join each miniature to the core.
+4. **Activation:** an order arrives from outside the lot at the shop, the phone or the online shop. It travels to the core, a carton leaves the shelf, a bar on the dashboard grows, the gears turn and a report prints.
+5. **Operation:** the system keeps running, and the cause and effect stays visible. Something meaningful moves after the build, without a rebuild.
+
+**Why this one.** It maps one to one onto the site's own problems and proof: Pro Archery (stock, POS and online shop), Blazz (WhatsApp) and MyArchery (paper to app). It shows a before and after, and it keeps something happening once the build is done.
+
+**Criteria.** Each direction was judged on relevance to the positioning, clarity for a visitor who is not technical, aesthetics, motion, and performance. For performance, the limits are the same as for the town above: one orthographic camera, no post-processing, shadows from one sun, and instanced packets.
+
+**Implementation notes (15 Dec 2026, branch `feat/landing-redline`).**
+
+*Files.* `components/home/hero3d/scene.ts` is rewritten. The new file `components/home/hero3d/screens.ts` makes the screen images (shop page, chat, paper, note, blank). Each one is a cached canvas texture, so it is drawn once.
+
+*Objects.* A shop with a striped awning and a sign that bounces. Stock shelves with six cartons; one carton leaves per order and is restocked 4 to 7 seconds later. A phone with chat bubbles: a customer message, then an automatic reply 0.7 seconds later. A laptop with an online-shop screen, where one product card highlights per order. A dashboard with six bars that shift and grow per order. Gears that turn slowly and speed up per order. A printer that prints one sheet onto a stack every other order, then a signal leaves the drawing for the owner. The centre piece, "the need", is a blue app icon with a white tick and a small window title bar (three dots), floating over a two-disc white plinth. The first version used a blue database stack. A reader with no technical background said the cylinder meant nothing to them, so it became an app icon. A second reader took the bare tick for an approval stamp, so the title bar was added to make it read as an app.
+
+*Phases.* One timeline, no rebuild loop.
+- Emergence: the grid draws outward over 1.8 seconds. 22 paper slips and notes flutter down onto it.
+- Construction: plots are drawn in blue one at a time, every 0.8 seconds. Slips are swept into their plot. Parts drop, pop or grow under a blue construction frame, which fades once the part is built.
+- Connection: an L-shaped wire runs from each module to the core. The printer is wired through the gears.
+- Activation: the core's first packet switches each module on. Screens change from blank to content, bars rise, gears start.
+- Operation: an order arrives about every 2.9 seconds from outside the drawing, into the shop, the phone or the laptop. It goes to the core, then to stock and the dashboard. Every other order goes on to the gears and the printer.
+
+*Materials and rendering.* Solid parts use `MeshStandardMaterial`: matte white, pale blue, blue accent, kraft for the cartons. Screens use `MeshBasicMaterial`, so they stay unlit. Modules use `RoundedBoxGeometry`. The shadow map is `PCFShadowMap`. `PCFSoftShadowMap` was removed in three r187 and logged a warning. The grid is wider (plus or minus 13 units), and each vertex has an alpha value that fades out from the centre.
+
+*Paper.* The brighter paper applies to the hero stage only. `.h-stage--light` uses `--bg` `#F8F9FB`, with a gradient into `#EEF1F4` at the bottom. The global `--bg` is unchanged. The paper aurora tints are paler (`#C9D3FF` at 0.26, `#CFEAFF` at 0.24, `#E3DAFF` at 0.18), and the text halo is matched to them. `--text-muted` on `#F8F9FB` has a contrast of 6.81:1.
+
+*Composition.* On desktop, the core sits under the word "need". Tall objects are right of the headline and short ones sit at the back. On tablet (600 to 899 px), the scene is right of the headline. It used to sit bottom right, where it overlapped the portrait caption. On a phone (below 600 px), the scene is small and sits right of the short first headline lines. A mask fades it out before the lead.
+
+*Checks run.*
+- `tsc` is clean.
+- The production build passes with `next build --webpack` in an isolated copy. Turbopack failed in that copy only because `node_modules` was a symlink.
+- The hero scene chunk is 23.4 KB raw, 9.7 KB gzipped.
+- 120 fps at device pixel ratio 1.75 on a 120 Hz Mac.
+- No console warnings after the shadow fix.
+- The scroll sink works.
+- Layout checked in 768 px and 390 px iframes and in a 490 px window.
+
+*Review fixes (Haiku subagent reviews).*
+- The shop wall's resting transform was captured before it was positioned, so the roof floated after the build.
+- The printer stack overrode its build pop.
+- With reduced motion, the phone showed only one bubble.
+- Swapped screen materials were not disposed.
+
+*Not verified.* The reduced-motion still frame in a real browser. Real tablet and phone devices (only the iframes and the window above).
 
 ## Section notes
 

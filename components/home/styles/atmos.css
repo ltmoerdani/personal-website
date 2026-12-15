@@ -100,9 +100,9 @@
 }
 
 /* paper variant: the same lights, pale, like daylight through tracing paper */
-.h-atmos.is-paper .h-atmos__aurora i:nth-child(1) { --c: #B9C6FF; --o: 0.5; }
-.h-atmos.is-paper .h-atmos__aurora i:nth-child(2) { --c: #BFE3FF; --o: 0.45; }
-.h-atmos.is-paper .h-atmos__aurora i:nth-child(3) { --c: #D9CCFF; --o: 0.4; }
+.h-atmos.is-paper .h-atmos__aurora i:nth-child(1) { --c: #C9D3FF; --o: 0.26; }
+.h-atmos.is-paper .h-atmos__aurora i:nth-child(2) { --c: #CFEAFF; --o: 0.24; }
+.h-atmos.is-paper .h-atmos__aurora i:nth-child(3) { --c: #E3DAFF; --o: 0.18; }
 
 /* dark sections: vignette keeps text areas calm, edges deep */
 .h-atmos__vignette {

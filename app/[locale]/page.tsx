@@ -59,7 +59,7 @@ export default async function HomePage({
         {/* Hero and figures share one daylight stage on the page's paper:
             pale light drifts behind both; the desk scene has its own column. */}
         <div className="h-stage h-stage--light has-atmos">
-          <Atmos aurora paper />
+          <Atmos aurora paper grid lamp canvas />
           <Hero />
           <Ledger />
         </div>
