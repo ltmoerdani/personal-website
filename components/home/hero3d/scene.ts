@@ -1,20 +1,22 @@
 /**
- * The hero scene: a business's loose paperwork becomes one working system.
+ * The hero scene: a business's paperwork becomes one working system.
  *
  * Seen from above at an isometric angle, on the page's own paper (the canvas
  * is transparent, so the CSS background shows through). The story follows the
  * problems the page lists: stock kept in different places, paper and
  * spreadsheets, the same manual work every week.
  *
- *   emergence     a blueprint grid draws outward; loose slips of paper, notes
- *                 and receipts flutter down and lie scattered on it
- *   construction  plots are drawn in blue around the clutter, the slips are
- *                 swept into them, and recognisable miniatures are assembled
- *                 part by part under a blue construction frame: a shop, stock
+ *   emergence     a blueprint grid draws outward; printed documents flutter
+ *                 down and lie scattered across the drawing — a large product
+ *                 brief anchors the lower-right, with checklists, dashboards,
+ *                 wireframes and roadmaps spread around it
+ *   construction  plots are drawn in blue, the sheets belonging to each plot are
+ *                 swept into it, and recognisable miniatures are assembled part
+ *                 by part under a blue construction frame: a shop, stock
  *                 shelves, a phone with a chat, a laptop with an online shop,
  *                 a dashboard, gears for the repetitive work, a report printer
- *   connection    each one is wired to the data core in the middle, the solid
- *                 blue "need" under the headline
+ *   connection    the seven working modules are wired to the data core in the
+ *                 middle, the solid blue "need" under the headline
  *   activation    the first signal from the core reaches each module and
  *                 switches it on: screens light, bars rise, gears turn
  *   operation     orders keep arriving from outside the lot, and every step
@@ -38,7 +40,8 @@ import { buildLen, createAssembly } from './assemble';
 import { mergeStatic } from './merge';
 import { createContactShadow, createGhost, createPad, createPlot, disposeBase } from './base';
 import { MAX_PULSES, createPort, createWire, type Route } from './wires';
-import { disposeScreens, makeScreen } from './screens';
+import { disposeScreens } from './screens';
+import { createPaperwork } from './paperwork';
 import { MODULES } from './modules';
 
 export type HeroScene = {
@@ -71,11 +74,9 @@ type Options = {
 /* ── timing ────────────────────────────────────────────────────────────── */
 
 const GRID_DUR = 1.8;
-const SLIP_AT = 0.3;
 const PLAN_AT = 2.5; // first plot is drawn
 const PLAN_STEP = 0.8; // next plot
 const OUTLINE_DUR = 0.5;
-const GATHER_DUR = 0.7;
 const BUILD_DELAY = 0.45; // outline → first part
 const WIRE_DELAY = 0.25; // after the last part lands
 const WIRE_DUR = 0.55;
@@ -434,37 +435,26 @@ export function createHeroScene(host: HTMLElement, opts: Options): HeroScene {
   };
   const receive = (m: Mod, t: number) => m.built.receive?.(t);
 
-  /* ── loose paperwork: what the business runs on before ───────────── */
-
-  type Slip = { m: THREE.Mesh; to: Mod; x: number; z: number; yaw: number; at: number; tilt: number };
-  const slips: Slip[] = [];
-  {
-    const paperMat = new THREE.MeshStandardMaterial({ map: makeScreen('paper', 160, 208), roughness: 0.95, side: THREE.DoubleSide });
-    const noteMat = new THREE.MeshStandardMaterial({ map: makeScreen('note', 160, 160), roughness: 0.95, side: THREE.DoubleSide });
-    const paperGeo = new THREE.PlaneGeometry(0.55, 0.72).rotateX(-Math.PI / 2);
-    const noteGeo = new THREE.PlaneGeometry(0.5, 0.5).rotateX(-Math.PI / 2);
-    const outer = mods.filter((m) => m !== core);
-    for (let i = 0; i < 22; i++) {
-      const to = i < outer.length ? outer[i] : outer[Math.floor(rand() * outer.length)];
-      const a = rand() * Math.PI * 2;
-      const r = 0.3 + rand() * 0.9;
-      const x = to.spec.x + Math.cos(a) * r;
-      const z = to.spec.z + Math.sin(a) * r;
-      const note = rand() < 0.4;
-      const m = new THREE.Mesh(note ? noteGeo : paperGeo, note ? noteMat : paperMat);
-      m.castShadow = true;
-      m.visible = false;
-      scene.add(m);
-      slips.push({ m, to, x, z, yaw: rand() * Math.PI * 2, at: SLIP_AT + rand() * 1.6, tilt: rand() * 2 - 1 });
-    }
-  }
-
   /* ── the plan: when each module is drawn, built and wired ─────────── */
 
   mods.forEach((m, k) => {
     m.planAt = PLAN_AT + k * PLAN_STEP;
     m.buildAt = m.planAt + BUILD_DELAY;
   });
+
+  /* ── floating documents: the paperwork that the system absorbs ─────── */
+
+  const sheetTarget = (m: Mod) => ({ x: m.spec.x, z: m.spec.z, at: m.planAt + 0.1 });
+  const paperwork = createPaperwork(kit, {
+    shop: sheetTarget(shop),
+    stock: sheetTarget(stock),
+    phone: sheetTarget(phone),
+    laptop: sheetTarget(laptop),
+    dash: sheetTarget(dash),
+    gears: sheetTarget(gears),
+    printer: sheetTarget(printer),
+  });
+  scene.add(paperwork.group);
 
   /* ── wires: along the drawing between ports, and roads in from outside ── */
 
@@ -658,6 +648,9 @@ export function createHeroScene(host: HTMLElement, opts: Options): HeroScene {
     gridMat.uniforms.uReach.value = easeOut(t / GRID_DUR) * (GRID_R + 1);
     gridMat.uniforms.uOpacity.value = 0.15 + 0.1 * s;
 
+    // the opening documents: flutter down and scatter, then sweep into their plots
+    paperwork.update(dt, t);
+
     // scheduled steps
     if (!still) {
       for (let i = 0; i < later.length; i++) {
@@ -672,24 +665,6 @@ export function createHeroScene(host: HTMLElement, opts: Options): HeroScene {
         order(nextOrder);
         nextOrder += ORDER_EVERY * (0.8 + rand() * 0.4);
       }
-    }
-
-    // the loose paperwork: falls, lies about, is swept into the plots
-    for (const sl of slips) {
-      const fall = clamp01((t - sl.at) / 1.1);
-      const g = clamp01((t - sl.to.planAt - 0.1) / GATHER_DUR);
-      sl.m.visible = fall > 0 && g < 1;
-      if (!sl.m.visible) continue;
-      const f = easeOut(fall);
-      const gx = easeInOut(g);
-      sl.m.position.set(
-        THREE.MathUtils.lerp(sl.x, sl.to.spec.x, gx),
-        0.008 + (1 - f) * 1.6 + Math.sin(gx * Math.PI) * 0.12,
-        THREE.MathUtils.lerp(sl.z, sl.to.spec.z, gx),
-      );
-      const wob = (1 - f) * 0.7;
-      sl.m.rotation.set(Math.sin(t * 5 + sl.tilt * 3) * wob, sl.yaw + (1 - f) * sl.tilt * 2 + gx * 1.5, Math.cos(t * 4 + sl.tilt) * wob);
-      sl.m.scale.setScalar(Math.max(0.001, 1 - gx));
     }
 
     for (const m of mods) {
@@ -910,10 +885,6 @@ export function createHeroScene(host: HTMLElement, opts: Options): HeroScene {
         if (Array.isArray(mat)) mat.forEach((x) => mats.add(x));
         else if (mat) mats.add(mat);
       });
-      for (const s of slips) {
-        geos.add(s.m.geometry);
-        mats.add(s.m.material as THREE.Material);
-      }
       kit.geometries.forEach((g) => geos.add(g));
       for (const m of mods) m.retired.forEach((g) => geos.add(g));
       geos.forEach((g) => g.dispose());

@@ -1,7 +1,7 @@
 # 🧠 WORKLOG — ltmoerdani.com
 
 **Project:** ltmoerdani.com — Personal portfolio (Laksmana Tri Moerdani, Fractional CPO)
-**Updated:** 2026-12-15 | **Status:** In development
+**Updated:** 2026-12-16 | **Status:** In development
 
 ---
 
@@ -9,10 +9,22 @@
 
 | Field | Value |
 |-------|-------|
+| **Last Session** | 2026-12-16 — Hero 3D iteration 5: the loose paperwork, rebuilt (committed on `feat/hero3d-premium-fidelity`). Iteration 3's story and iteration 4's eight modules, lighting, wires and layout kept; the opening clutter replaced with eleven curated printed sheets. |
+| **Worked On** | **HERO 3D ITERATION 5 — THE LOOSE PAPERWORK, REBUILT.** New `hero3d/documents.ts`: five cached CanvasTexture faces (brief 768x560, wireframe and dashboard 768x480, spec and roadmap 512x720), flat editorial shapes with no readable text. New `hero3d/paperwork.ts`: eleven hand-placed, non-overlapping sheets with a white body slab, rim, matte printed face and soft blue shadow, fluttering down from 0.9 world units into a scatter clear of the module pads; the largest product brief (1.37x1.0 world units) anchors the lower-right with an accent-blue rim, stronger shadow and brighter print; supporting sheets use `docRim`. Each sheet is swept into its target plot (shop, stock, phone, laptop, dash, gears, printer) 0.1 s after that plot's plan time and shrinks away as construction starts. `kit.ts` adds `doc(map, selfLit)` and `docRim`; `screens.ts` now supplies only the shared palette and canvas helpers (old shop/chat/paper/note/blank drawers and `makeScreen` removed); `scene.ts` drops the 22-slip block and calls `paperwork.update` in the frame loop. Module layout, plot timing and wires unchanged from iteration 4. No persistent board or device. |
+| **Stopped At** | Code and docs committed on `feat/hero3d-premium-fidelity`, not merged to `main` or deployed. `tsc --noEmit` clean (exit 0). Headless Chromium (Playwright, Chromium for Testing, ANGLE Metal) at 1440x900, 1920x1080, 1280x800, 1024x768 (`?tier=mid`), 768x1024, 390x844 (`?tier=low`), plus `?tier=low` and `?tier=mid` at 1440 and reduced motion at 1440 and 390: WebGL2 canvas present, no browser console errors or warnings, no horizontal overflow. Headless frame pace at 1440 high: 106.5 fps mean (9.39 ms/frame, median 8.4 ms, p95 16.7 ms). Production build in an isolated copy (`/tmp/h3d-build/repo`, `NEXT_PUBLIC_SITE_URL=https://ltmoerdani.com npx next build --webpack`): exit 0, 23/23 static pages, with two non-fatal Next font override warnings for Atkinson Hyperlegible Next. |
+| **Next Action** | → (a) Owner reviews the paperwork at 1440, 1920, tablet 1024/768 and 390, with reduced motion and the low/mid tiers. (b) Approve the curated scatter and hub brief, or request a further pass. (c) Review the commit and merge/deploy when approved. |
+| **Open Issues** | (1) Iteration 5 is committed on `feat/hero3d-premium-fidelity`, not yet merged to `main` or deployed. (2) Verified in headless Chromium (Playwright) only, not on physical tablet/phone devices, Safari or Firefox. (3) Reduced motion was checked with emulated `prefers-reduced-motion`, not a real OS setting. (4) Iteration 4's GTAO + MSAA frame cost and device caveats below still apply. (5) Older open issues from earlier handoffs remain as history. (6) The isolated-copy production build passed but emitted two non-fatal Next font override warnings for Atkinson Hyperlegible Next. |
+
+---
+
+## ⚡ Previous Session (2026-12-15, Hero 3D iteration 4, superseded)
+
+| Field | Value |
+|-------|-------|
 | **Last Session** | 2026-12-15 — Hero 3D iteration 4: craft and rendering fidelity (uncommitted). Eight modules redesigned by sonnet subagents, verified by Haiku subagents; composition, lighting, materials and activity layer reworked. No commit made. |
 | **Worked On** | **HERO 3D ITERATION 4 — CRAFT AND RENDERING FIDELITY.** Kept the concept (same eight modules, same story, bright blueprint paper, white-and-blue, isometric); raised execution. New `hero3d/stage.ts` pipeline: PMREM studio environment, warm key + cool rim light, VSM soft shadows (1024 map, radius 8), GTAO ambient occlusion on high (half resolution, denoise across edges), Khronos PBR Neutral tone mapping, MSAA sRGB target with samples chosen by pixel count, final pass un-premultiplies alpha. Shared `kit.ts` (physical materials with clearcoat, geometry helpers) and one file per module in `hero3d/modules/`. `wires.ts`: connection lines as anti-aliased ribbons with shader pulses and port flashes. `base.ts`: two-layer pads, contact shadows, plot ribbons. `merge.ts`: after a module's last part lands its still meshes merge per material (draw calls 1600 → 810 whole frame). All eight modules rebuilt with large/medium/small detail: core (now h 2.3: stepped plinth with blue light channel, data column, orbit ring with chips, layered tile, sockets), shop, stock, phone, laptop, dash, gears, printer; each returns `dynamic` for what it still animates. Composition fits the measured free band between the headline and the buttons (tight glyph boxes), apex allowed into the room right of the last word; 900–1199px scene steps back to 45% behind the lead, lead gets the paper halo; desktop mask bottom fade 86%–95%. Low-tier clearcoat warnings fixed (physical-only keys stripped). Fixed a NaN in laptop (`(added - 1) % 3` gave -1 before the first order). |
 | **Stopped At** | Code and docs written; nothing committed. Checks: tsc clean; dev console clean at 1440x900 (live, construction, reduced-motion still), 1920x1080, 1024x768, 390x844, mid, low, scrolled. High tier 12.8 ms/frame mean at DPR 1.75 (2520x1554 canvas) on the 120 Hz Mac (headless Chromium, ANGLE Metal); mid and low 8.3 ms. Whole frame all passes: 810 draw calls, 1.55M triangles. Dev preview pages under `app/[locale]/dev-preview/` removed after the pass. |
-| **Next Action** | → (a) Owner reviews the hero at 1440 and 1920, tablet 1024/768, 390, reduced motion, pointer and scroll. (b) Decide whether the module detail and the lighting balance are enough or one more pass is wanted; options noted: bloom only above HDR 1.0, or more accent contrast. (c) Commit when approved. |
+| **Next Action** | → (a) Owner reviews the hero at 1440 and 1920, tablet 1024/768, 390, reduced motion, pointer and scroll. (b) Decide whether the module detail and the lighting balance are enough or one more pass is wanted; options noted: bloom only above HDR 1.0, or more accent contrast. (c) Review the commit and merge/deploy when approved. |
 | **Open Issues** | (1) Verified in headless Chromium (ANGLE Metal) only; not on real tablet/phone devices, Safari or Firefox. (2) Reduced-motion still captured via Playwright emulation, not a real OS setting. (3) High-tier path (GTAO + MSAA) costs ~12.8 ms/frame on an M1 Pro at DPR 1.75; adaptive DPR lowers resolution on slower devices. (4) Several subagent runs failed on gateway 524 timeouts; core+dash, phone+laptop and the final verification were finished/resumed with Haiku and on the main thread. (5) Older open issues from the iteration 3 handoff below remain as history. |
 
 ---
@@ -229,5 +241,5 @@
 
 ---
 
-*Last updated: 2026-12-15*
+*Last updated: 2026-12-16*
 *Project: **ltmoerdani.com** — Personal portfolio*

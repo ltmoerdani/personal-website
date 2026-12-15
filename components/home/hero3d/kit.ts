@@ -161,6 +161,28 @@ export function createMats(q: Quality) {
         clearcoatRoughness: 0.1,
       });
     },
+    /** a printed document face: matte paper, lit enough to read at a glance */
+    doc(map: THREE.Texture, selfLit = 0.24) {
+      return P({
+        color: '#FFFFFF',
+        map,
+        emissive: '#FFFFFF',
+        emissiveMap: map,
+        emissiveIntensity: selfLit,
+        roughness: 0.7,
+        clearcoat: 0.1,
+        clearcoatRoughness: 0.55,
+      });
+    },
+    /** the thin periwinkle rim that defines each document card's silhouette */
+    docRim: P({
+      color: '#BCC9EE',
+      emissive: '#A9BBEC',
+      emissiveIntensity: 0.28,
+      roughness: 0.56,
+      clearcoat: 0.2,
+      clearcoatRoughness: 0.45,
+    }),
   };
 }
 

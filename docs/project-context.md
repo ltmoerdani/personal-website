@@ -4,7 +4,7 @@
 
 **Topic:** setup / architecture
 **Created:** 2026-07-05
-**Updated:** 2026-12-15
+**Updated:** 2026-12-16
 **Tags:** #nextjs #react #portfolio #design #i18n
 **Supersedes:** — (the July 2026 version of this file is preserved as section 10)
 
@@ -14,7 +14,7 @@
 
 This document describes the current state of ltmoerdani.com for AI assistants, contributors and the owner. It is written so a reader can understand the site without opening other files. Where a detail is in code, the path is given so it can be checked.
 
-Stated facts are checked against the repository on 2026-12-15. Anything planned rather than built is marked as planned.
+Stated facts are checked against the repository on 2026-12-16. Anything planned rather than built is marked as planned.
 
 ---
 
@@ -44,6 +44,7 @@ The homepage design rationale is in [design/landing-redesign.md](design/landing-
 | **Production** | `https://ltmoerdani.com`, deployed by GitHub Actions over SSH (see section 7). |
 | **Repository** | Local workspace at `/Users/ltmoerdani/Startup/ltmoerdani` |
 | **Owner** | Laksmana (Oci) Tri Moerdani |
+| **Working tree** | The iteration 5 hero paperwork rebuild is committed on `feat/hero3d-premium-fidelity` as of 2026-12-16 (`kit.ts`, `scene.ts` and `screens.ts` modified; `documents.ts` and `paperwork.ts` new); not yet merged to `main` or deployed. |
 
 ---
 
@@ -106,7 +107,7 @@ components/
 │   │   Exhibit.tsx, Redline.tsx
 │   ├── fonts.ts                  Homepage fonts
 │   ├── useInView.tsx             Viewport hook
-│   ├── hero3d/                   scene.ts, stage.ts, kit.ts, modules/, merge.ts, wires.ts, base.ts, assemble.ts, screens.ts, tier.ts
+│   ├── hero3d/                   scene.ts, stage.ts, kit.ts, modules/, merge.ts, wires.ts, base.ts, assemble.ts, screens.ts, documents.ts, paperwork.ts, tier.ts
 │   └── styles/                   One CSS file per section, plus tokens.css
 ├── T.tsx                         Inline bilingual copy: <T en="..." id="..." />
 ├── Reveal.tsx                    Scroll reveal
@@ -195,7 +196,8 @@ To add a locale: add it to `locales` in `i18n/config.ts`, create `messages/{code
 ### 6.2 Hero 3D scene
 
 - Built with `three` in `components/home/hero3d/scene.ts`. It is a story: a shop, stock, a phone chat, a laptop shop, dashboard bars, gears and a printer send orders to a blue app-icon core. The core is an app icon with a white tick and a title bar; it hops when an order reaches it.
-- Each module is its own file in `hero3d/modules/`; `stage.ts` holds the lighting, soft VSM shadows, ambient occlusion (high tier), tone mapping and canvas output; `kit.ts` the shared materials and geometry; `wires.ts` the connection ribbons and pulses. Once a module is built, `merge.ts` merges its still meshes per material.
+- Each module is its own file in `hero3d/modules/`; `stage.ts` holds the lighting, soft VSM shadows, ambient occlusion (high tier), tone mapping and canvas output; `kit.ts` the shared materials (including `doc` and `docRim`) and geometry; `wires.ts` the connection ribbons and pulses. Once a module is built, `merge.ts` merges its still meshes per material.
+- The opening paperwork is in `hero3d/paperwork.ts`: eleven hand-placed sheets fall 0.9 world units into a collision-free scatter and are swept into their target plots 0.1 s after each plot's plan time; the largest product brief (1.37x1.0 world units, accent-blue rim) anchors the lower-right, and the supporting sheets use the periwinkle `docRim`. Their five printed faces are cached in `hero3d/documents.ts` (brief, wireframe, dashboard, spec, roadmap). `screens.ts` now holds shared `CanvasTexture` helpers, `roundRect`/`fillRound` and the `C` palette; it no longer makes the old shop/chat/paper/note/blank screen images.
 - `Hero3D.tsx` loads the scene during browser idle time. It renders only while the hero is on screen and the tab is visible.
 - `tier.ts` picks a quality tier from the GPU and WebGL2 support. The URL parameter `?tier=none`, `low`, `mid` or `high` overrides it for testing.
 - Reduced motion shows a still frame.
@@ -230,7 +232,7 @@ npm run build    # production build
 npm run start    # serve the production build
 ```
 
-For a production-equivalent build in an isolated copy, `next build --webpack` was used on 2026-12-15 because Turbopack refuses a `node_modules` that is a symlink.
+For a production-equivalent build in an isolated copy, `next build --webpack` was used on 2026-12-15 and again on 2026-12-16 because Turbopack refuses a `node_modules` that is a symlink.
 
 ### Environment variables
 
@@ -258,8 +260,10 @@ The site is not hosted on Vercel. Hosting and the deploy script's contents are o
 - **Turbopack cache corruption:** if the dev server shows "Internal Server Error" with SST file errors, delete `.next/` and restart.
 - **DraftCanvas comment:** the comment in `components/home/DraftCanvas.tsx` says reduced motion shows "one still drawing". The code draws seven static strokes. The code is the reference until the comment is fixed.
 - **Hero height fix not live:** the rules that keep the hero on one screen on short laptop displays (`components/home/styles/hero.css`) are in the working tree, not committed or deployed, as of 2026-12-15.
-- **Real devices not yet checked:** the hero was checked at 768 px and 390 px in iframes and in a 490 px window, not on a physical tablet or phone.
-- **Reduced motion:** the still frame has not been checked in a real browser.
+- **Real devices not yet checked:** the hero was checked in headless Chromium (Playwright) at 1440, 1920, 1280, 1024, 768 and 390 px with `?tier=low`/`?tier=mid` where applicable, not on a physical tablet or phone, Safari or Firefox.
+- **Reduced motion:** the still frame was checked with emulated `prefers-reduced-motion` in headless Chromium, not with a real OS setting.
+- **Iteration 5 on a feature branch:** the hero paperwork rebuild is committed on `feat/hero3d-premium-fidelity`, not yet merged to `main` or in production.
+- **Build warnings:** an isolated-copy production build (`next build --webpack`) exits 0 with 23/23 static pages but emits two non-fatal Next font override warnings for Atkinson Hyperlegible Next.
 - **Case study pages** still use the July typography (Archivo, Instrument Serif, JetBrains Mono). This is intentional until an owner decision on the rest of the site.
 
 ---
@@ -309,4 +313,4 @@ The full July text is in the git history of this file, before 2026-12-15.
 
 ---
 
-*This document reflects the state of ltmoerdani.com on 2026-12-15. Update it when a significant change lands.*
+*This document reflects the state of ltmoerdani.com on 2026-12-16. Update it when a significant change lands.*

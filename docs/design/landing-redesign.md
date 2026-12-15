@@ -4,7 +4,7 @@
 
 **Topic:** design / ui / copywriting
 **Created:** 2026-12-14
-**Updated:** 2026-12-15
+**Updated:** 2026-12-16
 **Tags:** #design #landing #hero #three-js #atmosphere #redline
 **Supersedes:** [01-2026-07-05 hero text and em dash cleanup](01-2026-07-05-hero-text-size-em-dash-cleanup.md) (the July hero and its copy; that document is deprecated)
 
@@ -127,7 +127,7 @@ Ink nav: while a `.on-ink` section sits under the bar, the nav switches to ink (
 
 **Superseded (iteration 3).** The abstract module town described below was replaced, because its boxes read as generic city blocks, or as a bar chart, with no meaning. See the iteration 3 subsection at the end of this section.
 
-**History notice.** Everything from **Idea** to **Integration** describes the town of iteration 2, which is kept as the record of how the scene was built. **Performance**, **Fallbacks** and **Dependency** below still apply to the current scene, except where marked otherwise. The current scene is described under "Hero 3D, iteration 3" at the end of this section. Where a value below differs from the current code, the current code wins.
+**History notice.** Everything from **Idea** to **Integration** describes the town of iteration 2, which is kept as the record of how the scene was built. **Performance**, **Fallbacks** and **Dependency** below still apply to the current scene, except where marked otherwise. The current scene is described under "Hero 3D, iteration 3" and its iteration 4 and 5 successors at the end of this section. Where a value below differs from the current code, the current code wins.
 
 **Idea.** A plan on paper grows into a working system. The scene uses the page's own drafting language: blue construction lines first, then solid white modules built on those lines, then wires and traffic. It is a town of 7 by 6 plots, not a tower. The canvas is transparent and sits over the light stage, so the paper shows through. The scene is in `components/home/Hero3D.tsx` and `components/home/hero3d/scene.ts`. Its town is generated from a seeded random source, so it is the same on every visit.
 
@@ -269,6 +269,18 @@ One module is solid brand blue (#2B45D4): "the need". On desktop in English it s
 **Checks.** `tsc` clean. Dev-server console clean at 1440x900 (live, construction phase, reduced-motion still), 1920x1080, 1024x768, 390x844, mid and low tiers, and scrolled. Frame cadence on the 120 Hz Mac (headless Chromium, ANGLE Metal) at 1440x900: high 12.8 ms mean at DPR 1.75 (2520x1554 canvas), mid 8.3 ms at DPR 1.5, low 8.3 ms at DPR 1. Whole frame, all passes on high: 810 draw calls, 1.55M triangles.
 
 **Not kept.** The dev-only preview pages under `app/[locale]/dev-preview/` used to iterate module by module were removed after the pass. The dev hooks in the scene (`view`, `stats()`, `measure()`, `canvas.dataset.frame`, `Tune`) remain; they do nothing unless called.
+
+### Hero 3D, iteration 5: the loose paperwork, rebuilt (16 Dec 2026)
+
+**Brief.** Keep the iteration 3 story (manual paperwork becomes one working system) and the iteration 4 craft (eight modules, studio lighting, wired activity). Rebuild only the opening clutter: the 22 random flat slips are replaced by a curated set of printed documents. A persistent board or device was considered and rejected; the scene has none.
+
+**Files.** `hero3d/documents.ts` is new: five cached `CanvasTexture` faces, drawn as large flat editorial shapes with no readable text — brief 768x560 (the hub), wireframe 768x480, dashboard 768x480, spec 512x720 and roadmap 512x720. `hero3d/paperwork.ts` is new: eleven solid, flat-lying sheets with a white body slab, a rim, a matte printed face and a soft blue shadow; it owns their fall and gather motion. `screens.ts` no longer exports `makeScreen` or draws the old shop/chat/paper/note/blank images; it keeps the `C` palette, `roundRect`, `fillRound`, `makeCanvasTexture` and `disposeScreens` helpers used by the document faces. `kit.ts` adds the `doc(map, selfLit)` and `docRim` materials. `scene.ts` drops its old slip block and calls `paperwork.update` in the frame loop; the module layout, plot timing and wires are unchanged from iteration 4.
+
+**Layout.** The eleven positions are hand-set, not random: they clear every module pad and sit at least about 0.13 world units apart. The largest sheet is the product brief (1.37x1.0 world units, lower-right); it is the visual hub, with an accent-blue rim, a slightly stronger shadow and a brighter printed face. Supporting sheets are landscape (about 1.0x0.64) or portrait (0.66x0.93), with the periwinkle `docRim`.
+
+**Phases.** Emergence: the grid draws outward over 1.8 seconds while the sheets flutter down from 0.9 world units above their resting slots, staggered from 0.3 to 1.25 seconds, and settle flat. Construction: plots are drawn from 2.5 seconds at 0.8-second intervals; 0.1 seconds after a plot's plan time the sheets assigned to it sweep into that plot and shrink away as its miniature assembles. Connection, Activation and Operation are the iteration 3/4 timeline, unchanged. Under reduced motion the still frame contains the finished system, with no loose sheets.
+
+**Checks (16 Dec 2026).** `tsc --noEmit` clean (exit 0). Loaded `/en` in headless Chromium (Playwright, Chromium for Testing, ANGLE Metal) at 1440x900, 1920x1080, 1280x800, 1024x768, 768x1024 and 390x844, with `?tier=mid` at 1024/768 and `?tier=low` at 390; also checked `?tier=low` and `?tier=mid` at 1440 and `prefers-reduced-motion: reduce` at 1440 and 390. No browser console errors or warnings, WebGL2 canvas present, no horizontal page overflow. Headless frame pace at 1440 on the high tier: 106.5 fps mean (9.39 ms/frame, median 8.4 ms, p95 16.7 ms). Production build in an isolated copy (`NEXT_PUBLIC_SITE_URL=https://ltmoerdani.com npx next build --webpack` in `/tmp/h3d-build/repo`): exit 0, 23/23 static pages, with two non-fatal Next font override warnings for Atkinson Hyperlegible Next. Committed on `feat/hero3d-premium-fidelity`; not merged to `main` or deployed.
 
 ## Section notes
 
