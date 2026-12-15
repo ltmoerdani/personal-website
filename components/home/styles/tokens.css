@@ -90,8 +90,15 @@ html:has(.home) { background: #EEF1F4; }
   background: linear-gradient(var(--bg) 0, var(--bg) 82%, #EEF1F4 100%);
   color: var(--text);
 }
-/* the stage runs up behind the sticky nav, so the bar reads as part of the scene */
-.h-nav + main > .h-stage:first-child { margin-top: -64px; padding-top: 64px; }
+/* the stage runs up behind the sticky nav, so the bar reads as part of the scene.
+   The -64px margin puts the stage's top edge behind the bar. The hero's own top
+   pad already clears the bar on wide screens, so no extra pad is added there. */
+.h-nav + main > .h-stage:first-child { margin-top: -64px; }
+/* below 900px the hero's top pad drops to 48px, which is less than the bar, so
+   the stage has to keep the full 64px or the headline slides under the bar. */
+@media (max-width: 899px) {
+  .h-nav + main > .h-stage:first-child { padding-top: 64px; }
+}
 html:has(.home) { scroll-padding-top: 72px; }
 
 /* margin note: the editor's annotation. Not uppercase, not above the heading. */
