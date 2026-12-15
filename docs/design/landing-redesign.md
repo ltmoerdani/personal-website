@@ -4,7 +4,7 @@
 
 **Topic:** design / ui / copywriting
 **Created:** 2026-12-14
-**Updated:** 2026-12-15
+**Updated:** 2026-12-16
 **Tags:** #design #landing #hero #three-js #atmosphere #redline
 **Supersedes:** [01-2026-07-05 hero text and em dash cleanup](01-2026-07-05-hero-text-size-em-dash-cleanup.md) (the July hero and its copy; that document is deprecated)
 
@@ -127,7 +127,7 @@ Ink nav: while a `.on-ink` section sits under the bar, the nav switches to ink (
 
 **Superseded (iteration 3).** The abstract module town described below was replaced, because its boxes read as generic city blocks, or as a bar chart, with no meaning. See the iteration 3 subsection at the end of this section.
 
-**History notice.** Everything from **Idea** to **Integration** describes the town of iteration 2, which is kept as the record of how the scene was built. **Performance**, **Fallbacks** and **Dependency** below still apply to the current scene, except where marked otherwise. The current scene is described under "Hero 3D, iteration 3" at the end of this section. Where a value below differs from the current code, the current code wins.
+**History notice.** Everything from **Idea** to **Integration** describes the town of iteration 2, which is kept as the record of how the scene was built. **Performance**, **Fallbacks** and **Dependency** below still apply to the current scene, except where marked otherwise. The current scene is described under "Hero 3D, iteration 3" and its iteration 4 and 5 successors at the end of this section. Where a value below differs from the current code, the current code wins.
 
 **Idea.** A plan on paper grows into a working system. The scene uses the page's own drafting language: blue construction lines first, then solid white modules built on those lines, then wires and traffic. It is a town of 7 by 6 plots, not a tower. The canvas is transparent and sits over the light stage, so the paper shows through. The scene is in `components/home/Hero3D.tsx` and `components/home/hero3d/scene.ts`. Its town is generated from a seeded random source, so it is the same on every visit.
 
@@ -236,6 +236,51 @@ One module is solid brand blue (#2B45D4): "the need". On desktop in English it s
 - Swapped screen materials were not disposed.
 
 *Not verified.* The reduced-motion still frame in a real browser. Real tablet and phone devices (only the iframes and the window above).
+
+### Hero 3D, iteration 4: craft and rendering fidelity (15 Dec 2026)
+
+**Brief (owner, 15 Dec 2026).** Keep the concept: bright isometric white-and-blue digital ecosystem, blueprint grid, connection lines, the same eight modules and the same story. Upgrade only the execution: much richer object detail (large, medium and small tiers of detail; bevels; layered depth; frames, panels, insets), premium rendering (studio environment light, soft shadows, ambient occlusion, Khronos PBR Neutral tone mapping, edge light), premium materials (ceramic white, satin, frosted acrylic, thin metal trims, glow accents), a refined activity layer, stronger composition and hero presence, and small storytelling details on every module. "Keep the concept. Upgrade the craft."
+
+**Files.** `hero3d/` is now a small set of files with one job each:
+- `scene.ts` — orchestration only: timeline, framing, camera, router, the blueprint grid shader and the state still.
+- `stage.ts` — the render pipeline: a PMREM studio environment (white ceiling, pale blue floor, warm key panel, cool fill, rim strip), a warm key light casting VSM shadows, a cool rim light, a hemisphere fill, a transparent blue-slate ground that catches shadows, and, on the high tier, an EffectComposer chain: MSAA sRGB render target → GTAO → a final pass that applies Neutral tone mapping and sRGB to un-premultiplied pixels (so edges stay clean over the page). MSAA samples scale with pixel count: 4 on small or low-DPR canvases, 2 on medium, 0 on large high-DPR ones. `Tune` lets a dev caller override the numbers.
+- `kit.ts` — shared materials (`white`, `offwhite`, `pale`, `soft`, `blue`, `blueDeep`, `grey`, `recess`, `metal`, `ink`, `kraft`, `tape`, `paper`, `glass`, `glassBlue`, `glow`, `screen(map)`), `MeshPhysicalMaterial` with clearcoat on mid/high and `MeshStandardMaterial` on low (physical-only keys are stripped, so no console warnings), and cached geometry helpers.
+- `modules/<key>.ts` — one file per module, same eight keys, pad sizes and story as iteration 3. `modules/index.ts` holds their positions.
+- `wires.ts` — connection lines as anti-aliased ribbons with rounded corners and round caps, drawn on by progress, carrying pulses drawn in the shader (bright head, tail, halo); ports are rings with a dot that flash on arrival.
+- `base.ts` — the two-layer pad, the plot outline ribbon, the soft contact-shadow decal, the construction frame.
+- `assemble.ts` — the parts timeline shared by the scene and dev previews.
+- `merge.ts` — once a module's last part lands, its still meshes are merged per material (objects listed in the module's `dynamic` are left alone): full-frame draw calls fell from 1600 to 810 with all passes counted.
+
+**Lighting numbers.** Key `#fff6ea` at 0.85, rim `#dfe8ff` at 0.3, hemisphere 0.1, environment 0.42, exposure 1.0. Shadows: VSM, 1024 map (the blur gives the softness; PCF left streaky penumbras on white), radius 8, blurSamples 20, shadow intensity 0.75; ground `ShadowMaterial` `#2a3f8f` at 0.3. Ambient occlusion (high tier): radius 0.32, 32 samples; the denoise blurs across depth and normal edges (depthPhi 4, normalPhi 1, radius 6, 3 rings, 32 samples, blend 0.5). Three's stock denoise left salt-and-pepper speckle at silhouettes; the blur across edges cleans it and leaves the canvas alpha untouched. Low tier is plain standard materials with PCF shadows and no AO.
+
+**Objects.** All eight modules were rebuilt, keeping their behaviour:
+- `core` (now h 2.3, the focal anchor): stepped plinth with a blue light channel, data column with stacked discs, orbit ring with satellite chips, the app tile layered as white back plate, blue front slab, inset title bar and raised tick, connector sockets.
+- `shop`: two-step base, piers around a recessed display window (goods, price tag, glass), door with frame and pull, scalloped striped awning, roof sign on legs with an abstract wordmark, side window, parapet, hatch, vent, lamp, planter; roof stays below 1.0.
+- `stock`: perforated uprights, shelf beams with lips, cross-bracing, eight cartons with tape, labels and barcodes, a blue index plate, a hand scanner, a pallet and a floor zone.
+- `phone`: metal frame band, glass front, camera island, side buttons, stand with hinge, chat header and bubbles, typing dots, badge, dock LED.
+- `laptop`: metal shell, dark bezel, keyboard well with key rows, trackpad, shop screen, highlight, cursor, floating cart card, count dots.
+- `dash`: monitor with chin, neck and base; sidebar, top bar, raised KPI cards, line chart, donut and table; real raised bars that move; live badge.
+- `gears`: housing with a recessed gear bay and bezel, two meshing gears with spokes and hubs (12:8), motor with cooling fins and flange, control box with readout.
+- `printer`: rounded body, separate cover, output tray and slot with lip, console with display and buttons, paper stack with a printed sheet, input tray with sheets, sent tab.
+- Every module returns `dynamic`: the objects it still animates after the build, so the merge never freezes them.
+
+**Composition.** On desktop the scene again fits itself into the room between the headline and the buttons, now measured from the real DOM: tight glyph boxes (via Range) of the headline lines, the lead and the buttons. The last headline line is short, so to the right of its last word the room rises to the line above; the cluster's diamond extent is measured from the actual mesh boxes and fitted, with its apex allowed into that upper room while its upper-left edge clears the last word. At 1440x900 this gives about 59.5 px per world unit. From 900 to 1199 px the lead is stacked and there is no free column, so the scene steps back to 45% opacity behind the lead, which gets the same paper halo as the headline. The desktop bottom mask fade moved to 86% to 95%; the fit, not the mask, keeps the scene clear of the buttons.
+
+**Checks.** `tsc` clean. Dev-server console clean at 1440x900 (live, construction phase, reduced-motion still), 1920x1080, 1024x768, 390x844, mid and low tiers, and scrolled. Frame cadence on the 120 Hz Mac (headless Chromium, ANGLE Metal) at 1440x900: high 12.8 ms mean at DPR 1.75 (2520x1554 canvas), mid 8.3 ms at DPR 1.5, low 8.3 ms at DPR 1. Whole frame, all passes on high: 810 draw calls, 1.55M triangles.
+
+**Not kept.** The dev-only preview pages under `app/[locale]/dev-preview/` used to iterate module by module were removed after the pass. The dev hooks in the scene (`view`, `stats()`, `measure()`, `canvas.dataset.frame`, `Tune`) remain; they do nothing unless called.
+
+### Hero 3D, iteration 5: the loose paperwork, rebuilt (16 Dec 2026)
+
+**Brief.** Keep the iteration 3 story (manual paperwork becomes one working system) and the iteration 4 craft (eight modules, studio lighting, wired activity). Rebuild only the opening clutter: the 22 random flat slips are replaced by a curated set of printed documents. A persistent board or device was considered and rejected; the scene has none.
+
+**Files.** `hero3d/documents.ts` is new: five cached `CanvasTexture` faces, drawn as large flat editorial shapes with no readable text — brief 768x560 (the hub), wireframe 768x480, dashboard 768x480, spec 512x720 and roadmap 512x720. `hero3d/paperwork.ts` is new: eleven solid, flat-lying sheets with a white body slab, a rim, a matte printed face and a soft blue shadow; it owns their fall and gather motion. `screens.ts` no longer exports `makeScreen` or draws the old shop/chat/paper/note/blank images; it keeps the `C` palette, `roundRect`, `fillRound`, `makeCanvasTexture` and `disposeScreens` helpers used by the document faces. `kit.ts` adds the `doc(map, selfLit)` and `docRim` materials. `scene.ts` drops its old slip block and calls `paperwork.update` in the frame loop; the module layout, plot timing and wires are unchanged from iteration 4.
+
+**Layout.** The eleven positions are hand-set, not random: they clear every module pad and sit at least about 0.13 world units apart. The largest sheet is the product brief (1.37x1.0 world units, lower-right); it is the visual hub, with an accent-blue rim, a slightly stronger shadow and a brighter printed face. Supporting sheets are landscape (about 1.0x0.64) or portrait (0.66x0.93), with the periwinkle `docRim`.
+
+**Phases.** Emergence: the grid draws outward over 1.8 seconds while the sheets flutter down from 0.9 world units above their resting slots, staggered from 0.3 to 1.25 seconds, and settle flat. Construction: plots are drawn from 2.5 seconds at 0.8-second intervals; 0.1 seconds after a plot's plan time the sheets assigned to it sweep into that plot and shrink away as its miniature assembles. Connection, Activation and Operation are the iteration 3/4 timeline, unchanged. Under reduced motion the still frame contains the finished system, with no loose sheets.
+
+**Checks (16 Dec 2026).** `tsc --noEmit` clean (exit 0). Loaded `/en` in headless Chromium (Playwright, Chromium for Testing, ANGLE Metal) at 1440x900, 1920x1080, 1280x800, 1024x768, 768x1024 and 390x844, with `?tier=mid` at 1024/768 and `?tier=low` at 390; also checked `?tier=low` and `?tier=mid` at 1440 and `prefers-reduced-motion: reduce` at 1440 and 390. No browser console errors or warnings, WebGL2 canvas present, no horizontal page overflow. Headless frame pace at 1440 on the high tier: 106.5 fps mean (9.39 ms/frame, median 8.4 ms, p95 16.7 ms). Production build in an isolated copy (`NEXT_PUBLIC_SITE_URL=https://ltmoerdani.com npx next build --webpack` in `/tmp/h3d-build/repo`): exit 0, 23/23 static pages, with two non-fatal Next font override warnings for Atkinson Hyperlegible Next. Committed on `feat/hero3d-premium-fidelity`; not merged to `main` or deployed.
 
 ## Section notes
 

@@ -132,7 +132,7 @@ Current layout as of 2026-12-15. Verify against the repository before relying on
 │
 ├── components/
 │   ├── home/                         # Homepage sections, atmosphere, hero 3D
-│   │   ├── hero3d/                   # scene.ts, screens.ts, tier.ts
+│   │   ├── hero3d/                   # scene.ts, stage.ts, kit.ts, modules/, wires.ts, base.ts, …
 │   │   └── styles/                   # One CSS file per section, plus tokens.css
 │   ├── T.tsx                         # Inline bilingual copy
 │   ├── Reveal.tsx                    # Scroll reveal wrapper
