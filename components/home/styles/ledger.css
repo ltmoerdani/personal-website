@@ -1,0 +1,47 @@
+/* A ledger: rules do a job here (they separate entries in a record).
+   It sits on the light stage under the hero, in the page's own ink. */
+.h-ledger { padding-bottom: var(--s-9); }
+.h-ledger__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1.5px solid var(--text);
+}
+.h-ledger__cell {
+  display: flex;
+  flex-direction: column;
+  padding: var(--s-5) var(--s-5) 0 0;
+}
+.h-ledger__cell + .h-ledger__cell { padding-left: var(--s-5); box-shadow: inset 1px 0 0 var(--line); }
+.h-ledger__value {
+  order: 1;
+  font-family: var(--f-display);
+  font-size: clamp(2rem, 3vw, 2.875rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 72;
+}
+.h-ledger__label {
+  order: 2;
+  margin-top: var(--s-3);
+  font-size: var(--t-xs);
+  line-height: 1.4;
+  color: var(--text-muted);
+  max-width: 22ch;
+}
+
+/* Five figures never fill a 3- or 2-column grid evenly, so the last row
+   widens instead of leaving an empty ruled cell. */
+@media (max-width: 1099px) {
+  .h-ledger__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .h-ledger__cell { grid-column: span 2; padding-bottom: var(--s-5); }
+  .h-ledger__cell:nth-child(n + 4) { grid-column: span 3; border-top: 1px solid var(--line); }
+  .h-ledger__cell:nth-child(4) { padding-left: 0; box-shadow: none; }
+}
+@media (max-width: 599px) {
+  .h-ledger__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .h-ledger__cell, .h-ledger__cell:nth-child(n + 4) { grid-column: span 1; }
+  .h-ledger__cell:nth-child(4) { padding-left: var(--s-5); box-shadow: inset 1px 0 0 var(--line); }
+  .h-ledger__cell:nth-child(2n + 1) { padding-left: 0; box-shadow: none; }
+  .h-ledger__cell:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .h-ledger__cell:last-child { grid-column: 1 / -1; }
+}

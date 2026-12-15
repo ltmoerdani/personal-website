@@ -1,0 +1,57 @@
+/* Blue-pencil edit marks. Sequence: strike (360ms) → caret (180ms) → word (320ms). */
+.h-red { white-space: nowrap; }
+.h-red__from { position: relative; display: inline-block; color: var(--text-muted); transition: color var(--dur) var(--ease-out); }
+.on-ink .h-red__from { color: var(--ink-muted); }
+
+.h-red__strike {
+  position: absolute;
+  left: -4%;
+  top: 34%;
+  width: 108%;
+  height: 0.42em;
+  overflow: visible;
+  pointer-events: none;
+}
+.h-red__strike path,
+.h-under__line path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+/* draw = reveal the stroke left to right with a transform (no dash maths) */
+.h-red__strike, .h-under__line {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 360ms var(--ease-out);
+  transition-delay: var(--red-delay, 0ms);
+}
+.h-red__strike path { stroke-width: clamp(2.5px, 0.06em, 7px); }
+.on-ink .h-red__strike path, .on-ink .h-under__line path { stroke: var(--accent-on-ink); }
+
+.h-red__caret,
+.h-red__to {
+  display: inline-block;
+  color: var(--accent);
+  font-style: italic;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+}
+.on-ink .h-red__caret, .on-ink .h-red__to { color: var(--accent-on-ink); }
+.h-red__caret { margin: 0 0.04em 0 0.12em; font-style: normal; transform: translateY(14px); transition-delay: calc(var(--red-delay, 0ms) + 360ms); }
+.h-red__to { transition-delay: calc(var(--red-delay, 0ms) + 480ms); }
+
+.h-red.is-on .h-red__strike { transform: none; }
+.h-red.is-on .h-red__caret,
+.h-red.is-on .h-red__to { opacity: 1; transform: none; }
+
+.h-under { position: relative; display: inline-block; white-space: nowrap; }
+.h-under__line { position: absolute; left: 0; bottom: -0.12em; width: 100%; height: 0.3em; overflow: visible; }
+.h-under__line path { stroke-width: clamp(2px, 0.05em, 5px); }
+.h-under.is-on .h-under__line { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .h-red__strike, .h-under__line { transform: none; }
+  .h-red__caret, .h-red__to { opacity: 1; transform: none; }
+}

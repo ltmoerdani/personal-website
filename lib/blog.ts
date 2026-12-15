@@ -178,7 +178,7 @@ DeepSeek, Qwen,
 <h2>Honest limitations</h2>
 <p>Worth being upfront about these:</p>
 <ul>
-<li><strong>Session cost doesn't show in VS Code's native session popover.</strong> VS Code 1.126 doesn't convert BYOK usage data parts into <code>IChatUsage</code> progress events yet. The extension tracks cost in its own status bar. When VS Code fixes this, the data will flow through automatically.</li>
+<li><strong>Session cost doesn't show in VS Code's native session popover.</strong> VS Code 1.126 doesn't convert BYOK usage data parts into <code>IChatUsage</code> progress events yet. The extension shows usage in its own status bar instead: token counts and the percentage of the plan allowance used, not a dollar amount. When VS Code fixes this, the data will flow through automatically.</li>
 <li><strong>Free models have low rate limits without balance.</strong> Adding $20 to Zen improves this, but if you want truly free, expect to wait during peak hours.</li>
 <li><strong>Some models need specific configurations.</strong> Kimi K2.7 Code rejects <code>temperature</code> and forces thinking on. GLM only accepts <code>off</code>, <code>high</code>, or <code>max</code>. The extension handles these per-model quirks, but if a new model drops with a new quirk, it might 400 until metadata catches up.</li>
 <li><strong>Vision support varies.</strong> GLM, MiniMax, and a few others don't support image input. The extension filters this based on <code>models.dev</code> metadata.</li>
@@ -311,7 +311,7 @@ DeepSeek, Qwen,
 <h2>Keterbatasan yang jujur</h2>
 <p>Sebaiknya diakui sejak awal:</p>
 <ul>
-<li><strong>Biaya sesi tidak tampil di popover sesi native VS Code.</strong> VS Code 1.126 belum mengkonversi bagian data usage BYOK menjadi event progres <code>IChatUsage</code>. Ekstensi melacak biaya di status barnya sendiri. Saat VS Code memperbaiki ini, data akan mengalir otomatis.</li>
+<li><strong>Biaya sesi tidak tampil di popover sesi native VS Code.</strong> VS Code 1.126 belum mengkonversi bagian data usage BYOK menjadi event progres <code>IChatUsage</code>. Ekstensi menampilkan pemakaian di status barnya sendiri: jumlah token dan persentase kuota paket yang terpakai, bukan nominal uang. Saat VS Code memperbaiki ini, data akan mengalir otomatis.</li>
 <li><strong>Model gratis punya rate limit rendah tanpa saldo.</strong> Menambah $20 ke Zen memperbaikinya, tapi kalau Anda mau benar-benar gratis, bersiaplah menunggu di jam sibuk.</li>
 <li><strong>Beberapa model butuh konfigurasi spesifik.</strong> Kimi K2.7 Code menolak <code>temperature</code> dan memaksa thinking on. GLM hanya menerima <code>off</code>, <code>high</code>, atau <code>max</code>. Ekstensi menangani keanehan per model ini, tapi kalau model baru muncul dengan keanehan baru, mungkin 400 sampai metadata menyusul.</li>
 <li><strong>Dukungan vision bervariasi.</strong> GLM, MiniMax, dan beberapa lainnya tidak mendukung input gambar. Ekstensi memfilter ini berdasarkan metadata <code>models.dev</code>.</li>

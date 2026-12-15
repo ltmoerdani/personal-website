@@ -1,0 +1,163 @@
+.h-hero {
+  padding: clamp(64px, 10vw, 152px) 0 var(--s-9);
+  min-height: min(calc(100svh - 64px - 140px), 920px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.h-hero > .h-frame { width: 100%; }
+
+.h-hero__title {
+  font-family: var(--f-display);
+  font-size: var(--t-display);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-variation-settings: 'opsz' 72;
+  font-weight: 400;
+}
+.h-hero__line {
+  display: block;
+  animation: h-rise var(--dur-slow) var(--ease-out) both;
+  animation-delay: calc(var(--i) * 80ms + 60ms);
+}
+/* Redline inside the headline: let the correction wrap if the column is narrow */
+.h-hero__title .h-red { white-space: normal; }
+.h-hero__title .h-red__to { font-variation-settings: 'opsz' 72; }
+
+.h-hero__foot {
+  margin-top: var(--s-8);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-6) var(--s-7);
+  align-items: end;
+  animation: h-rise var(--dur-slow) var(--ease-out) 500ms both;
+}
+.h-hero__lead {
+  font-size: var(--t-lg);
+  line-height: 1.45;
+  color: var(--text-muted);
+  max-width: 46ch;
+}
+.h-hero__actions { display: flex; gap: var(--s-3); flex-wrap: wrap; }
+.h-hero__actions .h-btn:hover .h-arrow--down { transform: translateY(3px); }
+
+.h-hero__margin { align-self: start; }
+.h-hero__portrait {
+  margin: 0;
+  padding-top: var(--s-4);
+  animation: h-fade var(--dur-slow) var(--ease-out) 300ms both;
+}
+.h-hero__portrait img {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  background: var(--surface);
+  box-shadow: 0 30px 60px -34px rgba(42, 63, 143, 0.35), 0 0 0 1px var(--line);
+}
+/* crop marks at the corners: the portrait is pinned to the drawing */
+.h-hero__frame { position: relative; display: block; max-width: 260px; }
+.h-hero__frame::before,
+.h-hero__frame::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid var(--accent);
+  opacity: 0.8;
+}
+.h-hero__frame::before { top: -8px; left: -8px; border-top-width: 1px; border-left-width: 1px; }
+.h-hero__frame::after { bottom: -8px; right: -8px; border-bottom-width: 1px; border-right-width: 1px; }
+
+.h-hero__portrait figcaption { padding-top: var(--s-5); }
+
+@keyframes h-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes h-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Until the body column is wide enough for the lead beside the buttons, the
+   lead sits above them instead of being squeezed to a few words per line. */
+@media (max-width: 1199px) {
+  .h-hero__foot { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 899px) {
+  .h-hero { padding-top: var(--s-7); min-height: 0; }
+  .h-hero .h-frame > .h-margin { order: 2; }
+  .h-hero__portrait {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: var(--s-4);
+    align-items: end;
+    padding-top: var(--s-8);
+  }
+  .h-hero__portrait figcaption { padding: 0; }
+  .h-hero__foot { margin-top: var(--s-6); }
+}
+
+/* Phones: the three hand-set lines have to stay three lines, so the size
+   follows the screen width down to 320px. */
+@media (max-width: 480px) {
+  .h-hero__title { font-size: clamp(1.875rem, 9.4vw, 2.75rem); }
+  /* Two stacked buttons of different widths read as leftovers; one column
+     of full-width targets sits under the thumb. */
+  .h-hero__actions .h-btn { flex: 1 1 100%; justify-content: space-between; }
+}
+
+/* ── the 3D stage (Hero3D, hero3d/scene.ts): a business's paperwork becoming
+   one working system, drawn on a transparent canvas over the page's paper. It runs up
+   behind the nav and fades out toward the headline and the figures below, so
+   the scene sits in the open space and never under the words. */
+.h-hero__gl {
+  position: absolute;
+  inset: -64px 0 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1200ms var(--ease-out);
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 22%, #000 50%),
+    linear-gradient(#000 78%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 22%, #000 50%),
+    linear-gradient(#000 78%, transparent 100%);
+  mask-composite: intersect;
+}
+.h-hero__gl.is-on { opacity: 1; }
+.h-hero__gl canvas { display: block; width: 100%; height: 100%; }
+/* with the scene on, the pencil layer (construction lines, the crosshair and
+   its grid numbers) steps back a little but stays legible on the paper, and
+   the flat grid fades out where the scene draws its own, so two grids never
+   cross. The lamp still lights the grid wherever the pointer goes. */
+.h-stage.has-3d .h-atmos__canvas { opacity: 0.75; transition: opacity 1200ms var(--ease-out); }
+.h-stage.has-3d .h-atmos__grid {
+  -webkit-mask-image: radial-gradient(80% 75% at 22% 30%, #000 25%, transparent 75%);
+  mask-image: radial-gradient(80% 75% at 22% 30%, #000 25%, transparent 75%);
+}
+
+@media (max-width: 899px) {
+  /* tablet: the headline is short, so the system stands to its right and
+     fades out before the lead */
+  .h-hero__gl {
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent 50%, #000 60%),
+      linear-gradient(#000 30%, transparent 37%);
+    mask-image:
+      linear-gradient(90deg, transparent 50%, #000 60%),
+      linear-gradient(#000 30%, transparent 37%);
+  }
+}
+@media (max-width: 599px) {
+  /* phone: a small system right of the first lines, gone before the lead */
+  .h-hero__gl {
+    -webkit-mask-image: linear-gradient(#000 16%, transparent 21%);
+    mask-image: linear-gradient(#000 16%, transparent 21%);
+  }
+  .h-hero__gl.is-on { opacity: 0.8; }
+}
+/* where a long line runs over the scene (the ID headline is wider), a paper
+   halo lifts each letter off the objects behind it */
+.h-stage.has-3d .h-hero__line { text-shadow: 0 0 2px rgba(248, 249, 251, 0.9), 0 0 22px rgba(248, 249, 251, 0.95); }

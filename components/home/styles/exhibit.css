@@ -1,0 +1,75 @@
+/* Exhibit: a figure attached to the spec. Raw UI, no device bezel, hairline
+   border, caption underneath like a document figure. */
+.h-exhibit { margin: 0; }
+.h-exhibit__stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--surface);
+  outline: 1px solid var(--line);
+  overflow: hidden;
+}
+.h-exhibit.on-ink .h-exhibit__stage { background: var(--ink-raised); outline-color: var(--ink-line); }
+/* Poster layer sits under the video so it shows until playback starts. */
+.h-exhibit__stage picture,
+.h-exhibit__stage img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.h-exhibit__stage img { object-fit: cover; }
+.h-exhibit video {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.h-exhibit__foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin-top: var(--s-3);
+}
+.h-exhibit__toggle {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-top: -10px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.h-exhibit__toggle:hover { border-color: var(--text); }
+.h-exhibit.on-ink .h-exhibit__toggle { border-color: var(--ink-line); color: var(--ink-text); }
+.h-exhibit.on-ink .h-exhibit__toggle:hover { border-color: var(--ink-text); }
+.h-exhibit__toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.h-exhibit.on-ink .h-exhibit__toggle:focus-visible { outline-color: var(--accent-on-ink); }
+
+.h-exhibit__caption {
+  display: block;
+  font-size: var(--t-xs);
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 72ch;
+}
+.h-exhibit.on-ink .h-exhibit__caption { color: var(--ink-muted); }
+.h-exhibit__label {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: var(--t-sm);
+  color: var(--text);
+}
+.h-exhibit.on-ink .h-exhibit__label { color: var(--ink-text); }
+.h-exhibit__fine { white-space: nowrap; }
+/* Phones play the portrait cut (<id>-m.mp4, 1080x1350). */
+@media (max-width: 599px) {
+  .h-exhibit__fine { white-space: normal; }
+  .h-exhibit__stage { aspect-ratio: 4 / 5; }
+}

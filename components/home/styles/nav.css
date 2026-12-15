@@ -1,0 +1,196 @@
+.h-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  color: var(--text);
+  box-shadow: 0 1px 0 transparent;
+  transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+/* The blur sits on a pseudo-element: backdrop-filter on the nav itself would
+   become the containing block of the fixed mobile sheet. */
+.h-nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+}
+.h-nav.is-scrolled { box-shadow: 0 1px 0 var(--line); }
+
+/* ink mode: a dark section sits under the bar */
+.h-nav.is-ink {
+  background: color-mix(in srgb, var(--ink-bg) 72%, transparent);
+  color: var(--ink-text);
+}
+.h-nav.is-ink.is-scrolled { box-shadow: 0 1px 0 var(--ink-line); }
+.is-ink .h-nav__link { color: var(--ink-muted); }
+.is-ink .h-nav__link:hover,
+.is-ink .h-nav__link[aria-current='true'] { color: var(--ink-text); }
+.is-ink .h-nav__lang a { color: var(--ink-muted); }
+.is-ink .h-nav__lang a:hover,
+.is-ink .h-nav__lang a[aria-current='true'] { color: var(--ink-text); }
+.is-ink .h-nav__menu { border-color: var(--ink-text); color: var(--ink-text); }
+.is-ink .h-nav__cta { background: var(--accent-on-ink); color: var(--ink-bg); }
+.is-ink .h-nav__cta:hover,
+.is-ink .h-nav__cta:focus-visible { background: var(--ink-text); }
+.h-nav.is-ink :focus-visible { outline-color: var(--accent-on-ink); }
+
+.h-nav__bar {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: var(--s-6);
+}
+
+.h-nav__mark {
+  font-family: var(--f-display);
+  font-size: var(--t-lg);
+  font-style: italic;
+  letter-spacing: -0.01em;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.h-nav__links {
+  list-style: none;
+  display: flex;
+  gap: var(--s-2);
+  margin-left: auto;
+}
+.h-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--s-3);
+  font-size: var(--t-sm);
+  color: var(--text-muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.h-nav__link:hover { color: var(--text); }
+.h-nav__link[aria-current='true'] { color: var(--text); }
+.h-nav__link::after {
+  content: '';
+  position: absolute;
+  left: var(--s-3);
+  right: var(--s-3);
+  bottom: 10px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur) var(--ease-out);
+}
+.h-nav__link[aria-current='true']::after { transform: scaleX(1); }
+
+.h-nav__end { display: flex; align-items: center; gap: var(--s-3); }
+
+.h-nav__lang { display: flex; }
+.h-nav__lang a {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.h-nav__lang a:hover { color: var(--text); }
+.h-nav__lang a[aria-current='true'] { color: var(--text); text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1.5px; }
+
+/* the one filled action in the bar */
+.h-nav__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--r);
+  font: 600 var(--t-sm)/1 var(--f-text);
+  white-space: nowrap;
+  text-decoration: none;
+  background: var(--accent);
+  color: var(--on-accent);
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.h-nav__cta:hover,
+.h-nav__cta:focus-visible { background: var(--accent-press); }
+.h-nav__cta-arrow {
+  display: inline-block;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.h-nav__cta:hover .h-nav__cta-arrow { transform: translateX(3px); }
+
+.h-nav__menu {
+  display: none;
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border: 1.5px solid var(--text);
+  border-radius: var(--r);
+  background: transparent;
+  color: var(--text);
+  font: 600 var(--t-sm)/1 var(--f-text);
+}
+
+.h-nav__sheet { display: none; }
+.h-nav__sheet-lang { display: none; }
+
+@media (max-width: 899px) {
+  .h-nav__links { display: none; }
+  .h-nav__end { margin-left: auto; }
+  .h-nav__menu { display: inline-flex; align-items: center; }
+  .h-nav__sheet.is-open {
+    display: block;
+    position: fixed;
+    inset: 64px 0 0;
+    background: var(--bg);
+    color: var(--text);
+    padding: var(--s-7) var(--gutter);
+    overflow-y: auto;
+    animation: h-sheet var(--dur) var(--ease-out) both;
+  }
+  .h-nav__sheet ul { list-style: none; display: grid; gap: var(--s-2); }
+  .h-nav__sheet .h-nav__link,
+  .h-nav__sheet .h-nav__link:hover,
+  .h-nav__sheet .h-nav__link[aria-current='true'] {
+    font-family: var(--f-display);
+    font-size: var(--t-3xl);
+    line-height: 1.1;
+    color: var(--text);
+    padding: var(--s-2) 0;
+  }
+  .h-nav__sheet .h-nav__link::after { display: none; }
+  /* the sheet keeps the paper look even in ink mode */
+  .h-nav__sheet .h-nav__lang a { color: var(--text-muted); }
+  .h-nav__sheet .h-nav__lang a:hover,
+  .h-nav__sheet .h-nav__lang a[aria-current='true'] { color: var(--text); }
+  .h-nav__sheet.is-open :focus-visible { outline-color: var(--accent); }
+  .h-nav__sheet-lang {
+    margin-top: var(--s-6);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 559px) {
+  .h-nav__bar { gap: var(--s-3); }
+  .h-nav__end { gap: var(--s-2); }
+  .h-nav__mark { font-size: var(--t-md); }
+  .h-nav__end > .h-nav__lang { display: none; }
+  .h-nav__sheet-lang { display: block; }
+  .h-nav__cta { font-size: var(--t-xs); padding: 0 12px; }
+  .h-nav__cta-arrow { display: none; }
+}
+
+@keyframes h-sheet { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }

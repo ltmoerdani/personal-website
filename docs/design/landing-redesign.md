@@ -1,0 +1,383 @@
+# Landing redesign: "Redline"
+
+## Quality in one line
+
+Reads like a product spec being edited for clarity by someone who has done it for twenty years, and every claim on it can be checked.
+
+## Idea
+
+The thesis of the site is "most product failures are clarity problems". The page therefore behaves like a document under edit. The one highlight idea is the **editor's blue pencil**: a vague word is struck through and the precise word is written above it with a caret (‸). It is used three times only:
+
+1. Hero: "Most product failures are ~~engineering~~ ‸clarity problems."
+2. Method: "~~Consumer platform~~ ‸Inventory first." (the real Pro Archery story)
+3. Closing: the word "welcome" gets the pencil underline.
+
+Margin notes (small italic serif, muted, in the left margin column) carry the context that would otherwise become eyebrow labels.
+
+## Tokens (all in `components/home/styles/tokens.css`, scoped to `.home`)
+
+| Token | Value | Job | Contrast |
+|---|---|---|---|
+| `--bg` | #EEF1F4 | page paper (cool) | — |
+| `--surface` | #F8FAFB | raised paper | — |
+| `--text` | #0C1722 | ink | 15.95 on bg |
+| `--text-muted` | #4B5968 | secondary text | 6.33 on bg |
+| `--line` | #C9D1DA | ledger rules only | decorative |
+| `--accent` | #2B45D4 | blue pencil, main CTA | 6.38 on bg, 6.91 white-ish on it |
+| `--ink-bg` | #0C1722 | dark sections | — |
+| `--ink-raised` | #152230 | raised on dark | — |
+| `--ink-text` | #E6EBF0 | text on dark | 15.07 |
+| `--ink-muted` | #93A1B0 | muted on dark | 6.86 |
+| `--accent-on-ink` | #9DB0FF | pencil on dark | 8.69 |
+
+Fonts: **Newsreader** (display, quotes; editorial newspaper voice with optical sizes) and **Atkinson Hyperlegible Next** (text and UI; designed by the Braille Institute for legibility, which is the site's subject). Two families, loaded by `next/font` (self-hosted, swap, preloaded) only on the home route.
+
+Spacing scale: 4 8 12 16 24 32 48 64 96 128 160 (`--s-1` … `--s-11`).
+Type scale (rem): 0.875, 1, 1.125 (body), 1.375, 1.75, 2.25, 3, 4, display clamp.
+Radius: square corners (2px on buttons), portrait is a plain rectangle.
+Motion: `--dur-fast` 180ms, `--dur` 280ms, `--dur-slow` 400ms, ease `cubic-bezier(.2,.7,.2,1)`. Interface moves ≤ 16px; the scroll-driven section titles rise 28px (see Atmosphere). All motion is removed or frozen under `prefers-reduced-motion`.
+
+## Bans (house rules)
+
+No eyebrows, middot pill rows, thick left borders, decorative 01/02/03, emoji icons, hype words. Gradients and infinite animations were lifted from this list on purpose (owner decision, 15 Dec 2026, so the page feels less flat); the rules that replace them are in [Atmosphere](#atmosphere-15-dec-2026): every moving layer is decorative (`aria-hidden`, `pointer-events: none`), stops under `prefers-reduced-motion`, the cursor lamp is off on touch, and the hero canvas pauses off screen, runs at 30fps and caps DPR at 1.5. Accent only on: the pencil marks, the one primary CTA per screen, focus ring. One exception (owner request, 14 Dec 2026): the LinkedIn button in the closing is LinkedIn blue (#0A66C2, hover #004182), sized like the secondary "Copy address" button, because it reproduces the pre-redesign footer button from commit 79909e9. The colour is local to `closing.css` (`--li-blue`, `--li-blue-press`), not a Redline token. The email button stays the one primary action.
+
+## Structure (each section has one job)
+
+| Section | id | Job | Signature moment |
+|---|---|---|---|
+| Nav | — | wayfinding, language, contact | current section marked with `aria-current`; a filled "Work with me" button at the right end of the bar (to `/work-with-me`); the bar turns ink while a dark section sits under it |
+| Hero | `top` | thesis + who | load choreography: pencil strikes "engineering", writes "clarity"; three hand-set lines |
+| Ledger | — | the numbers, as a ledger row | figures count up once in view; sits on the light hero stage (paper, page ink, ink rules and labels) |
+| Practice | `practice` | three ways to work with Oci | typographic list, varied scale (not 3 cards) |
+| Work | `work` | proof of work | Pro Archery phases fill along a rail as you scroll; index as a two-column ledger |
+| Method | `approach` | how decisions get made | second pencil edit |
+| Journey | `timeline` | twenty years | sticky year numeral that changes as entries pass; each entry carries the employer's mark on a light tile |
+| Proof | `proof` | what clients said | rating cue, lead quote, feature card, four reviews |
+| Record | `record` | recognition + credentials | a real table/ledger; the issuer's mark beside each entry name |
+| Closing | `contact` | the one action | email (primary) with copy-to-clipboard; WhatsApp in its brand green; LinkedIn button in LinkedIn blue |
+
+## Atmosphere (15 Dec 2026)
+
+**Owner decision.** The page read as flat. Gradients and infinite animations, banned under Bans, are allowed here on purpose, and only under the rules below. The hero portrait and the Journey employer logos are back in full colour (grayscale removed).
+
+**Art direction: a drafting table under a lamp.** The site is a plan being drawn. Paper carries a drafting grid (32px minor lines, 160px major). A lamp follows the pointer and brightens the grid where you look. Dark sections are the night shift, lit by slow blue light. Film grain sits over the whole page.
+
+**Layers** (`components/home/Atmos.tsx`, `components/home/styles/atmos.css`):
+
+- **Grid:** 32px minor and 160px major lines, faded at the edges. Anchored to each section's top-left, so the hero canvas snaps to the same lines.
+- **Lamp:** the same grid, brighter, shown only in a 200px circle around the pointer, with a soft 520px glow. `Lamp.tsx` (mounted once in `page.tsx`) is the only pointer listener; it writes `--lx`, `--ly`, `--lo` on each visible lamp layer, at most once per frame.
+- **Aurora:** three radial-gradient lights on 34s, 41s and 47s alternating loops. Dark sections use blue and violet; `paper` sections use pale tints.
+- **Canvas** (hero only, `DraftCanvas.tsx`): construction lines draw in, hold and fade, in `--accent` on the light stage (`.on-ink` keeps `--accent-on-ink`). Horizontal and vertical runs and diagonals snap to the 32px grid, arcs carry compass points, and runs carry a mono length label. Some spawn near the pointer, and a fine pointer gets a crosshair with its grid coordinates. The pointer layer is back on the light stage (`Atmos` mounts `grid lamp canvas` again, vignette off): with the 3D scene on, the canvas sits at 0.75 opacity, and the flat grid is masked to the upper left so it does not cross the scene's own grid; the lamp still lights the grid anywhere. At most 9 strokes; 30fps; DPR capped at 1.5; paused when the hero is off screen or the tab is hidden.
+- **Ruler:** a 14px tick ruler along a section's top edge. Its scaleX follows scroll (CSS `view()` timeline, entry 0% to 80%); without view-timeline support it shows finished.
+- **Spill:** a 420px soft light from the section above, on the paper below it.
+- **Vignette:** darkens the edges of dark sections so text areas stay calm.
+- **Stage sink:** the hero's aurora and canvas drift 22vh slower than the page as it leaves (scroll-driven CSS, no JS).
+- **Grain:** one fixed SVG noise layer (`.h-grain`, 5%, static, `pointer-events: none`) in `page.tsx`.
+
+**Rules.** Every layer is decorative: the container is `aria-hidden="true"` and `pointer-events: none`, and no layer carries text or meaning. Under `prefers-reduced-motion`, the aurora stops, the lamp is hidden, the scroll ruler, compass and stage sink are skipped, and the canvas draws seven static strokes once. On touch screens (`hover: none`, `pointer: coarse`) the lamp is hidden in CSS, and `Lamp.tsx` exits without a fine pointer. Only the canvas pauses off screen; the CSS aurora runs whenever it is in the document.
+
+**Section rhythm** (top to bottom):
+
+| Section | Surface | Layers | Notes |
+|---|---|---|---|
+| Stage (hero and ledger) | paper (`h-stage--light`, `--bg`, page ink) | aurora (`paper`), grid, lamp, canvas | one light block, so the grid and pale aurora run unbroken behind the hero and figures; no vignette; the Ledger has no layer of its own |
+| Help | paper | spill, grid, lamp, ruler | spill from the stage above |
+| Work head | paper | spill, grid, lamp, ruler | |
+| Work feature | ink | aurora, vignette, grid, lamp | the feature card |
+| Work index | paper | grid, lamp | |
+| Practice | paper, pale aurora | aurora (`paper`), grid, lamp, ruler | compass ornament on the right, `h-practice__compass`: an SVG that draws once on view and turns once every 180s; hidden below 900px |
+| Method | blueprint blue `#2238B8` | grid, lamp, ruler | radial gradients `#3552E6` and `#1A2A9C` over the blue; tokens re-pointed in `method.css` (`--ink-text` `#F4F6FF`, `--ink-muted` `#DCE3FF`, `--accent-on-ink` `#FFFFFF`, `--ink-line` white at 22%); the grid is white |
+| Journey | ink | aurora at 0.55, vignette, grid, lamp, ruler | progress rail left of the list (desktop only; `--jp` set from scroll, full under reduced motion); a soft glow behind the sticky year |
+| Proof | paper, pale aurora | aurora (`paper`), grid, lamp, ruler | the feature card is translucent (88% surface, 6px blur) over the aurora |
+| Record | surface (`--surface`) | grid, lamp, ruler | the surface colour separates it from the pale Proof above |
+| Closing | ink | aurora, vignette, grid, lamp | horizon glow along the bottom edge; the email button has an ambient ring (`box-shadow`, infinite, only with motion and a pointer, stops on hover) |
+
+Ink nav: while a `.on-ink` section sits under the bar, the nav switches to ink (`.h-nav.is-ink`).
+
+**`<Atmos>` props** (`components/home/Atmos.tsx`). The parent needs `has-atmos`, and `<Lamp />` must be mounted once for the lamp to work.
+
+| Prop | Layer |
+|---|---|
+| `grid` | drafting grid, edge-faded |
+| `lamp` | cursor lamp: brighter grid and glow around the pointer; sets `data-lamp` |
+| `aurora` | three drifting lights; dark colours unless `paper` |
+| `paper` | pale aurora tints (for paper sections) |
+| `spill` | 420px soft light from above |
+| `ruler` | 14px tick ruler on the top edge |
+| `vignette` | edge darkening for dark sections |
+| `canvas` | hero construction-line canvas (`DraftCanvas`) |
+
+## Hero 3D scene (15 Dec 2026)
+
+**Status.** The scene was rewritten the same day. The first version was a dark glass tower on the navy stage: 12 PBR glass plates with blueprint outlines, helical connectors, bloom and a studio HDRI. The owner rejected it as too dark, heavy and passive, "like a dark blue sheet of paper". The direction that replaced it: bring life into the bright design, not replace it with a dark animated scene. The glass tower and its post-processing are gone from `hero3d/scene.ts`, which was rewritten in full. `Hero3D.tsx` and `hero3d/tier.ts` were kept.
+
+**Superseded (iteration 3).** The abstract module town described below was replaced, because its boxes read as generic city blocks, or as a bar chart, with no meaning. See the iteration 3 subsection at the end of this section.
+
+**Idea.** A plan on paper grows into a working system. The scene uses the page's own drafting language: blue construction lines first, then solid white modules built on those lines, then wires and traffic. It is a town of 7 by 6 plots, not a tower. The canvas is transparent and sits over the light stage, so the paper shows through. The scene is in `components/home/Hero3D.tsx` and `components/home/hero3d/scene.ts`. Its town is generated from a seeded random source, so it is the same on every visit.
+
+**Build sequence** (one pass on load, then the scene keeps running):
+1. The street grid draws outward from a seed point over about 1.6s.
+2. Each plot's outline is drawn in blue.
+3. A white matte module rises out of each outline. While it rises, its edges are blueprint blue; once built, they turn pencil grey.
+4. Each new module is wired to its nearest neighbour along the streets.
+5. Blue packets travel along the wires and bounce between modules. A module's top lights pale blue when a packet arrives.
+
+One module is solid brand blue (#2B45D4): "the need". On desktop in English it sits just below the word "need." in the headline.
+
+**Motion after the build.**
+- One event every 2.8s: an empty plot is planned and built next to the existing ones.
+- Once the lot is full, an old leaf module (one wire) sinks back to its outline and is rebuilt later.
+- Pointer: the view turns a few degrees toward the pointer.
+- Scroll: the camera rises toward plan view and the modules sink back into their outlines, so the town turns back into the drawing as the reader leaves the hero.
+- Reduced motion: one still frame of the finished, wired town, with no packets and no events.
+
+**Look.**
+- Orthographic isometric camera, so the plots read as a plan.
+- White matte Lambert modules. Lighting is a hemisphere sky light and a soft sun. Shadows are PCF soft shadows, cast onto a `ShadowMaterial` tinted blue-slate at opacity 0.13.
+- No tone mapping and no post-processing: no bloom, no composer, no PMREM, no dust.
+- MSAA antialiasing.
+
+**Layout** (town centre, as a share of the canvas):
+- 1200px and up: 78% across, 64% down.
+- 900 to 1199px: 77% across, 66% down.
+- 600 to 899px: top right.
+- Under 600px: top, faint.
+
+**Integration.**
+- The canvas (`.h-hero__gl`) sits inside the hero header, behind the content. It runs up behind the nav.
+- A CSS mask fades it toward the headline (left) and the figures (bottom), retuned for the light stage.
+- With the scene on, the headline letters get a paper-coloured halo (`rgba(238,241,244,…)`, `.h-stage.has-3d .h-hero__line`), so the drawing does not sit behind the text at full contrast.
+- With the scene on, the `DraftCanvas` layer is raised to 0.75 opacity on the light stage (it was 0.35 for the dark stage, which hid the crosshair and coordinates on white paper).
+
+**Performance.**
+- Tiers `none`, `low`, `mid` and `high` come from `components/home/hero3d/tier.ts`, based on WebGL2 support, the GPU renderer string, core count, device memory and pointer type. Add `?tier=low` (or any tier) to the URL to test a tier.
+- three.js is loaded lazily when the browser is idle (`requestIdleCallback`, 1.2s timeout).
+- The scene renders only while the hero is on screen (IntersectionObserver) and the tab is visible.
+- DPR is adaptive. Each tier has its own range (`TIER_DPR`: low 0.6 to 1, mid 0.75 to 1.5, high 1 to 1.75). A level that proved slow sets a ceiling, and the scene never retries it.
+- Measured 15 Dec 2026 on a 120Hz desktop display, hero in view: about 111 fps at full DPR 1.75 (no downscaling needed; the glass tower managed about 86 fps only after dropping to DPR 1.45). No console errors. The frame-rate figures from the glass-tower version no longer apply.
+
+**Fallbacks.**
+- No WebGL2, a software renderer, or Save-Data: the CSS stage alone.
+- Reduced motion: one still frame, with no animation.
+- Context loss: the canvas fades out and the CSS stage remains.
+
+**Dependency.** `three` (r187), unchanged. Remotion is not used for this scene. The Bans section does not forbid WebGL or new dependencies, so nothing in it needs superseding.
+
+### Hero 3D, iteration 3: from paperwork to one working system
+
+**Brief (owner, 15 Dec 2026).** Keep the bright blueprint direction: white paper, a subtle grid, isometric view, blue accent, moving lines, staged construction. Replace the generic boxes with objects that mean something for "I help businesses build the software they need". The animation has five phases: Emergence, Construction, Connection, Activation and Operation. It must read for a visitor who is not technical. The paper must be brighter, because the previous paper read blue-grey.
+
+**Three directions explored.**
+1. **One app assembled** (blueprint to working software). One large isometric phone or browser is assembled layer by layer: wireframe, then components, then live data. It says "software" well but says little about "business", and it does not show the owner's real work, which spans shop, stock and chat. Once built, there is little left to watch.
+2. **Miniature business district** (living digital architecture). A shop, warehouse, office, phone and server form a small town joined by data roads. It is the easiest to read, but with no "before" it shows a result, not the help.
+3. **From paperwork to one system** (business problem to solution). Chosen. Described below.
+
+**The chosen direction.** Loose paper slips, receipts and notes lie scattered on the drawing. They stand for the manual state that the Help section describes: stock written down in several places, paper and spreadsheets, the same work done again and again. Then the scene runs in order:
+1. **Emergence:** the blueprint lines draw in, and the slips lie on the paper.
+2. **Construction:** the slips are gathered into planned plots, and recognisable miniatures are built from them around one blue data core, "the need". In the English headline the core sits below the word "need". The miniatures are a shop with an awning (sales), stock shelves with cartons, a phone with chat bubbles (WhatsApp orders), a laptop showing an online shop, a dashboard with a live bar chart, gears (automation of repetitive work) and a printer that issues reports.
+3. **Connection:** wires join each miniature to the core.
+4. **Activation:** an order arrives from outside the lot at the shop, the phone or the online shop. It travels to the core, a carton leaves the shelf, a bar on the dashboard grows, the gears turn and a report prints.
+5. **Operation:** the system keeps running, and the cause and effect stays visible. Something meaningful moves after the build, without a rebuild.
+
+**Why this one.** It maps one to one onto the site's own problems and proof: Pro Archery (stock, POS and online shop), Blazz (WhatsApp) and MyArchery (paper to app). It shows a before and after, and it keeps something happening once the build is done.
+
+**Criteria.** Each direction was judged on relevance to the positioning, clarity for a visitor who is not technical, aesthetics, motion, and performance. For performance, the limits are the same as for the town above: one orthographic camera, no post-processing, shadows from one sun, and instanced packets.
+
+**Implementation notes (15 Dec 2026, branch `feat/landing-redline`).**
+
+*Files.* `components/home/hero3d/scene.ts` is rewritten. The new file `components/home/hero3d/screens.ts` makes the screen images (shop page, chat, paper, note, blank). Each one is a cached canvas texture, so it is drawn once.
+
+*Objects.* A shop with a striped awning and a sign that bounces. Stock shelves with six cartons; one carton leaves per order and is restocked 4 to 7 seconds later. A phone with chat bubbles: a customer message, then an automatic reply 0.7 seconds later. A laptop with an online-shop screen, where one product card highlights per order. A dashboard with six bars that shift and grow per order. Gears that turn slowly and speed up per order. A printer that prints one sheet onto a stack every other order, then a signal leaves the drawing for the owner. The centre piece, "the need", is a blue app icon with a white tick and a small window title bar (three dots), floating over a two-disc white plinth. The first version used a blue database stack. A reader with no technical background said the cylinder meant nothing to them, so it became an app icon. A second reader took the bare tick for an approval stamp, so the title bar was added to make it read as an app.
+
+*Phases.* One timeline, no rebuild loop.
+- Emergence: the grid draws outward over 1.8 seconds. 22 paper slips and notes flutter down onto it.
+- Construction: plots are drawn in blue one at a time, every 0.8 seconds. Slips are swept into their plot. Parts drop, pop or grow under a blue construction frame, which fades once the part is built.
+- Connection: an L-shaped wire runs from each module to the core. The printer is wired through the gears.
+- Activation: the core's first packet switches each module on. Screens change from blank to content, bars rise, gears start.
+- Operation: an order arrives about every 2.9 seconds from outside the drawing, into the shop, the phone or the laptop. It goes to the core, then to stock and the dashboard. Every other order goes on to the gears and the printer.
+
+*Materials and rendering.* Solid parts use `MeshStandardMaterial`: matte white, pale blue, blue accent, kraft for the cartons. Screens use `MeshBasicMaterial`, so they stay unlit. Modules use `RoundedBoxGeometry`. The shadow map is `PCFShadowMap`. `PCFSoftShadowMap` was removed in three r187 and logged a warning. The grid is wider (plus or minus 13 units), and each vertex has an alpha value that fades out from the centre.
+
+*Paper.* The brighter paper applies to the hero stage only. `.h-stage--light` uses `--bg` `#F8F9FB`, with a gradient into `#EEF1F4` at the bottom. The global `--bg` is unchanged. The paper aurora tints are paler (`#C9D3FF` at 0.26, `#CFEAFF` at 0.24, `#E3DAFF` at 0.18), and the text halo is matched to them. `--text-muted` on `#F8F9FB` has a contrast of 6.81:1.
+
+*Composition.* On desktop, the core sits under the word "need". Tall objects are right of the headline and short ones sit at the back. On tablet (600 to 899 px), the scene is right of the headline. It used to sit bottom right, where it overlapped the portrait caption. On a phone (below 600 px), the scene is small and sits right of the short first headline lines. A mask fades it out before the lead.
+
+*Checks run.*
+- `tsc` is clean.
+- The production build passes with `next build --webpack` in an isolated copy. Turbopack failed in that copy only because `node_modules` was a symlink.
+- The hero scene chunk is 23.4 KB raw, 9.7 KB gzipped.
+- 120 fps at device pixel ratio 1.75 on a 120 Hz Mac.
+- No console warnings after the shadow fix.
+- The scroll sink works.
+- Layout checked in 768 px and 390 px iframes and in a 490 px window.
+
+*Review fixes (Haiku subagent reviews).*
+- The shop wall's resting transform was captured before it was positioned, so the roof floated after the build.
+- The printer stack overrode its build pop.
+- With reduced motion, the phone showed only one bubble.
+- Swapped screen materials were not disposed.
+
+*Not verified.* The reduced-motion still frame in a real browser. Real tablet and phone devices (only the iframes and the window above).
+
+## Section notes
+
+**Hero.** Both languages set the headline in three hand-broken lines. English: "Most product failures" / "are ~~engineering~~ ‸" / "clarity problems." The struck word and its caret close line 2; the correction opens line 3, flush left. `Redline` is split into two exported halves, `RedlineFrom` (strike, optional caret) and `RedlineTo` (correction, caret optional, default on), so the two halves can sit on different lines; each half carries its own `is-on` and they animate as one sequence. The Indonesian headline still uses the combined `Redline` on line 3. At 480px and below the headline size is `clamp(1.875rem, 9.4vw, 2.75rem)` in place of `--t-display`, so the three hand-set lines hold down to 320px; from 481px up it is `--t-display`. Below 1200px the lead stacks above the two buttons, because the body column is then too narrow for both; at 1200px and up they sit side by side, the lead in the flexible column and the actions in an auto-width right column. The hero and the Ledger share one light stage (`h-stage--light`: paper and page ink, not a dark block). The portrait is in full colour (owner request, 15 Dec 2026; the grayscale filter is gone) on a `--surface` plate with a blue-slate shadow and a `--line` ring, in a frame (`.h-hero__frame`) with corner crop marks in `--accent`. The construction-line canvas behind the stage is described under Atmosphere.
+
+**Work index.** "Products built, and one book" is a two-column ledger spanning the full frame (`h-full`, not the 9fr body column): a 1.5px `--text` rule on top, 1px `--line` rules between rows and between columns. Rows without an exhibit (JAKI, Novaliners) carry text only. The book closes the ledger on a full-width row; its cover shows at 220px on desktop and is never hover-only. The cursor-following preview (JS pointer loop plus fixed-position image box) is gone; a linked row now moves its title 12px and its arrow 4px on hover. Exhibits sit at the bottom of their cell (`margin-top: auto`) and their captions reserve two lines (`min-height: 2lh` at 900px and up), so both exhibits in a row start level. Below 900px the ledger is one column and the book cover becomes a 16:9 thumb.
+
+**Journey.** Each entry carries the employer's own mark on a light tile. From 1200px up the tiles sit in a third grid column at the right of the row; below 1200px a marks column would squeeze the role and text, so the year line takes `when marks` and the tiles sit right-aligned on it; below 420px, where two tiles no longer fit beside the year, they get their own row under it. Tiles are pure white (`#fff`, not `--surface`, because two logo files carry a baked-in white plate), 52px tall (44px on phones), with the 2px radius; the mark is capped at 132x28px (104x24px on phones), and its display width and ratio are set inline so the box is reserved before the lazy file loads and the row does not re-wrap. Tiles are always full colour at full opacity, resting or active (owner request, 15 Dec 2026; the earlier grayscale filter and 0.72 resting opacity are removed). Marks are decorative (`aria-hidden`, empty `alt`) because the organisation is named in the text. Every entry now carries its own logo: Pro Archery, Reka Cipta Digital, Plaza Digital Solusi, Trimedia Global Kreasi, Photomobs, McDermott International (the 2009–2011 badge lockup, not today's wordmark), and Batavianet plus BINUS Center as two tiles on the one 2007–2009 entry. The Plaza and Trimedia files are owner-supplied (Dropbox, 14 Dec 2026) and keep the name inside the lockup, per the owner's request; a lockup tile is taller (76px, 62px on phones) and its mark cap is 290x54px (224x42px), so the wordmark stays legible. Assets live in `public/logos/timeline/`.
+
+**Proof.** The body column runs: heading, intro paragraph, rating cue (five 15px SVG stars in ink, 5.0 in display type, "Fiverr · business plans for startups" behind a hairline), the lead quote (display type, opening mark hangs left), then a row with one filled `--surface` feature card (5fr) and the four remaining reviews on hairline rules in two columns (7fr) from 1200px up. Below 1200px the card stacks above the list. The list itself is two columns between 640px and 1199px and from 1200px up, one column otherwise. Each review's attribution sits at the bottom of its cell, so the handles line up across a row. Attributions are `handle | country` with a hairline separator. The accent is not used here: the stars are ink.
+
+**Record.** The issuer's mark sits small beside the entry name in both tables (no wider than its slot, at most 32px tall), as attribution, decorative (`alt=""`) because the issuer is named in the text. The mark sits in a fixed slot (72px in Recognition, 56px in Credentials, 48px on phones) that stays empty on rows without a mark, so every title starts on the same edge and a wrapped title hangs under itself; the title text, not the mark, gives the cell its baseline, so year and note stay level with the title's first line. The name column is 40% (Recognition) and 44% (Credentials) wide so titles hold to two lines; its display width and ratio are set inline so the box is reserved before the lazy file loads. Recognition: Asosiasi Muslim Startup Indonesia (owner-confirmed 14 Dec 2026; its acronym is also used by the venture-capital association, so the issuer had to be pinned down), 1337 Ventures (its published logo is a black plate, shown as is) and SBM ITB (2019-era colour lockup, the only colour version the school publishes). No mark on "Meet the Builders", whose issued badge is the figure under the table. Credentials: PERPANI national emblem (judge licence), ITB (MBA), BINUS University (S.Kom.). None for Languages. Assets live in `public/logos/record/`. The badge figure under the awards table no longer has its own top rule; the table's last rule already separates it.
+
+**Copy.** CampaignForge in the Work index says "5 self-hostable landing pages" (EN) and "5 landing page yang bisa self-host" (ID). The OpenCode writing post (`lib/blog.ts`, EN and ID) says the status bar shows token counts and the percentage of the plan allowance used, not a money amount.
+
+**Closing.** Four actions in one row: the email button (primary, `--accent-on-ink` on the dark surface), "Copy address" (secondary, label flips to "Copied" for 2s, width held at 10.5em), WhatsApp (`.h-btn`, brand green `#25D366` with an ink label, local to `closing.css`), and LinkedIn (secondary-sized, LinkedIn blue, official "in" mark as an inline SVG). The LinkedIn button is the owner-requested exception recorded under Bans; its hover overrides the generic `.on-ink .h-btn:hover` fill so it darkens to #004182 instead of turning white.
+
+## Facts to preserve
+
+All facts in the old components are carried over unchanged (8,000+ MyArchery users, live OpenCode installs via `/api/installs`, 3 continents, 20 years, 5.0 rating, the timeline roles and dates, awards, credentials, email, LinkedIn), except the two copy corrections above: CampaignForge says five landing pages, and the OpenCode status bar is described as token counts and plan percentages. MyArchery is 8,000+ everywhere (owner decision, 14 Dec 2026).
+
+**Meet the Builders entry (owner decision, 14 Dec 2026).** Novaliners appears in the
+`Meet the Builders` roster of the Google Gen AI Academy APAC Edition 2026
+(`id:"1004"` in the page bundle, `projectTitle:"Novaliners"`), and its 90-second video is
+served publicly at `https://hacktoskill.com/opsteam/APAC2026/Laksmana_Tri_Moerdani_Novaliners_MeetTheBuilders.webm`
+(HTTP 200, `video/webm`, 93 s). The award row says *selected and published among 1,000
+builders*, and states plainly that the AI Builder Cup 2026 entry was **not** shortlisted for
+the Singapore finale: the published shortlist is the **top 50** teams on aibuildercup.com,
+and `Novaliners` is not on it. Never write "top 10", "finalist", or "Hall of Fame" for this:
+the Hall of Fame carousel is the weekly top 3 and does not include the project.
+
+**Badge asset (owner-supplied, 14 Dec 2026).** Source file is a 1620x1620 Figma PNG the owner
+received from Hack2skill (`drive.google.com/file/d/1tgnz-LB791qcR4WzJ1uKP9d8ACJHcsXS`). The
+shipped file, `public/genai-apac-builder-2026.png`, is the same artwork cropped to its content
+box (130,178)–(1508,1502) and resized to 512x512, so the title stays legible at 200px on
+desktop and 132px on phones. Readable text on the badge: *Google Cloud, Google, Gen AI APAC
+Builder 2026, featured*. It is rendered once, in `Record`, as a `figure` under the awards
+table with a caption that names the issuer and links to the roster. One badge per page; the
+Record section is the only place tables and issued artifacts are allowed.
+
+**Proof provenance (14 Dec 2026).** The six quotes in `Proof` are verbatim Fiverr reviews, all for business plans and all rated 5.0. The platform (Fiverr), the service (business plans for startups), each reviewer's handle and their country are documented; dates, per-quote scores and per-quote channel are not documented anywhere, so the section shows only platform, service, handle and country.
+
+**Organisation marks provenance (14 Dec 2026).** The Journey and Record marks are third-party trademarks, taken from each organisation's own website (two from the Wayback Machine because the sites are gone), shown only to say where the work or the credential came from. They are not endorsements. The marks are unmodified except for resizing and, for Pro Archery, repainting its white wordmark dark so it reads on a light tile. The Fiverr logo is deliberately not in the Proof rating cue: Fiverr's terms restrict using its mark alongside seller ratings as marketing, so the cue stays text ("Fiverr · business plans for startups").
+
+## Exhibits (round 2, 14 Dec 2026)
+
+**Diagnosis.** Round 1 was typographically sound but almost all text: product evidence only
+appeared on mouse hover, and the Pro Archery panel was a timeline with no product in it. A
+spec without attachments.
+
+**Direction: Redline + Exhibits.** The work is shown as exhibits attached to the spec. Each
+exhibit is a short loop that rebuilds a real product screen from its source code (the
+Zertifico method), then the same blue pencil from the hero annotates it: one circle or
+underline, one short margin note in Newsreader italic. The pencil is the only thing that
+belongs to this site; the UI keeps each product's own brand.
+
+| Exhibit | Product | Rebuilt from | The point it makes |
+|---|---|---|---|
+| A | Pro Archery | `RCD/proarchery/Inventory/frontend` inventory + POS | inventory had to hold before the till could sell |
+| B | MyArchery | `RCD/scoring-app` keypad + myarchery.id live score | the line to the leaderboard in seconds |
+| C | CampaignForge | `Startup/campaign-forge` generator | one brief, a whole campaign |
+| D | OpenCode | `Startup/opencode-copilot-chat` model picker + status bar | same chat, more models, usage in the status bar (tokens and plan percentages) |
+| E | Blazz | `Startup/blazz_next` inbox + AI suggestion popover | the AI suggests a reply, a person sends it |
+
+**Rules.** Fictional data only (the live leaderboard shows real athletes, some are students).
+Caption says "Rebuilt from the production UI, sample data." No device bezels (none of the
+reference sites use them). Video, not a JS player: `<video muted loop playsinline
+preload="none" poster>`, plays only while 40% visible, poster-only under reduced motion,
+44px pause control on every loop (WCAG 2.2.2).
+
+**Pipeline.** `video/` is a standalone Remotion 4.0.549 project (own package.json, excluded
+from the app tsconfig), as in Zertifico's `docs/marketing/*/remotion`. Shared vocabulary in
+`video/src/lib` (motion helpers, Redline marks, cursor), rules in `video/EXHIBIT-BRIEF.md`.
+`cd video && npm run render` writes `public/exhibits/<id>.{mp4,jpg}` at 1280x800 (H.264 only: VP9 came out larger; 4.0 MB for all ten clips and their posters after the round-3 render, lazy-loaded).
+Licence: Remotion is free for individuals and companies of up to 3 people; check headcount
+(contractors count from v5) before RCD uses it commercially.
+
+**Research method (round 2).** The first round only read articles about reference sites.
+This round fetched the sites' own HTML and CSS (rauno.me, paco.me, emilkowal.ski,
+brianlovin.com, linear.app/method, stripe.com/sessions, joshwcomeau.com, frankchimero.com,
+craigmod.com, maggieappleton.com, stripe.press, vercel.com/blog, figma.com/blog,
+remotion.dev/showcase; read.cv refused) and captured every live product and local prototype
+with headless Chromium (Playwright). What carried over: raw UI with no bezel; looping clip
+as a captioned figure with a poster (frankchimero.com); a pause control on ambient motion
+(stripe.com/sessions); one hand-named animation per mark instead of a shared fade
+(joshwcomeau.com); a ~640px measure for running text.
+
+**Pro Archery facts (owner decision, 14 Dec 2026).** Rp10M+ monthly transactions removed (no data yet).
+12,000+ SKUs replaced by 700+ products in the live catalogue: `GET https://api.proarchery.id/public/inventory-products`
+returned `totalItems: 709` (published products, parent level) on 14 Dec 2026. A variant-level SKU count needs the
+production DB. Phase dates come from the repos' git history: inventory from Nov 2024, location transfers in 2025,
+public inventory API for the storefront Aug 2026, storefront in production as a trial since Sep 2026 (proarchery.id
+shows a "trial phase" banner; /shop is still "coming soon").
+
+**Phone cuts.** A 1600x1000 UI shrunk to a ~360px phone is unreadable, and a static crop
+cuts the story. Each exhibit therefore also renders a 1080x1350 (4:5) portrait cut,
+`<id>-m.mp4`: the same scene inside `video/src/lib/Camera.tsx`, a virtual camera that
+zooms 1.35 to 2.0x and pans to where the action is (paths in `video/src/portrait/<id>.ts`,
+rules in `video/PORTRAIT-BRIEF.md`). `<Exhibit>` serves it with `<source media="(max-width:
+599px)">` and swaps the poster on phones.
+
+## Exhibits (round 3, 14 Dec 2026): from plausible to the real screen
+
+**Diagnosis.** Round 2 took the colours from the repos but invented layout, shell, icons and
+copy. The clips read as mock-ups. Round 3 rebuilds each screen from the product's own source
+and checks it side by side against a screenshot of the real running app.
+
+**Shared tools.** Two additions in `video/src/lib`. `AppFrame.tsx` lays the UI out at a real
+viewport (1280x800 by default; Pro Archery at 1440x900) and scales it to the 1600x1000 canvas,
+so px values from the source are used as written: `p-4` is 16, `text-sm` is 14/20, `rounded-lg`
+is the project's `--radius`. `Icon.tsx` renders each product's icon SVG verbatim (lucide paths,
+Blazz's custom nav marks, VS Code codicons and seti glyphs) instead of look-alike shapes. Redline
+marks, the cursor and the portrait camera stay in canvas px (`toCanvas(appPx)`).
+
+**Nothing invented.** Real shell, and every nav item in its real order, label and icon. Real
+icon library SVGs, copied from the product's `node_modules`. Real copy strings from the code or
+the i18n file, in the language the product shows by default. Real components only: if the app has
+no panel, the exhibit has none. Real logo assets copied into `video/public/<id>/` and loaded with
+`staticFile`. Data stays fictional (names, phones, prices of a customer); structure and catalogue
+are real.
+
+**Ground truth per product.** Each product was run from a disposable scratch copy with mocked
+or fixture APIs (never credentials or a production database), then captured with Playwright and
+measured for computed styles.
+
+| Exhibit | Product | What was rebuilt, and from where |
+|---|---|---|
+| A | Pro Archery | Real admin app, 1440x900 light theme (the round-2 clips copied a static HTML prototype that the app never renders). Inventory list (`inventory-v2`) and POS at the app's own Tailwind sizes, `globals.css` tokens, lucide 0.358.0, the app's logo and product placeholder. |
+| B | MyArchery | Vite scoring app at 390x844 (working-tree keypad colours), then the deployed myarchery.id live leaderboard table at 1280x800. Copy in Indonesian as the app shows it. |
+| C | CampaignForge | Form, generating view and results: consistency bar and output tabs, emerald `#10b981` on `#0a0a0a` from the shipped app, not the blue v4 prototype. |
+| D | OpenCode | Real VS Code Dark Modern metrics; codicon and seti icon fonts copied from the VS Code bundle; model-picker rows formatted by the extension's own `formatModelName()`, with its hover card. Status bar reads usage as token counts and plan percentages (session, weekly, monthly); no dollar cost. |
+| E | Blazz | Populated inbox and the composer's AI suggestion popover, in Indonesian. The approve/reject card and the contact panel from round 2 were round-2 inventions and are gone: the inbox has no such card (the approval queue is a separate page). |
+
+**Verification.** Different from round 2 too. Every clip is compared against the reference
+screenshot by stacking stills above it (`video`'s compare loop) and read by eye; shell, spacing,
+type, icons and colour must be indistinguishable, leaving only the fictional data, the animation
+state and the pencil marks as allowed differences. Loop endpoints must be identical. Pencil marks
+are checked at the frame where they are fully drawn for four conditions: fully inside the canvas,
+no clipping, no crossing the glyphs they mark, and no note over product text. Procedure in
+`video/REDLINE-FIT.md`; portrait cuts are checked at the same frames, in the camera's 1080x1350
+viewport.
+
+**Rules.** The round-2 rules hold: fictional data, the "Rebuilt from the production UI, sample
+data." caption, video with `preload="none"` and a poster, plays only while 40% visible, the pause
+control. Full procedure in `video/PRECISION-BRIEF.md`.
+
+**File size.** The lazy-loading setup is unchanged (`preload="none"`, poster, plays while visible).
+After the round-3 render, `public/exhibits` holds 20 files (ten clips, `-m` portrait cuts, plus
+posters) at 4.0 MB (`du -sh`: 4.0M).
+
+## Refinement pass (15 Dec 2026)
+
+A UX audit against the 30 Laws of UX (Yablonski), checked on rendered pages at 1440, 820 and 390px. Identity, tokens and copy voice unchanged. Changes and the law behind each:
+
+- **Practice** ends with "Not sure which one fits?" and a secondary button "Tell me where you are" to `#contact` (ID: "Belum yakin mana yang pas?" / "Ceritakan posisi Anda"). The heading asks the reader to pick, and the list had no way to act on the pick (Hick's Law, Goal-Gradient). The rows' hover shift is gone: they are not links, and motion implied they were (Law of Similarity).
+- **Nav** order is How I help, Work, How I work, Writing, Contact (Journey has no nav item): contact last, where visitors look for it (Jakob's Law, Serial Position). "Work with me" is no longer a text link; it is a filled button at the right end of the bar (15 Dec 2026, owner request). The mobile sheet moves focus to its first link on open and back to the Menu button on Escape or Close.
+- **Ledger** no longer leaves an empty ruled cell: from 600 to 1099px it is three figures over two wider ones (a 6-column grid), and on phones the fifth figure takes the full row (Law of Prägnanz, Common Region).
+- **Hero** buttons are full width and stacked at 480px and below (Fitts's Law).
+- **Proof** intro no longer repeats 5.0, which the heading and the rating cue already state (Occam's Razor). EN: "What I can’t tell you yet is whether this approach scales past a handful of sessions per founder. So far it hasn’t needed to."
+- **Exhibits** start their first play at 0.3s: every clip opens on blank paper and fades in, so starting at 0 swapped the poster for a blank frame (Doherty Threshold, perceived performance). The loop still fades through the paper (manual `onEnded` rewind to 0, `loop` attribute removed). The caption row is now the figure's `figcaption` (it was a `figcaption` nested in a `div`, which is invalid).
+- **Accessibility:** the document `lang` follows the locale (`components/HtmlLang.tsx`; the root layout's `lang="id"` was wrong on /en). Ledger `aria-label`, the badge alt text and the Record header cells are localised; external Work rows announce that they open a new tab.
+
+Known and left as is: the closing row has three filled colours (email in `--accent-on-ink`, WhatsApp green, LinkedIn blue), the LinkedIn colour an owner decision recorded under Bans; it weakens the email button's isolation (Von Restorff). Novaliners and JAKI have no exhibit.

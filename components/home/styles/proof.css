@@ -1,0 +1,230 @@
+/* Proof: a lead quote that anchors the section, one filled feature card, then
+   four small reviews on hairline rules. Three voices (display large / display
+   medium / sans small), so six reviews read as six and not as white stitching.
+   Tokens come from ./tokens.css (scoped under .home). */
+
+.h-proof__score {
+  font-style: normal;
+  font-variation-settings: 'opsz' 72;
+}
+
+.h-proof__intro { margin-top: var(--s-5); }
+
+/* rating cue: five stars, the score, the platform. The row ends open, so a
+   small platform logo can be dropped at its right edge later without reflow. */
+.h-proof__rating {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line);
+}
+
+.h-proof__stars {
+  display: inline-flex;
+  gap: 3px;
+  color: var(--text);
+}
+
+.h-proof__stars svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+.h-proof__rating-score {
+  font-family: var(--f-display);
+  font-size: var(--t-xl);
+  line-height: 1;
+  font-variation-settings: 'opsz' 48;
+}
+
+.h-proof__rating-note {
+  padding-left: var(--s-3);
+  border-left: 1px solid var(--line);
+  font-size: var(--t-xs);
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+/* ── lead: the one review in display type ──────────────────────────────── */
+
+.h-proof__lead {
+  margin: var(--s-7) 0 0;
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line);
+}
+
+.h-proof__quote {
+  position: relative;
+  margin: 0;
+  color: var(--text);
+  text-wrap: pretty;
+}
+
+.h-proof__quote--lead {
+  font-family: var(--f-display);
+  font-size: clamp(1.75rem, 3.1vw, 2.75rem);
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  font-variation-settings: 'opsz' 72;
+}
+
+/* the opening mark hangs left so the words align with the column */
+.h-proof__open {
+  position: absolute;
+  margin-left: -0.44em;
+}
+
+/* ── the five that follow: one filled card, four rules ─────────────────── */
+
+.h-proof__more {
+  margin-top: var(--s-6);
+  display: grid;
+  gap: var(--s-5);
+}
+
+.h-proof__feature {
+  margin: 0;
+  padding: var(--s-5);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(43, 69, 212, 0.12);
+  border-radius: var(--r);
+  box-shadow: 0 1px 0 rgba(12, 23, 34, 0.04), 0 24px 48px -24px rgba(12, 23, 34, 0.18);
+}
+
+.h-proof__quote--feature {
+  font-family: var(--f-display);
+  font-size: var(--t-lg);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-variation-settings: 'opsz' 48;
+}
+
+.h-proof__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-4);
+}
+
+.h-proof__item {
+  min-width: 0;
+  margin: 0;
+  padding: var(--s-4) 0 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+
+.h-proof__figure {
+  margin: 0;
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.h-proof__quote--item {
+  font-size: var(--t-sm);
+  line-height: 1.5;
+}
+
+/* ── attribution: handle, a hairline, then country. Scannable at a glance. */
+
+.h-proof__cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-2);
+  margin: var(--s-4) 0 0;
+  font-size: var(--t-sm);
+  color: var(--text-muted);
+}
+
+.h-proof__name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.h-proof__where {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.h-proof__where::before {
+  content: '';
+  width: 1px;
+  height: 0.8em;
+  background: var(--line);
+}
+
+/* items in a row stretch to the tallest quote, so the attribution sits at the
+   bottom of each and the handles line up across the row */
+.h-proof__item .h-proof__cap {
+  margin-top: auto;
+  padding-top: var(--s-3);
+  font-size: var(--t-xs);
+}
+
+/* ── wider screens ─────────────────────────────────────────────────────── */
+
+/* the list is full-width until the split row starts, so it can carry two
+   columns there; once it sits in the 7fr panel it goes back to one column */
+@media (min-width: 640px) and (max-width: 1199px) {
+  .h-proof__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-6);
+    row-gap: var(--s-5);
+  }
+}
+
+@media (min-width: 900px) {
+  .h-proof__lead {
+    margin-top: var(--s-8);
+    padding-top: var(--s-6);
+  }
+}
+
+/* the feature + list row only earns its two columns once the body column is
+   wide enough; below that the card would be too narrow to read */
+@media (min-width: 1200px) {
+  .h-proof__more {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--s-6);
+    align-items: start;
+  }
+  .h-proof__quote--feature { font-size: var(--t-xl); }
+  .h-proof__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-6);
+    row-gap: var(--s-5);
+  }
+}
+
+/* ── phones: tighter rhythm, the mark sits in the line, the note wraps ─── */
+
+@media (max-width: 639px) {
+  .h-proof__rating { margin-top: var(--s-4); }
+  .h-proof__rating-note {
+    flex-basis: 100%;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .h-proof__lead { margin-top: var(--s-5); }
+  .h-proof__open {
+    position: static;
+    margin-left: 0;
+  }
+  .h-proof__more { margin-top: var(--s-4); }
+  .h-proof__feature { padding: var(--s-4); }
+  .h-proof__quote--feature { font-size: var(--t-md); }
+  .h-proof__list { gap: var(--s-2); }
+  .h-proof__item { padding-top: var(--s-3); }
+  .h-proof__cap { margin-top: var(--s-3); }
+}

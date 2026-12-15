@@ -1,0 +1,164 @@
+/* ── Record: a real ledger. Tables are allowed here and nowhere else.
+   Uses only tokens from tokens.css. See docs/design/landing-redesign.md */
+
+/* the section sits on the surface colour so it reads apart from the pale Proof above */
+.h-record-section { background: var(--surface); }
+
+.h-record {
+  position: relative;
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  color: var(--text);
+}
+.h-record--recognition { margin-top: var(--s-8); }
+.h-record--credentials { margin-top: var(--s-7); }
+
+.h-record__caption {
+  caption-side: top;
+  text-align: left;
+  padding-bottom: var(--s-4);
+  font-family: var(--f-display);
+  font-size: var(--t-xl);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+/* header stays in the DOM for screen readers, invisible on screen */
+.h-record__head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.h-record th,
+.h-record td {
+  padding: var(--s-4) var(--s-4) var(--s-4) 0;
+  vertical-align: baseline;
+  text-align: left;
+  font-weight: 400;
+}
+
+.h-record tbody tr {
+  border-top: 1px solid var(--line);
+}
+.h-record tbody tr:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.h-record__year {
+  width: 6ch;
+  color: var(--text-muted);
+}
+
+.h-record .h-record__name {
+  font-weight: 600;
+  font-size: var(--t-md);
+}
+
+/* the issuer's own mark, small, as attribution beside the entry. It sits in a
+   fixed slot, empty on rows without a mark, so every title starts on the same
+   edge and a wrapped title hangs under itself, not under the mark. */
+.h-record { --mark-slot: 72px; }
+.h-record--credentials { --mark-slot: 56px; }
+.h-record__label {
+  display: grid;
+  grid-template-columns: var(--mark-slot) minmax(0, 1fr);
+  column-gap: var(--s-3);
+  align-items: center;
+}
+.h-record__mark {
+  grid-column: 1;
+  display: block;
+  height: auto;
+  max-width: var(--mark-slot);
+  max-height: 32px;
+}
+/* The text, not the mark, gives the cell its baseline, so the year and the
+   note stay level with the title's first line. */
+.h-record__label > span { grid-column: 2; align-self: baseline; }
+.h-record__mark { align-self: center; }
+/* Room for the slot and a two-line title; auto layout gave it to the note. */
+.h-record--recognition .h-record__name { width: 40%; }
+.h-record--credentials .h-record__name { width: 44%; }
+
+.h-record__note {
+  color: var(--text-muted);
+  font-size: var(--t-sm);
+}
+
+@media (hover: hover) {
+  .h-record tbody tr {
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .h-record tbody tr:hover {
+    background: var(--bg);
+  }
+}
+
+/* the one badge the record can show: an artifact a third party issued */
+.h-record__badge {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-5);
+  margin-top: var(--s-6);
+}
+.h-record__badge img {
+  flex: none;
+  width: 200px;
+  height: 200px;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+.h-record__badge figcaption {
+  max-width: 56ch;
+  padding-top: var(--s-2);
+  font-size: var(--t-sm);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.h-record__badge-label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* small screens: each row becomes a stacked block, no horizontal scroll */
+@media (max-width: 639px) {
+  .h-record tr,
+  .h-record th,
+  .h-record td {
+    display: block;
+    width: auto;
+  }
+  .h-record tbody tr {
+    padding: var(--s-3) 0 var(--s-4);
+  }
+  .h-record th,
+  .h-record td {
+    padding: var(--s-2) 0 0;
+  }
+  .h-record__year {
+    width: auto;
+  }
+  .h-record { --mark-slot: 48px; }
+  .h-record .h-record__name { width: auto; }
+  .h-record .h-record__note {
+    padding-top: 0;
+  }
+  .h-record__badge {
+    flex-direction: column;
+    gap: var(--s-3);
+    margin-top: var(--s-5);
+  }
+  .h-record__badge img {
+    width: 132px;
+    height: 132px;
+  }
+  .h-record__badge figcaption {
+    padding-top: 0;
+  }
+}

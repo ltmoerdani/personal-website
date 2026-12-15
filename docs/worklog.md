@@ -1,7 +1,7 @@
 # 🧠 WORKLOG — ltmoerdani.com
 
 **Project:** ltmoerdani.com — Personal portfolio (Laksmana Tri Moerdani, Fractional CPO)
-**Updated:** 2026-07-12 | **Status:** In development
+**Updated:** 2026-12-15 | **Status:** In development
 
 ---
 
@@ -9,11 +9,35 @@
 
 | Field | Value |
 |-------|-------|
-| **Last Session** | 2026-07-12 — CampaignForge case study: new page + homepage card + 7 screenshots |
-| **Worked On** | **CAMPAIGNFORGE CASE STUDY.** (1) New case study page `app/[locale]/case/campaign-forge/page.tsx` — 9 narrative sections, 6 screenshots, bilingual EN/ID, stats grid, CaseQuote. (2) Homepage card in `CaseStudies.tsx` — `CampaignForgeCard()`, counter `(06)`→`(07)`. (3) 7 screenshots captured from live CampaignForge dev server (landing, problem, showcase, app form, impact, how-it-works, stack). (4) OpenCode footer nav updated with next→CampaignForge. (5) Card positioning iterated 4× (featured full-width → span 2 → span 2 normal → final: normal 1-column card, 3 per row). (6) Card order: swapped OpenCode/MyArchery positions. All verified via Playwright DOM inspection. |
-| **Stopped At** | Case study page live, all content bilingual, screenshots captured, card positioned as normal grid card. Documentation created. |
-| **Next Action** | → (a) Add favicon + OG image (currently 404). (b) Commit Session 7 changes. (c) Set `NEXT_PUBLIC_SITE_URL=https://ltmoerdani.com` for production. (d) Deploy to Vercel. (e) Pro Archery case study enrichment. (f) Merge to main when ready. |
-| **Open Issues** | (1) `GET /favicon.ico 404` — no favicon yet. (2) Next.js 16 `middleware.ts` deprecation warning (still functional, monitor). (3) Pro Archery case study still needs enrichment. (4) Branch not yet merged to main. (5) Session 7 changes not yet committed. |
+| **Last Session** | 2026-12-15 — Hero 3D iteration 3: "from paperwork to one working system". `hero3d/scene.ts` rewritten, `hero3d/screens.ts` added, paper brightened on the hero stage only, layout per width. Pointer layer (grid, lamp, crosshair canvas) restored on the light stage (FIX-11). Design doc section "Hero 3D, iteration 3" has the implementation notes. No commit made. |
+| **Worked On** | **HERO 3D ITERATION 3.** Five phases on one timeline: emergence (grid, slips and notes), construction (blue plots, parts built in place), connection (wires to the core), activation (screens and bars switch on), operation (an order about every 2.9 s moves through shop, phone or laptop, core, stock, dashboard, and every other order through gears to the printer). Centre piece is a blue app icon with a white tick, replacing a database stack that a lay reader did not understand. Shop, shelves, phone, laptop, dashboard, gears and printer are all new. Paper on the hero stage is brighter (`#F8F9FB`); global `--bg` unchanged. Tablet scene moved right of the headline (it overlapped the portrait caption). Hero pointer layer restored: grid, lamp and canvas (construction lines, crosshair with grid coordinates) were dropped by the light-stage commit; `Atmos` is `aurora paper grid lamp canvas` again. Entry roads shortened so no packet touches the text column. Fixes from Haiku subagent review: shop roof floated after build, printer stack overrode its pop, reduced-motion phone showed one bubble, swapped screen materials not disposed. |
+| **Stopped At** | Code and design doc written. Checks run: `tsc` clean; production build passes (`next build --webpack` in an isolated copy, Turbopack failed there only because `node_modules` is a symlink); chunk 23.4 KB raw, 9.7 KB gzip; 120 fps at DPR 1.75 on a 120 Hz Mac; no console warnings; scroll sink works. Not committed. |
+| **Next Action** | → (a) Owner reviews live at `localhost:3000`: desktop EN and ID, 768px, 390px, reduced motion, cursor and scroll. (b) Check the blue app icon sits under "need." at 1200px and up, and the scene at 900–1199px does not crowd the headline. (c) Check the reduced-motion still frame in a real browser. (d) Commit once approved. |
+| **Open Issues** | (1) Uncommitted landing work on `feat/landing-redline` (light stage, new scene, Atmosphere, `three` in `package.json`). (2) Not yet checked on real tablet or phone devices; only 768 px and 390 px iframes and a 490 px window. (3) Reduced-motion still frame not checked in a real browser. (4) Help section spill comes from the paper stage above; check it still reads. (5) `DraftCanvas.tsx` comment says reduced motion draws one stroke; code draws seven. (6) `landing-redesign.md` Tokens "Moves ≤ 16px" and "all removed under reduced motion" no longer hold exactly. (7) `GET /favicon.ico 404`: no favicon yet. (8) Next.js 16 `middleware.ts` deprecation warning (still functional, monitor). (9) Branch not yet merged to main. |
+
+---
+
+## ⚡ Previous Session (2026-12-15, light stage and plan-on-paper scene, superseded)
+
+| Field | Value |
+|-------|-------|
+| **Last Session** | 2026-12-15 — Hero back to a light stage, and the 3D scene rewritten (`app/[locale]/page.tsx`, `styles/tokens.css`, `ledger.css`, `atmos.css`, `hero.css`, `hero3d/scene.ts` rewritten in full; design doc section "Hero 3D scene" and the light-stage notes). Owner rejected the dark glass-tower hero. No commit made. |
+| **Worked On** | LIGHT HERO STAGE + PLAN-ON-PAPER SCENE. Hero and Ledger on paper (`h-stage--light`). Town grows from a seed, plots are planned, modules are wired, packets travel the wires. Superseded the same day by "from paperwork to one working system" (see Session Handoff). |
+| **Stopped At** | Code written. Browser review not recorded. Not committed. |
+| **Next Action** | None for this version. Code replaced by iteration 3. |
+| **Open Issues** | See Session Handoff. |
+
+---
+
+## ⚡ Previous Session (2026-12-15, Hero 3D glass tower, superseded)
+
+| Field | Value |
+|-------|-------|
+| **Last Session** | 2026-12-15 — Hero 3D glass tower (`Hero3D.tsx`, `hero3d/scene.ts`, `hero3d/tier.ts`). Superseded the same day; see Session Handoff above. No commit made. |
+| **Worked On** | Dark glass tower on the navy stage: 12 glass plates with blueprint outlines, helical corner connectors, plan drawn on the floor, one blue "need" plate. PBR glass, bloom, studio HDRI. Rejected by the owner as too dark, heavy and passive. The tier, lazy-load and fallback code was kept for the new scene. |
+| **Stopped At** | Browser-checked at desktop EN and ID, 768px and 390px. Replaced before commit. |
+| **Next Action** | None for this version. Code replaced by the plan-on-paper scene. |
+| **Open Issues** | See Session Handoff. |
 
 ---
 
@@ -48,6 +72,27 @@
 ---
 
 ## ✅ COMPLETED (Recent)
+
+### 📅 2026-12-15 — Hero 3D iteration 3: from paperwork to one working system
+| ID | Tag | Task — Impact | Time |
+|----|-----|---------------|------|
+| UI-13 | `ui` | 3D scene rewritten (`hero3d/scene.ts`) as a business moving from paperwork to one system: shop, stock shelves, phone chat, laptop shop, dashboard, gears and printer around a blue app-icon core; five phases on one timeline, no rebuild loop. New `hero3d/screens.ts` with cached screen textures. Matte materials, `RoundedBoxGeometry`, `PCFShadowMap`, grid fades out from the centre | — |
+| UI-14 | `ui` | Hero stage paper brighter (`--bg` `#F8F9FB` on `.h-stage--light` only, gradient into `#EEF1F4`); aurora tints and text halo matched; global `--bg` unchanged. Scene layout per width: desktop under "need", tablet right of the headline, phone small at the short first lines | — |
+| FIX-11 | `fix` | Hero pointer layer back on the light stage: `page.tsx` `<Atmos aurora paper grid lamp canvas />` (vignette off), restored after commit df50e5b dropped grid, lamp and DraftCanvas. `hero.css`: `.h-stage.has-3d .h-atmos__canvas` opacity 0.35 to 0.75 (crosshair and coordinates were near-invisible on paper); `.h-atmos__grid` masked to upper left so it does not cross the 3D grid. `scene.ts`: entry roads shortened (shop from z 7, phone from z 5.3, laptop from x 7.5, exit to z -7.5) so no packet crosses the text. Checked in browser at 1446px: crosshair, coordinates, construction lines and lamp visible, no console warnings; touch keeps lamp and crosshair off | — |
+| FIX-10 | `fix` | Scene review fixes: shop roof floated after build (resting transform captured too early), printer stack overrode its pop, reduced-motion phone showed one bubble, swapped screen materials not disposed. `PCFSoftShadowMap` replaced (removed in three r187) | — |
+| DOC-12 | `docs` | `docs/design/landing-redesign.md`: "Hero 3D, iteration 3" implementation notes (files, objects, phases, materials, paper, composition, checks, not verified); this worklog | — |
+
+### 📅 2026-12-15 — Light hero stage and plan-on-paper scene
+| ID | Tag | Task — Impact | Time |
+|----|-----|---------------|------|
+| UI-11 | `ui` | Hero and Ledger moved from the navy stage to paper: `h-stage--light` in `page.tsx`, `.h-stage--light` token in `tokens.css`, ink overrides removed from `ledger.css`, hero canvas draws in `--accent` on paper, portrait on a `--surface` plate with a blue-slate shadow and accent crop marks, paper-coloured text halo | — |
+| UI-12 | `ui` | 3D scene rewritten as "a plan on paper grows into a working system": transparent canvas, isometric camera, 7×6 lot, modules wired and packets travelling, seeded town, blue-slate shadow only (no bloom, composer, PMREM or dust); layout per width. Glass tower rejected by owner as too dark, heavy and passive | — |
+| DOC-11 | `docs` | `docs/design/landing-redesign.md` — "Hero 3D scene" rewritten with the rejected version recorded; Structure (Ledger), Atmosphere (canvas, spill, stage row) and Hero notes corrected for the light stage; this worklog | — |
+
+### 📅 2026-12-15 — Landing Atmosphere: docs for the lifted bans
+| ID | Tag | Task — Impact | Time |
+|----|-----|---------------|------|
+| DOC-10 | `docs` | `docs/design/landing-redesign.md` — Bans updated (gradients and infinite animations lifted on owner decision, rules pointing to Atmosphere); new "Atmosphere (15 Dec 2026)" section (art direction, layers, reduced-motion and touch rules, section rhythm table, `<Atmos>` props); Hero, Journey (tiles no longer greyscale), Nav (Work with me button, ink bar), Ledger and Closing (WhatsApp) notes corrected against the code | ~30min |
 
 ### 📅 2026-07-12 — Session 7: CampaignForge Case Study
 | ID | Tag | Task — Impact | Time |
@@ -150,5 +195,5 @@
 
 ---
 
-*Last updated: 2026-07-07*
+*Last updated: 2026-12-15*
 *Project: **ltmoerdani.com** — Personal portfolio*

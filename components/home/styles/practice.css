@@ -1,0 +1,120 @@
+/* Practice: three ways to work, as a typographic ledger (not cards).
+   Tokens come from ./tokens.css (scoped under .home). */
+
+.h-practice__list {
+  margin: var(--s-8) 0 0;
+  padding: 0;
+}
+
+.h-practice__row {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-6) 0;
+}
+
+.h-practice__row + .h-practice__row {
+  border-top: 1px solid var(--line);
+}
+
+.h-practice__role {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: var(--t-2xl);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 72;
+}
+
+/* One step up, not two: the plain name ("Part-time head of product") is
+   longer than the old "Fractional CPO" and broke into four lines at 4xl. */
+.h-practice__role--main {
+  font-size: var(--t-3xl);
+}
+
+.h-practice__desc {
+  margin: 0;
+  font-size: var(--t-md);
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 46ch;
+}
+
+@media (min-width: 900px) {
+  .h-practice__row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 46ch);
+    column-gap: var(--s-7);
+    row-gap: 0;
+    align-items: baseline;
+  }
+}
+
+/* The way out of the list: a secondary action (the hero holds the primary). */
+.h-practice__next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4) var(--s-5);
+  margin-top: var(--s-6);
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--line);
+}
+.h-practice__ask {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: var(--t-lg);
+  color: var(--text-muted);
+}
+
+/* The industry name, kept for readers who search for it, under the plain one. */
+.h-practice__alias {
+  display: block;
+  margin-top: var(--s-2);
+  font-family: var(--f-text);
+  font-size: var(--t-sm);
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+
+/* ── Compass ornament: decorative, behind the text, fades out before the
+   text column so the descriptions stay clean. Specificity (0,3,0) beats the
+   generic `.has-atmos > :not(.h-atmos)` rule in atmos.css. */
+.h-practice.has-atmos > .h-practice__compass {
+  position: absolute;
+  z-index: 0;
+  right: -8vw;
+  top: 50%;
+  width: min(56vw, 720px);
+  height: auto;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  pointer-events: none;
+  overflow: visible;
+  -webkit-mask-image: linear-gradient(to right, transparent 15%, #000 55%);
+  mask-image: linear-gradient(to right, transparent 15%, #000 55%);
+}
+@media (max-width: 899px) {
+  .h-practice > .h-practice__compass { display: none; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .h-practice__compass circle,
+    .h-practice__compass path {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: h-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 50%;
+    }
+  }
+}
+@keyframes h-draw { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .h-practice__spin {
+    transform-origin: 200px 200px;
+    animation: h-spin 180s linear infinite;
+  }
+}
+@keyframes h-spin { to { transform: rotate(360deg); } }
