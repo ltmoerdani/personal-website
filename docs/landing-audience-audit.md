@@ -1,6 +1,6 @@
 # Evaluasi Landing Page: Pemahaman Audiens & Value Proposition
 
-Tanggal: 15 Desember 2026 · Branch: `feat/landing-redline`
+Tanggal: 15 Desember 2026 · Branch: `feat/landing-redline` (sudah di-merge ke `main`, commit `6bf09b6`)
 
 Dokumen ini mencatat evaluasi copy landing page dari sudut pandang pengunjung awam, perubahan yang sudah diterapkan, dan pertanyaan untuk menguji hasilnya ke orang sungguhan.
 
@@ -98,7 +98,7 @@ Ini perubahan struktural terbesar. Formatnya **Masalah (kalimat klien) → Yang 
 - **Dampak:** Mengurangi rasa takut "harus tahu harus bilang apa" sebelum menghubungi.
 
 ### 3.9 Navigasi dan meta
-- Nav: Karya · Cara kerja · Perjalanan · Kontak → **Yang saya bantu** · Karya · **Layanan** · Cara kerja · Tulisan · Kontak. "Perjalanan" dikeluarkan dari nav (tetap ada di halaman) agar nav tidak terlalu padat.
+- Nav: Karya · Cara kerja · Perjalanan · Kontak → **Yang saya bantu** · Karya · **Layanan** · Cara kerja · Tulisan · Kontak. "Perjalanan" dikeluarkan dari nav (tetap ada di halaman) agar nav tidak terlalu padat. (Status iterasi 1. Iterasi 2 mengganti "Layanan" dengan "Kerja sama", dan iterasi 3 memindahkannya ke tombol di ujung kanan; lihat bagian 9.)
 - Title: "Fractional CPO & co-founder…" → "Oci Moerdani · Kepala produk paruh waktu (Fractional CPO), Jakarta". Deskripsi meta berfokus pada manfaat.
 
 ---
@@ -181,3 +181,12 @@ Saya tidak mengarang data untuk mengisi celah ini. Semua perlu konfirmasi atau d
 - **Navigasi:** "Layanan" diganti tautan ke halaman "Kerja sama". Tautan section sekarang tetap berfungsi dari halaman lain, dan tombol bahasa tidak lagi kembali ke beranda.
 - **Cek fakta halaman baru:** CampaignForge dihapus dari bukti pekerjaan klien karena hanya prototipe untuk *build challenge*. Kalimat "sebelum membangun apa pun" dikoreksi menjadi "sebelum membangun toko online".
 - **Janji proses yang perlu dikonfirmasi pemilik:** "Kita sepakati cakupan dan harganya sebelum pekerjaan dimulai."
+
+## 9. Iterasi 3 (visual, 15 Desember 2026)
+
+- **Cakupan.** Evaluasi ini menilai copy, struktur, dan navigasi. Lapisan visual tidak dinilai di sini: atmosfer (grid, lampu kursor, aurora, grain), panggung gelap dan terang, section blueprint di "Cara kerja", dan scene 3D di hero. Lihat `docs/design/landing-redesign.md`.
+- **Navigasi.** "Kerja sama" sekarang tombol terisi di ujung kanan bar, bukan tautan teks di antara menu. Bar berubah gelap saat berada di atas section gelap.
+- **Scene 3D hero.** Adegan dari kertas berantakan ke satu sistem (toko, stok, chat, dashboard, dan satu ikon aplikasi di tengah) menambah gambaran tentang apa yang dikerjakan Oci. Pertanyaan yang belum dijawab: apakah pembaca awam membaca toko dan dashboard itu sebagai bisnis mereka, atau sebagai hiasan. Ini perlu diuji.
+- **Lapisan penunjuk.** Grid, lampu kursor, dan kanvas garis konstruksi di hero sempat hilang pada commit `df50e5b` dan dikembalikan (FIX-11). Sudah ada di `main` dan terpasang di produksi.
+- **Simulasi pembaca awam (hero).** Simulasi dengan model Haiku memberi hero skor 2 dari 5 pada putaran kedua. Alasannya, ikon biru di tengah dibaca sebagai tanda setuju sebelum ada bilah judul. Bilah judul dan titik-titik sudah ditambahkan, tetapi simulasi belum diulang.
+- **Belum dilakukan.** Uji 5 detik (bagian 5) belum diulang setelah perubahan visual. Uji dengan orang non-teknis (bagian 6) juga belum dilakukan. Skor di bagian 4 tidak diubah.

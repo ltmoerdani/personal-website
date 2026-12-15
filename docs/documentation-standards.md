@@ -1,7 +1,7 @@
 # 📋 Documentation Standards
 
 **Project:** ltmoerdani.com — Personal portfolio website
-**Version:** 1.0 | **Updated:** 2026-07-05
+**Version:** 1.1 | **Updated:** 2026-12-15
 
 ---
 
@@ -41,6 +41,8 @@ docs/{subfolder}/[seq]-[YYYY-MM-DD]-[kebab-case-description].md
 - Date is always present in filename (ISO 8601 format: `YYYY-MM-DD`)
 
 > 💡 **Why creation date in filename?** Provides chronological context at a glance without opening the file, and stays stable across edits (unlike "last modified" which would force constant renames and break links). The header `Updated:` field tracks when the file was last edited.
+
+> Files at the root of `docs/` (for example `project-context.md`, `getting-started.md`, `worklog.md`) are living reference documents. They are kept under stable names so links do not break, and they are not numbered.
 
 ### Header Template
 ```markdown
@@ -90,6 +92,7 @@ docs/{subfolder}/[seq]-[YYYY-MM-DD]-[kebab-case-description].md
 - Passwords, API keys, tokens
 - Database URLs with credentials
 - Production secrets
+- Server addresses, SSH users or key locations for production hosts
 
 ### ✅ Safe Patterns
 ```bash
@@ -100,61 +103,69 @@ ANALYTICS_ID=YOUR_ANALYTICS_ID
 API_KEY=YOUR_API_KEY
 ```
 
-Since this is a static portfolio site with no backend, there should be minimal secrets — but the rule still applies to analytics IDs, form service tokens, or deploy keys.
+The site has no database or form backend (its only server code is the read-only install-count route), so there should be few secrets. The rule still applies to analytics IDs, form service tokens, deploy keys and server details. Describe deployment by workflow file and script path only; the secret values live in the repository's secret store.
 
 ---
 
 ## 📂 Folder Structure
 
+Current layout as of 2026-12-15. Verify against the repository before relying on it; this tree is a summary, not a generated index.
+
 ```
 /
-├── app/                          # Next.js App Router (pages + layout)
-│   ├── layout.tsx                # Root layout (fonts + metadata)
-│   ├── page.tsx                  # Homepage (single-page portfolio)
-│   ├── globals.css               # Global styles + design tokens
-│   └── case/                     # Case study subroutes
-│       ├── myarchery/
-│       ├── opencode/
-│       └── pro-archery/
+├── app/                              # Next.js App Router
+│   ├── layout.tsx                    # Root layout (Archivo, Instrument Serif, JetBrains Mono)
+│   ├── globals.css                   # Global styles and tokens
+│   ├── icon.png                      # Favicon
+│   ├── robots.ts, sitemap.ts         # Crawl and sitemap
+│   ├── [locale]/                     # All pages live under the locale segment
+│   │   ├── layout.tsx                # <html lang>, metadata, providers
+│   │   ├── page.tsx                  # Homepage
+│   │   ├── not-found.tsx             # Locale-aware 404
+│   │   ├── case/                     # campaign-forge, myarchery, opencode, pro-archery
+│   │   ├── work-with-me/page.tsx     # Offer page
+│   │   └── writing/                  # Index and [slug]
+│   ├── api/installs/route.ts         # Read-only install count (cached)
+│   └── jual-tanah-bogor/             # Standalone landing page, outside i18n
 │
-├── components/                   # React components
-│   ├── Nav.tsx
-│   ├── Hero.tsx
-│   ├── StatsMarquee.tsx
-│   ├── Positioning.tsx
-│   ├── CaseStudies.tsx
-│   ├── Approach.tsx
-│   ├── Timeline.tsx
-│   ├── Rating.tsx
-│   ├── Testimonials.tsx
-│   ├── Credentials.tsx
-│   ├── Contact.tsx
-│   ├── Reveal.tsx                # Scroll reveal wrapper
-│   ├── T.tsx                     # i18n translation component
-│   ├── LangToggle.tsx
-│   ├── CaseNav.tsx
-│   ├── CaseFooter.tsx
-│   └── CasePrimitives.tsx        # Shared case study UI primitives
+├── proxy.ts                          # Locale negotiation and prefix enforcement (Next.js 16)
 │
-├── prototype/                    # Design prototypes (HTML reference)
-│   ├── v1/                        # Initial concept
-│   ├── v2/                        # Portfolio variant
-│   ├── v3/                        # Case study pages
-│   └── v4/                        # Latest bundled prototype
+├── components/
+│   ├── home/                         # Homepage sections, atmosphere, hero 3D
+│   │   ├── hero3d/                   # scene.ts, screens.ts, tier.ts
+│   │   └── styles/                   # One CSS file per section, plus tokens.css
+│   ├── T.tsx                         # Inline bilingual copy
+│   ├── Reveal.tsx                    # Scroll reveal wrapper
+│   ├── LangToggle.tsx, HtmlLang.tsx  # Language switching and <html lang>
+│   └── Case*.tsx                     # Case study navigation and primitives
 │
-├── public/                        # Static assets
-├── docs/                          # This documentation
-│   ├── documentation-standards.md
-│   ├── project-context.md
-│   ├── getting-started.md
-│   ├── changelog-guide.md
-│   ├── release-guide.md
-│   ├── worklog-guide.md
-│   └── worklog.md
+├── i18n/                             # config.ts (source of truth), navigation.ts, request.ts
+├── messages/                         # en.json, id.json (framework-level strings)
+├── lib/                              # blog.ts, contact.ts, useInstallCount.ts
+├── video/                            # Remotion project for video exhibits
+├── public/                           # Static assets (logos/ for record and timeline)
+│
+├── docs/                             # This documentation
+│   ├── documentation-standards.md    # This file
+│   ├── project-context.md            # Current project state
+│   ├── getting-started.md            # Setup and local development
+│   ├── release-guide.md              # Releases and deployment
+│   ├── changelog-guide.md            # Changelog conventions
+│   ├── worklog-guide.md              # Worklog conventions
+│   ├── worklog.md                    # Session log and open issues
+│   ├── landing-audience-audit.md     # Audience test and audit of the landing
+│   ├── architecture/                 # Numbered records (2026-07)
+│   ├── bug-fixes/                    # Numbered records (2026-07)
+│   ├── case-studies/                 # Numbered records (2026-07)
+│   ├── design/                       # landing-redesign.md (current); numbered records
+│   ├── github/                       # Repository workflow notes
+│   └── prototype/                    # v1–v3 HTML prototypes (design reference)
+│
+├── .github/workflows/deploy.yml      # Deploy to production on push to main
 │
 ├── package.json
 ├── tsconfig.json
-├── next.config.js
+├── next.config.js                    # Build configuration (next-intl plugin)
 └── next-env.d.ts
 ```
 
@@ -194,6 +205,10 @@ User: "merge these, make compact"
 2. **Include dates** — Each issue/event must have a date
 3. **Create a clear timeline** — Reader must understand the order of events
 
+### Historical Records
+
+Numbered records (architecture, bug-fixes, case-studies, design) describe the state at their creation date. They are not rewritten to match later code. When the current behaviour changes, add a note or a successor link, and update the canonical current document.
+
 ---
 
 ## ✅ Final Checklist
@@ -202,7 +217,7 @@ Before committing documentation:
 
 - [ ] Header complete (Status, Topic, Updated, Tags)
 - [ ] Overview section present
-- [ ] **No secrets/credentials**
+- [ ] **No secrets/credentials**, and no production server details
 - [ ] Not redundant with another document
 - [ ] Root directory clean (no temp scripts)
 - [ ] Codebase verified before deprecating
