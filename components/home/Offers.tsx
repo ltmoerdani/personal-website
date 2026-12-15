@@ -54,8 +54,8 @@ const offers: Offer[] = [
     ],
     format: { en: 'One focused session.', id: 'Satu sesi fokus.' },
     proof: {
-      en: 'The same first step as at Pro Archery: two months with the stock records before building the online shop, which changed the whole plan.',
-      id: 'Langkah pertama yang sama seperti di Pro Archery: dua bulan menelusuri data stok sebelum membangun toko online, dan itu mengubah seluruh rencana.',
+      en: 'The same first step as at PRO Archery: two months with the stock records before building the online shop, which changed the whole plan.',
+      id: 'Langkah pertama yang sama seperti di PRO Archery: dua bulan menelusuri data stok sebelum membangun toko online, dan itu mengubah seluruh rencana.',
     },
     proofHref: '/case/pro-archery',
   },
@@ -100,8 +100,8 @@ const offers: Offer[] = [
     ],
     format: { en: 'Ongoing and part-time. How many days a week is agreed with you.', id: 'Berkelanjutan dan paruh waktu. Berapa hari per minggu, kita sepakati bersama.' },
     proof: {
-      en: 'Pro Archery, since October 2024: stock records first, then sales across the stores, then the online shop, now in trial.',
-      id: 'Pro Archery, sejak Oktober 2024: data stok dulu, lalu penjualan di toko-toko, lalu toko online yang kini sedang uji coba.',
+      en: 'PRO Archery, since October 2024: stock records first, then sales across the stores, then the online shop, now in trial.',
+      id: 'PRO Archery, sejak Oktober 2024: data stok dulu, lalu penjualan di toko-toko, lalu toko online yang kini sedang uji coba.',
     },
     proofHref: '/case/pro-archery',
   },

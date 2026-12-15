@@ -48,7 +48,7 @@
 **Priority:** P0 | **Est. remaining:** ~2-3 days
 **Started:** 2026-07-05
 **Last touched:** 2026-07-06
-**Next Action:** → Enrich Pro Archery case study to match MyArchery/OpenCode depth (dynamic data, charts, reviews).
+**Next Action:** → Enrich PRO Archery case study to match MyArchery/OpenCode depth (dynamic data, charts, reviews).
 **Blocked by:** -
 
 ### SEO-01 Favicon + OG Image
@@ -78,10 +78,10 @@
 |----|-----|---------------|------|
 | DOC-17 | `docs` | Re-read README, getting-started, project-context, documentation-standards, release-guide, the landing design doc and this worklog, checked against the working tree (three Haiku subagents: impact scan of 28 files, two fact checks). Fixed: homepage section order, case study count and tree, language switch and locale cookie wording, loading and rendering behaviour of the hero scene, core icon behaviour, `?tier=none`, token file path, a server path with a user name, hero height rule ranges, iteration 3 layout numbers, release guide header. FIX-13 moved out of the `06393ad` table because it is not in that commit. Historical records not rewritten. Not committed | — |
 
-### 📅 2026-12-15 — Hero fits short laptop screens (FIX-13)
+### 📅 2026-12-15 — Hero sits too low under the nav (FIX-13)
 | ID | Tag | Task — Impact | Time |
 |----|-----|---------------|------|
-| FIX-13 | `fix` | Hero no longer falls below the fold on laptop screens. Root cause: at 10vw the top pad (128-152px) plus the two-column foot pushed the third headline line and both buttons under the fold on any screen shorter than ~826px, so the reader landed with the hero already cropped and had to scroll. `hero.css`: below `max-height: 825px` the pad and headline follow the viewport height (`16svh`, `10.5svh`) and the foot stacks; between 1200 and 1349px wide up to `max-height: 860px` the foot stacks as well, because the body column left the lead only 196-300px (ten to twelve lines beside the buttons). From 861px tall nothing changes (from 826px tall at 1350px wide and up). Checked in a real browser: 160 viewport combinations (900-1920 × 640-1080, EN and ID) with zero cases where the buttons fall under the fold or the page overflows horizontally; 1512×826 stays pixel-identical to before | — |
+| FIX-13 | `fix` | Hero sat too low on laptop screens: ~64px of empty space sat between the nav and the headline. Cause: `.h-nav + main > .h-stage:first-child` in `tokens.css` paired `margin-top: -64px` (the stage runs up behind the sticky nav) with `padding-top: 64px`, so the stage background reached the top of the bar while an extra 64px of blank paper was added under it, on top of the hero's own top pad. The `padding-top: 64px` is removed; the `-64px` margin stays, so the stage still starts behind the nav and the hero's own pad keeps the content clear of the bar. Below 900px `.h-hero` drops its top pad to `var(--s-7)` (48px), which is less than the 64px bar, so a `@media (max-width: 899px)` block puts `padding-top: 64px` back on the stage for that range only; phones and tablets keep their original spacing. No layout or type change: the foot keeps its two columns from 1200px up, the headline keeps `--t-display`, and the portrait, lead and buttons keep their places. Checked in a real browser at 390-1920 x 700-1080 (EN and ID) and on `/work-with-me`: no content sits under the nav, no horizontal overflow, the nav-to-headline gap is unchanged from the old build below 900px (48px); on laptops the gap drops from 149px to 85px at 1485x811 and the buttons move from 805px to 741px, clearing the fold | — |
 
 ### 📅 2026-12-15 — Documentation check against HEAD `6c4609a` (DOC-16)
 | ID | Tag | Task — Impact | Time |

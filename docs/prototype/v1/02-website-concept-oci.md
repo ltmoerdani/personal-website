@@ -137,7 +137,7 @@ Ini adalah risiko desain yang bisa dipertahankan: sebuah CPO yang membantu perus
 ║                                               ║
 ║  Currently embedded at                        ║
 ║                                               ║
-║  PRO ARCHERY                                  ║
+║  PRO Archery                                  ║
 ║  ────────────────────────────                 ║
 ║  12,000+ SKUs   Rp10M+/mo   Sept 2026 Launch  ║
 ║                                               ║
@@ -147,7 +147,7 @@ Ini adalah risiko desain yang bisa dipertahankan: sebuah CPO yang membantu perus
 ╚═══════════════════════════════════════════════╝
 ```
 - Full-width dark section sebagai kontras visual
-- "PRO ARCHERY" dalam DM Serif Display, besar
+- "PRO Archery" dalam DM Serif Display, besar
 - Stats dalam JetBrains Mono, ukuran medium
 - Fungsi ganda: social proof + definisi layanan lewat contoh konkret
 
@@ -243,7 +243,7 @@ Right: Work · Built · Twenty Years · [Start a conversation]
 
 Ini sama pentingnya dengan apa yang ada.
 
-Tidak ada foto hero diri sendiri (terlalu personal-branding-coach). Tidak ada daftar skills dengan progress bar. Tidak ada testimonial carousel. Tidak ada "Download CV." Tidak ada logo klien grid (hanya Pro Archery yang disebutkan namanya, dengan konteks). Tidak ada counter animasi yang naik dari 0. Tidak ada stock photography. Tidak ada gradient mesh background. Tidak ada glassmorphism. Tidak ada dark/light toggle (satu mode saja, konsisten).
+Tidak ada foto hero diri sendiri (terlalu personal-branding-coach). Tidak ada daftar skills dengan progress bar. Tidak ada testimonial carousel. Tidak ada "Download CV." Tidak ada logo klien grid (hanya PRO Archery yang disebutkan namanya, dengan konteks). Tidak ada counter animasi yang naik dari 0. Tidak ada stock photography. Tidak ada gradient mesh background. Tidak ada glassmorphism. Tidak ada dark/light toggle (satu mode saja, konsisten).
 
 ---
 

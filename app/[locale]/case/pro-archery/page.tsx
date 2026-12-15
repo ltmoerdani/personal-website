@@ -71,7 +71,7 @@ export default function ProArcheryCase() {
               id="Studi kasus · Fractional CPO · Okt 2024 – sekarang"
             />
           </div>
-          <h1 style={h1}>Pro Archery</h1>
+          <h1 style={h1}>PRO Archery</h1>
           <p style={lede}>
             <T
               en="Indonesia's professional archery equipment retailer. No product function existed before I started. The roadmap, the team, the priorities all began here."

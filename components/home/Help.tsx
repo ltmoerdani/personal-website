@@ -11,7 +11,7 @@ import { T } from '@/components/T';
  * name of what they need should still find their situation here, then see
  * what I do about it and where that was done before.
  *
- * Sources for the "done before" lines: Pro Archery (case/pro-archery: 700+
+ * Sources for the "done before" lines: PRO Archery (case/pro-archery: 700+
  * in the live catalogue, online shop still in trial), MyArchery
  * (case/myarchery: 200 names vs transfer screenshots; certificates, ID cards
  * and reports in under 15 minutes), CampaignForge (case/campaign-forge:
@@ -38,8 +38,8 @@ const problems: Problem[] = [
       'I put one system underneath: stock first, then sales across the stores, then the online shop. Each part uses the same stock list, so everyone works from the same numbers.',
     helpId:
       'Saya buatkan satu sistem: stok dulu, lalu penjualan di toko-toko, lalu toko online. Tiap bagian memakai daftar stok yang sama, jadi semua orang bekerja dengan angka yang sama.',
-    proofEn: 'Pro Archery: 700+ products in one stock list, used by the cashiers; the online shop is in trial.',
-    proofId: 'Pro Archery: 700+ produk dalam satu data stok yang dipakai kasir; toko online-nya sedang uji coba.',
+    proofEn: 'PRO Archery: 700+ products in one stock list, used by the cashiers; the online shop is in trial.',
+    proofId: 'PRO Archery: 700+ produk dalam satu data stok yang dipakai kasir; toko online-nya sedang uji coba.',
     href: '/case/pro-archery',
   },
   {

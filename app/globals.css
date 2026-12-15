@@ -239,7 +239,7 @@ html[data-photoshape='square'] #ltm-photo { border-radius: 24px; }
   }
 }
 
-/* ─── Featured case study card (Pro Archery) ─────────────── */
+/* ─── Featured case study card (PRO Archery) ─────────────── */
 .ltm-featured-card-grid {
   display: grid;
   grid-template-columns: 1.3fr 1fr;

@@ -4,7 +4,7 @@
 
 Fractional Chief Product Officer and builder, based in Jakarta. I work inside the company, not from a deck, when product direction has started to blur and the team can't tell anymore which decision actually moves revenue.
 
-- 🔭 Leading product at **Pro Archery** (fractional CPO, since 2024)
+- 🔭 Leading product at **PRO Archery** (fractional CPO, since 2024)
 - 🏗️ Built **MyArchery.id**, a side project that quietly became the default for archery event management in Indonesia
 - 🛠️ Maintaining **OpenCode**, open-source BYOK tooling that lets 30+ AI models run inside VS Code Copilot Chat
 - 💬 Founder consulting in short bursts, not retainers. Rated **5.0** across three continents.

@@ -205,7 +205,7 @@ To add a locale: add it to `locales` in `i18n/config.ts`, create `messages/{code
 
 ### 6.4 Case studies
 
-Four case studies: MyArchery, OpenCode, Pro Archery and CampaignForge. Each is a route under `app/[locale]/case/`. Shared pieces are in `components/CasePrimitives.tsx`, `CaseNav.tsx` and `CaseFooter.tsx`.
+Four case studies: MyArchery, OpenCode, PRO Archery and CampaignForge. Each is a route under `app/[locale]/case/`. Shared pieces are in `components/CasePrimitives.tsx`, `CaseNav.tsx` and `CaseFooter.tsx`.
 
 ### 6.5 Metadata and search
 
@@ -271,7 +271,7 @@ The site is not hosted on Vercel. Hosting and the deploy script's contents are o
 - [x] next-intl with `[locale]` routing (en, id)
 - [x] Homepage redesign ("Redline") with light hero stage, atmosphere and pointer layer
 - [x] Hero 3D scene: from paperwork to one working system
-- [x] Case studies: MyArchery, OpenCode, Pro Archery, CampaignForge
+- [x] Case studies: MyArchery, OpenCode, PRO Archery, CampaignForge
 - [x] Work with me page with WhatsApp contact
 - [x] Writing section
 - [x] Install count API route

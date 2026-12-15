@@ -815,7 +815,7 @@ export default function MyArcheryCase() {
       />
 
       <CaseFooter
-        prev={{ href: '/case/pro-archery', en: 'Prev: Pro Archery', id: 'Sebelumnya: Pro Archery' }}
+        prev={{ href: '/case/pro-archery', en: 'Prev: PRO Archery', id: 'Sebelumnya: PRO Archery' }}
         next={{ href: '/case/opencode', en: 'Next: OpenCode for Copilot Chat', id: 'Berikutnya: OpenCode for Copilot Chat' }}
       />
     </div>
