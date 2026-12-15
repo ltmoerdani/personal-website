@@ -9,9 +9,9 @@ import { useInstallCount, formatInstalls } from '@/lib/useInstallCount';
 import { Exhibit } from './Exhibit';
 import { Atmos } from './Atmos';
 
-/* ── Featured: Pro Archery, four phases in order ─────────────────────── */
+/* ── Featured: PRO Archery, four phases in order ─────────────────────── */
 
-// Dates from the Pro Archery repos' git history (Inventory, api-gateway, shops), Dec 2026.
+// Dates from the PRO Archery repos' git history (Inventory, api-gateway, shops), Dec 2026.
 const phases = [
   { en: 'Stock records in one place', id: 'Data stok di satu tempat', whenEn: 'November 2024', whenId: 'November 2024' },
   { en: 'Sales across the stores', id: 'Penjualan di toko-toko', whenEn: '2025', whenId: '2025' },
@@ -69,12 +69,12 @@ function Featured() {
           </p>
         </div>
         <div className="h-body">
-          <h3 id="feat-title" className="h-feat__title">Pro Archery</h3>
+          <h3 id="feat-title" className="h-feat__title">PRO Archery</h3>
           <div className="h-feat__intro">
             <p className="h-feat__body">
               <T
-                en="Pro Archery sells archery equipment in its stores and is now opening an online shop. When I joined, no one was leading the product side and the stock records were a mess. We fixed it in four steps, and each step had to work before the next one started."
-                id="Pro Archery menjual perlengkapan panahan di toko-tokonya dan kini sedang membuka toko online. Saat saya masuk, belum ada yang memimpin sisi produk dan data stoknya berantakan. Kami membenahinya dalam empat tahap, dan tiap tahap harus jalan dulu sebelum tahap berikutnya dimulai."
+                en="PRO Archery sells archery equipment in its stores and is now opening an online shop. When I joined, no one was leading the product side and the stock records were a mess. We fixed it in four steps, and each step had to work before the next one started."
+                id="PRO Archery menjual perlengkapan panahan di toko-tokonya dan kini sedang membuka toko online. Saat saya masuk, belum ada yang memimpin sisi produk dan data stoknya berantakan. Kami membenahinya dalam empat tahap, dan tiap tahap harus jalan dulu sebelum tahap berikutnya dimulai."
               />
             </p>
             <dl className="h-feat__stats">
@@ -115,8 +115,8 @@ function Featured() {
             onInk
             captionEn="Behind the counter: a product goes online, and the cashier sells from the same stock."
             captionId="Di balik layar: produk ditayangkan online, lalu kasir menjual dari stok yang sama."
-            altEn="Pro Archery inventory: the cursor publishes a product to e-commerce through a confirmation dialog, opens the point of sale and adds items until the grand total rises."
-            altId="Inventori Pro Archery: kursor memublikasikan produk ke e-commerce lewat dialog konfirmasi, membuka kasir, lalu menambah barang sampai grand total naik."
+            altEn="PRO Archery inventory: the cursor publishes a product to e-commerce through a confirmation dialog, opens the point of sale and adds items until the grand total rises."
+            altId="Inventori PRO Archery: kursor memublikasikan produk ke e-commerce lewat dialog konfirmasi, membuka kasir, lalu menambah barang sampai grand total naik."
           />
           <Exhibit
             id="pro-archery-shop"
@@ -124,14 +124,14 @@ function Featured() {
             onInk
             captionEn="Storefront: from the landing page into the shop, and a product into the cart."
             captionId="Etalase: dari landing page masuk ke toko, lalu satu produk masuk keranjang."
-            altEn="Pro Archery landing page leading into the online shop, where a product is opened and added to the cart."
-            altId="Landing page Pro Archery yang mengarah ke toko online, tempat sebuah produk dibuka lalu dimasukkan ke keranjang."
+            altEn="PRO Archery landing page leading into the online shop, where a product is opened and added to the cart."
+            altId="Landing page PRO Archery yang mengarah ke toko online, tempat sebuah produk dibuka lalu dimasukkan ke keranjang."
           />
         </div>
 
         <div className="h-body h-feat__more">
           <Link href="/case/pro-archery" className="h-btn">
-            <T en="Read the Pro Archery case study" id="Baca studi kasus Pro Archery" />
+            <T en="Read the PRO Archery case study" id="Baca studi kasus PRO Archery" />
             <span className="h-arrow" aria-hidden="true">→</span>
           </Link>
         </div>

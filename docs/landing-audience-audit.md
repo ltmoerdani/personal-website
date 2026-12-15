@@ -53,7 +53,7 @@ Format: **Lama** → **Masalah** → **Baru** → **Alasan dan dampak**.
 
 ### 3.2 Ledger (angka)
 - **Masalah:** Label berasumsi pembaca kenal produknya, misalnya "installs of OpenCode for Copilot Chat" dan "live catalogue".
-- **Baru:** "products in the Pro Archery system I lead", "active users on MyArchery.id, the archery event app", "installs of my free tool for programmers, rated 5.0", "continents where my clients are".
+- **Baru:** "products in the PRO Archery system I lead", "active users on MyArchery.id, the archery event app", "installs of my free tool for programmers, rated 5.0", "continents where my clients are".
 - **Dampak:** Angka yang sama, tapi sekarang setiap angka menjelaskan dirinya sendiri.
 
 ### 3.3 Section baru: "Ada yang terdengar seperti bisnis Anda?" (`#help`)
@@ -61,7 +61,7 @@ Ini perubahan struktural terbesar. Formatnya **Masalah (kalimat klien) → Yang 
 
 | Masalah pelanggan | Solusi | Manfaat dan hasil | Bukti |
 |---|---|---|---|
-| Data stok tercatat di banyak tempat, tidak ada yang yakin angkanya benar | Satu sistem: stok dulu, lalu penjualan di toko-toko, lalu toko online | Semua orang bekerja dengan angka yang sama | Pro Archery: 700+ produk dalam satu data stok yang dipakai kasir; toko online sedang uji coba |
+| Data stok tercatat di banyak tempat, tidak ada yang yakin angkanya benar | Satu sistem: stok dulu, lalu penjualan di toko-toko, lalu toko online | Semua orang bekerja dengan angka yang sama | PRO Archery: 700+ produk dalam satu data stok yang dipakai kasir; toko online sedang uji coba |
 | Acara masih pakai kertas, spreadsheet, dan pengecekan manual | Langkah manual dijadikan satu aplikasi untuk hari-H | Pekerjaan berhari-hari jadi hitungan menit | MyArchery.id: dulu mencocokkan 200 nama dengan screenshot transfer; kini sertifikat, ID card, dan laporan selesai dalam 15 menit |
 | Tim menghabiskan berjam-jam untuk pekerjaan berulang | Langkah berulang diserahkan ke software | Waktu tim untuk pekerjaan yang butuh manusia | CampaignForge: satu paket kampanye dari ±5 jam jadi 2,5 jam |
 | Punya ide aplikasi, tidak tahu mulai dari mana atau apakah sepadan | Masalah ditulis dalam satu kalimat, uji versi terkecil dulu | Tahu idenya jalan sebelum membayar pembangunan penuh | Buku validasi ide bisnis 7 hari |
@@ -70,7 +70,7 @@ Ini perubahan struktural terbesar. Formatnya **Masalah (kalimat klien) → Yang 
 ### 3.4 Work (karya)
 - **Masalah:** Judul menjanjikan "semuanya berangkat dari masalah bisnis", tapi masalahnya tidak pernah disebut. Deskripsi penuh jargon: "self-hostable landing pages", "frontier AI models… Agent Mode", "Revenue Navigation… Vertex AI on Cloud Run", "WhatsApp-native SaaS", "Multi-store transactions", "Warehouse-to-storefront UX".
 - **Baru:** Setiap entri dibuka dengan *untuk siapa* dan *masalah apa*. Contoh:
-  - Pro Archery: "Pro Archery menjual perlengkapan panahan di toko-tokonya… Saat saya masuk, belum ada yang memimpin sisi produk dan data stoknya berantakan. Kami membenahinya dalam empat tahap…"
+  - PRO Archery: "PRO Archery menjual perlengkapan panahan di toko-tokonya… Saat saya masuk, belum ada yang memimpin sisi produk dan data stoknya berantakan. Kami membenahinya dalam empat tahap…"
   - Tahapan: Data stok di satu tempat → Penjualan di semua toko → Gudang tersambung ke toko online → Toko online untuk pembeli.
   - OpenCode: "Add-on gratis untuk programmer…"
   - Novaliners: "Membantu pemilik usaha memutuskan langkah berikutnya untuk menaikkan penjualan…"

@@ -11,7 +11,7 @@
 
 ## Overview
 
-Three case study detail pages extend the portfolio with deeper narratives for Pro Archery, MyArchery.id, and OpenCode. They share a common layout via reusable primitives and are interconnected with prev/next navigation.
+Three case study detail pages extend the portfolio with deeper narratives for PRO Archery, MyArchery.id, and OpenCode. They share a common layout via reusable primitives and are interconnected with prev/next navigation.
 
 ---
 
@@ -19,7 +19,7 @@ Three case study detail pages extend the portfolio with deeper narratives for Pr
 
 | Route | File | Hero Theme | Source Prototype |
 |-------|------|------------|-----------------|
-| `/case/pro-archery` | `app/case/pro-archery/page.tsx` | Dark (`#1D1C1A`) | `Case Pro Archery.dc.html` |
+| `/case/pro-archery` | `app/case/pro-archery/page.tsx` | Dark (`#1D1C1A`) | `Case PRO Archery.dc.html` |
 | `/case/myarchery` | `app/case/myarchery/page.tsx` | Green tint | `Case MyArchery.dc.html` |
 | `/case/opencode` | `app/case/opencode/page.tsx` | Dark (`#1D1C1A`) | `Case OpenCode.dc.html` |
 
@@ -42,7 +42,7 @@ Every case study page follows the same skeleton:
 </div>
 ```
 
-### Pro Archery (most complex)
+### PRO Archery (most complex)
 
 ```
 CaseNav
@@ -64,7 +64,7 @@ CaseSection       → "Business problem first"
 CaseScreenshot    → "[ event scoring interface ]"
 CTA button        → myarchery.id ↗
 CaseQuote         → "The strongest product insight..."
-CaseFooter        → prev: Pro Archery, next: OpenCode
+CaseFooter        → prev: PRO Archery, next: OpenCode
 ```
 
 ### OpenCode (with terminal mockup)
@@ -152,8 +152,8 @@ Homepage Case Studies section
     └── OpenCode card → /case/opencode
 
 Case page navigation:
-    Pro Archery  →  next: MyArchery
-    MyArchery    ←  prev: Pro Archery  |  next: OpenCode →
+    PRO Archery  →  next: MyArchery
+    MyArchery    ←  prev: PRO Archery  |  next: OpenCode →
     OpenCode     ←  prev: MyArchery    |  (end: links to /#contact)
 ```
 
@@ -169,7 +169,7 @@ Case page footers use `<CaseFooter>` with `prev` and `next` props:
 
 ```tsx
 <CaseFooter
-  prev={{ href: '/case/pro-archery', en: 'Prev: Pro Archery', id: 'Sebelumnya: Pro Archery' }}
+  prev={{ href: '/case/pro-archery', en: 'Prev: PRO Archery', id: 'Sebelumnya: PRO Archery' }}
   next={{ href: '/case/opencode', en: 'Next: OpenCode', id: 'Berikutnya: OpenCode' }}
 />
 ```
@@ -180,7 +180,7 @@ Case page footers use `<CaseFooter>` with `prev` and `next` props:
 
 | Project | Homepage Card | Detail Page | Status |
 |---------|:---:|:---:|--------|
-| Pro Archery | ✅ | ✅ | Complete |
+| PRO Archery | ✅ | ✅ | Complete |
 | MyArchery.id | ✅ | ✅ | Complete |
 | OpenCode | ✅ | ✅ | Complete |
 | Blazz | ✅ | ❌ | Card only — no detail page in prototype |

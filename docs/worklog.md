@@ -48,7 +48,7 @@
 **Priority:** P0 | **Est. remaining:** ~2-3 days
 **Started:** 2026-07-05
 **Last touched:** 2026-07-06
-**Next Action:** → Enrich Pro Archery case study to match MyArchery/OpenCode depth (dynamic data, charts, reviews).
+**Next Action:** → Enrich PRO Archery case study to match MyArchery/OpenCode depth (dynamic data, charts, reviews).
 **Blocked by:** -
 
 ### SEO-01 Favicon + OG Image

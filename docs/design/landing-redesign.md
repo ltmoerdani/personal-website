@@ -19,7 +19,7 @@ Reads like a product spec being edited for clarity by someone who has done it fo
 The thesis of the site is "most product failures are clarity problems". The page therefore behaves like a document under edit. The one highlight idea is the **editor's blue pencil**: a vague word is struck through and the precise word is written above it with a caret (‸). It is used three times only:
 
 1. Hero: "I help businesses build the software ~~they want~~ ‸they need." (ID: "Saya bantu bisnis membangun aplikasi yang ~~keren~~ ‸berguna."). The thesis above, that most product failures are clarity problems, is still the site's argument; the hero now states the offer and uses the pencil on the word "need".
-2. Method: "~~Consumer platform~~ ‸Inventory first." (the real Pro Archery story)
+2. Method: "~~Consumer platform~~ ‸Inventory first." (the real PRO Archery story)
 3. Closing: the word "welcome" gets the pencil underline.
 
 Margin notes (small italic serif, muted, in the left margin column) carry the context that would otherwise become eyebrow labels.
@@ -59,7 +59,7 @@ No eyebrows, middot pill rows, thick left borders, decorative 01/02/03, emoji ic
 | Hero | `top` | the offer + who | load choreography: pencil strikes "want", writes "need" (ID: "keren" to "berguna"); three hand-set lines |
 | Ledger | — | the numbers, as a ledger row | figures count up once in view; sits on the light hero stage (paper, page ink, ink rules and labels) |
 | Practice | `practice` | three ways to work with Oci | typographic list, varied scale (not 3 cards) |
-| Work | `work` | proof of work | Pro Archery phases fill along a rail as you scroll; index as a two-column ledger |
+| Work | `work` | proof of work | PRO Archery phases fill along a rail as you scroll; index as a two-column ledger |
 | Method | `approach` | how decisions get made | second pencil edit |
 | Journey | `timeline` | twenty years | sticky year numeral that changes as entries pass; each entry carries the employer's mark on a light tile |
 | Proof | `proof` | what clients said | rating cue, lead quote, feature card, four reviews |
@@ -195,7 +195,7 @@ One module is solid brand blue (#2B45D4): "the need". On desktop in English it s
 4. **Activation:** an order arrives from outside the lot at the shop, the phone or the online shop. It travels to the core, a carton leaves the shelf, a bar on the dashboard grows, the gears turn and a report prints.
 5. **Operation:** the system keeps running, and the cause and effect stays visible. Something meaningful moves after the build, without a rebuild.
 
-**Why this one.** It maps one to one onto the site's own problems and proof: Pro Archery (stock, POS and online shop), Blazz (WhatsApp) and MyArchery (paper to app). It shows a before and after, and it keeps something happening once the build is done.
+**Why this one.** It maps one to one onto the site's own problems and proof: PRO Archery (stock, POS and online shop), Blazz (WhatsApp) and MyArchery (paper to app). It shows a before and after, and it keeps something happening once the build is done.
 
 **Criteria.** Each direction was judged on relevance to the positioning, clarity for a visitor who is not technical, aesthetics, motion, and performance. For performance, the limits are the same as for the town above: one orthographic camera, no post-processing, shadows from one sun, and instanced packets.
 
@@ -243,7 +243,7 @@ One module is solid brand blue (#2B45D4): "the need". On desktop in English it s
 
 **Work index.** "Products built, and one book" is a two-column ledger spanning the full frame (`h-full`, not the 9fr body column): a 1.5px `--text` rule on top, 1px `--line` rules between rows and between columns. Rows without an exhibit (JAKI, Novaliners) carry text only. The book closes the ledger on a full-width row; its cover shows at 220px on desktop and is never hover-only. The cursor-following preview (JS pointer loop plus fixed-position image box) is gone; a linked row now moves its title 12px and its arrow 4px on hover. Exhibits sit at the bottom of their cell (`margin-top: auto`) and their captions reserve two lines (`min-height: 2lh` at 900px and up), so both exhibits in a row start level. Below 900px the ledger is one column and the book cover becomes a 16:9 thumb.
 
-**Journey.** Each entry carries the employer's own mark on a light tile. From 1200px up the tiles sit in a third grid column at the right of the row; below 1200px a marks column would squeeze the role and text, so the year line takes `when marks` and the tiles sit right-aligned on it; below 420px, where two tiles no longer fit beside the year, they get their own row under it. Tiles are pure white (`#fff`, not `--surface`, because two logo files carry a baked-in white plate), 52px tall (44px on phones), with the 2px radius; the mark is capped at 132x28px (104x24px on phones), and its display width and ratio are set inline so the box is reserved before the lazy file loads and the row does not re-wrap. Tiles are always full colour at full opacity, resting or active (owner request, 15 Dec 2026; the earlier grayscale filter and 0.72 resting opacity are removed). Marks are decorative (`aria-hidden`, empty `alt`) because the organisation is named in the text. Every entry now carries its own logo: Pro Archery, Reka Cipta Digital, Plaza Digital Solusi, Trimedia Global Kreasi, Photomobs, McDermott International (the 2009–2011 badge lockup, not today's wordmark), and Batavianet plus BINUS Center as two tiles on the one 2007–2009 entry. The Plaza and Trimedia files are owner-supplied (Dropbox, 14 Dec 2026) and keep the name inside the lockup, per the owner's request; a lockup tile is taller (76px, 62px on phones) and its mark cap is 290x54px (224x42px), so the wordmark stays legible. Assets live in `public/logos/timeline/`.
+**Journey.** Each entry carries the employer's own mark on a light tile. From 1200px up the tiles sit in a third grid column at the right of the row; below 1200px a marks column would squeeze the role and text, so the year line takes `when marks` and the tiles sit right-aligned on it; below 420px, where two tiles no longer fit beside the year, they get their own row under it. Tiles are pure white (`#fff`, not `--surface`, because two logo files carry a baked-in white plate), 52px tall (44px on phones), with the 2px radius; the mark is capped at 132x28px (104x24px on phones), and its display width and ratio are set inline so the box is reserved before the lazy file loads and the row does not re-wrap. Tiles are always full colour at full opacity, resting or active (owner request, 15 Dec 2026; the earlier grayscale filter and 0.72 resting opacity are removed). Marks are decorative (`aria-hidden`, empty `alt`) because the organisation is named in the text. Every entry now carries its own logo: PRO Archery, Reka Cipta Digital, Plaza Digital Solusi, Trimedia Global Kreasi, Photomobs, McDermott International (the 2009–2011 badge lockup, not today's wordmark), and Batavianet plus BINUS Center as two tiles on the one 2007–2009 entry. The Plaza and Trimedia files are owner-supplied (Dropbox, 14 Dec 2026) and keep the name inside the lockup, per the owner's request; a lockup tile is taller (76px, 62px on phones) and its mark cap is 290x54px (224x42px), so the wordmark stays legible. Assets live in `public/logos/timeline/`.
 
 **Proof.** The body column runs: heading, intro paragraph, rating cue (five 15px SVG stars in ink, 5.0 in display type, "Fiverr · business plans for startups" behind a hairline), the lead quote (display type, opening mark hangs left), then a row with one filled `--surface` feature card (5fr) and the four remaining reviews on hairline rules in two columns (7fr) from 1200px up. Below 1200px the card stacks above the list. The list itself is two columns between 640px and 1199px and from 1200px up, one column otherwise. Each review's attribution sits at the bottom of its cell, so the handles line up across a row. Attributions are `handle | country` with a hairline separator. The accent is not used here: the stars are ink.
 
@@ -278,12 +278,12 @@ Record section is the only place tables and issued artifacts are allowed.
 
 **Proof provenance (14 Dec 2026).** The six quotes in `Proof` are verbatim Fiverr reviews, all for business plans and all rated 5.0. The platform (Fiverr), the service (business plans for startups), each reviewer's handle and their country are documented; dates, per-quote scores and per-quote channel are not documented anywhere, so the section shows only platform, service, handle and country.
 
-**Organisation marks provenance (14 Dec 2026).** The Journey and Record marks are third-party trademarks, taken from each organisation's own website (two from the Wayback Machine because the sites are gone), shown only to say where the work or the credential came from. They are not endorsements. The marks are unmodified except for resizing and, for Pro Archery, repainting its white wordmark dark so it reads on a light tile. The Fiverr logo is deliberately not in the Proof rating cue: Fiverr's terms restrict using its mark alongside seller ratings as marketing, so the cue stays text ("Fiverr · business plans for startups").
+**Organisation marks provenance (14 Dec 2026).** The Journey and Record marks are third-party trademarks, taken from each organisation's own website (two from the Wayback Machine because the sites are gone), shown only to say where the work or the credential came from. They are not endorsements. The marks are unmodified except for resizing and, for PRO Archery, repainting its white wordmark dark so it reads on a light tile. The Fiverr logo is deliberately not in the Proof rating cue: Fiverr's terms restrict using its mark alongside seller ratings as marketing, so the cue stays text ("Fiverr · business plans for startups").
 
 ## Exhibits (round 2, 14 Dec 2026)
 
 **Diagnosis.** Round 1 was typographically sound but almost all text: product evidence only
-appeared on mouse hover, and the Pro Archery panel was a timeline with no product in it. A
+appeared on mouse hover, and the PRO Archery panel was a timeline with no product in it. A
 spec without attachments.
 
 **Direction: Redline + Exhibits.** The work is shown as exhibits attached to the spec. Each
@@ -294,7 +294,7 @@ belongs to this site; the UI keeps each product's own brand.
 
 | Exhibit | Product | Rebuilt from | The point it makes |
 |---|---|---|---|
-| A | Pro Archery | `RCD/proarchery/Inventory/frontend` inventory + POS | inventory had to hold before the till could sell |
+| A | PRO Archery | `RCD/proarchery/Inventory/frontend` inventory + POS | inventory had to hold before the till could sell |
 | B | MyArchery | `RCD/scoring-app` keypad + myarchery.id live score | the line to the leaderboard in seconds |
 | C | CampaignForge | `Startup/campaign-forge` generator | one brief, a whole campaign |
 | D | OpenCode | `Startup/opencode-copilot-chat` model picker + status bar | same chat, more models, usage in the status bar (tokens and plan percentages) |
@@ -323,7 +323,7 @@ as a captioned figure with a poster (frankchimero.com); a pause control on ambie
 (stripe.com/sessions); one hand-named animation per mark instead of a shared fade
 (joshwcomeau.com); a ~640px measure for running text.
 
-**Pro Archery facts (owner decision, 14 Dec 2026).** Rp10M+ monthly transactions removed (no data yet).
+**PRO Archery facts (owner decision, 14 Dec 2026).** Rp10M+ monthly transactions removed (no data yet).
 12,000+ SKUs replaced by 700+ products in the live catalogue: `GET https://api.proarchery.id/public/inventory-products`
 returned `totalItems: 709` (published products, parent level) on 14 Dec 2026. A variant-level SKU count needs the
 production DB. Phase dates come from the repos' git history: inventory from Nov 2024, location transfers in 2025,
@@ -344,7 +344,7 @@ copy. The clips read as mock-ups. Round 3 rebuilds each screen from the product'
 and checks it side by side against a screenshot of the real running app.
 
 **Shared tools.** Two additions in `video/src/lib`. `AppFrame.tsx` lays the UI out at a real
-viewport (1280x800 by default; Pro Archery at 1440x900) and scales it to the 1600x1000 canvas,
+viewport (1280x800 by default; PRO Archery at 1440x900) and scales it to the 1600x1000 canvas,
 so px values from the source are used as written: `p-4` is 16, `text-sm` is 14/20, `rounded-lg`
 is the project's `--radius`. `Icon.tsx` renders each product's icon SVG verbatim (lucide paths,
 Blazz's custom nav marks, VS Code codicons and seti glyphs) instead of look-alike shapes. Redline
@@ -363,7 +363,7 @@ measured for computed styles.
 
 | Exhibit | Product | What was rebuilt, and from where |
 |---|---|---|
-| A | Pro Archery | Real admin app, 1440x900 light theme (the round-2 clips copied a static HTML prototype that the app never renders). Inventory list (`inventory-v2`) and POS at the app's own Tailwind sizes, `globals.css` tokens, lucide 0.358.0, the app's logo and product placeholder. |
+| A | PRO Archery | Real admin app, 1440x900 light theme (the round-2 clips copied a static HTML prototype that the app never renders). Inventory list (`inventory-v2`) and POS at the app's own Tailwind sizes, `globals.css` tokens, lucide 0.358.0, the app's logo and product placeholder. |
 | B | MyArchery | Vite scoring app at 390x844 (working-tree keypad colours), then the deployed myarchery.id live leaderboard table at 1280x800. Copy in Indonesian as the app shows it. |
 | C | CampaignForge | Form, generating view and results: consistency bar and output tabs, emerald `#10b981` on `#0a0a0a` from the shipped app, not the blue v4 prototype. |
 | D | OpenCode | Real VS Code Dark Modern metrics; codicon and seti icon fonts copied from the VS Code bundle; model-picker rows formatted by the extension's own `formatModelName()`, with its hover card. Status bar reads usage as token counts and plan percentages (session, weekly, monthly); no dollar cost. |

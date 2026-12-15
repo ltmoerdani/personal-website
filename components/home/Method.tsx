@@ -22,9 +22,9 @@ const principles = [
     titleEn: 'The right order beats speed',
     titleId: 'Urutan yang benar mengalahkan kecepatan',
     bodyEn:
-      'At Pro Archery I first wanted to start with the online shop for customers. Two months inside the messy stock records showed me it would only put the same mess behind a nicer screen. Each step has to work before the next one begins.',
+      'At PRO Archery I first wanted to start with the online shop for customers. Two months inside the messy stock records showed me it would only put the same mess behind a nicer screen. Each step has to work before the next one begins.',
     bodyId:
-      'Di Pro Archery saya awalnya ingin mulai dari toko online untuk pembeli. Tapi dua bulan berurusan dengan data stok yang berantakan bikin saya sadar: itu cuma menaruh kekacauan yang sama di balik tampilan yang lebih rapi. Tiap tahap harus jalan dulu sebelum tahap berikutnya.',
+      'Di PRO Archery saya awalnya ingin mulai dari toko online untuk pembeli. Tapi dua bulan berurusan dengan data stok yang berantakan bikin saya sadar: itu cuma menaruh kekacauan yang sama di balik tampilan yang lebih rapi. Tiap tahap harus jalan dulu sebelum tahap berikutnya.',
   },
   {
     key: 'cfo',

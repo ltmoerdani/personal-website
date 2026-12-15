@@ -113,7 +113,7 @@ The dc-runtime JS is a React app that:
 ### Step 4: Case Study Files
 
 Three additional `.dc.html` files in `prototype/v3/` contain case study pages:
-- `Case Pro Archery.dc.html` — dark hero, 4-phase roadmap
+- `Case PRO Archery.dc.html` — dark hero, 4-phase roadmap
 - `Case MyArchery.dc.html` — green tint hero, domain authority
 - `Case OpenCode.dc.html` — dark hero, terminal mockup
 
