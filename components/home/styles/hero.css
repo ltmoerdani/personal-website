@@ -83,6 +83,38 @@
   .h-hero__foot { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Laptop screens shorter than 826px cannot hold the hero at the full display
+   size: the top pad and the two-column foot together push the third headline
+   line and both buttons under the fold, so the reader lands with the hero
+   already cropped and has to scroll to find the actions. Below that height
+   the hero compresses to one screen: the pad and the headline follow the
+   viewport height, and the lead sits above the buttons so it stops being
+   squeezed into eight or ten lines. At 826px and taller nothing changes. */
+@media (min-width: 900px) and (max-height: 825px) {
+  .h-hero {
+    padding-top: min(clamp(64px, 10vw, 152px), 16svh);
+    padding-bottom: clamp(var(--s-5), 6svh, var(--s-9));
+  }
+  .h-hero__title { font-size: min(var(--t-display), 10.5svh); }
+  .h-hero__foot {
+    margin-top: var(--s-6);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5);
+  }
+}
+
+/* 1200-1350px wide: the body column leaves the lead only 196-300px, so
+   beside the buttons it runs to ten or twelve lines and the foot grows taller
+   than the hero can give it. That is the same reason the foot stacks below
+   1200px, so it stacks here too, up to the height where two columns fit. */
+@media (min-width: 900px) and (max-width: 1349px) and (max-height: 860px) {
+  .h-hero__foot {
+    margin-top: var(--s-6);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5);
+  }
+}
+
 @media (max-width: 899px) {
   .h-hero { padding-top: var(--s-7); min-height: 0; }
   .h-hero .h-frame > .h-margin { order: 2; }

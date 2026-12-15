@@ -22,7 +22,7 @@ If you came here looking for a tech stack to copy, the stack is deliberately bor
 
 ## What is actually inside
 
-A single homepage written for non-technical readers first, with three case study deep-dives behind it. The evaluation behind the current structure (heuristic scores, a persona walk-through and the questions for testing with real people) is in [`docs/landing-audience-audit.md`](docs/landing-audience-audit.md). Those scores are heuristic, not user test results.
+A single homepage written for non-technical readers first, with four case study deep-dives behind it. The evaluation behind the current structure (heuristic scores, a persona walk-through and the questions for testing with real people) is in [`docs/landing-audience-audit.md`](docs/landing-audience-audit.md). Those scores are heuristic, not user test results.
 
 ```
 Homepage flow (in order, no accident):
@@ -49,17 +49,18 @@ Each section does one thing and gets out of the way.
 
 The offer page, kept separate so the homepage stays short. Four ways in, chosen by the reader's situation ("Which one fits?"): a diagnosis session (the suggested start), founder sessions, a part-time head of product (Fractional CPO), and plan-and-build. Each shows who it is for, what I do, what you get, the format and past work, with WhatsApp and email buttons. No prices or durations are published: scope and price are agreed after the first conversation. Copy lives in `components/home/Offers.tsx`; contact channels in `lib/contact.ts`.
 
-Nav: How I help · Work · Work with me · How I work · Writing · Contact. Section links resolve to the homepage from other pages, and the language switch keeps the current page.
+Nav: How I help · Work · How I work · Writing · Contact, plus a filled "Work with me" button at the right end of the bar. Section links resolve to the homepage from other pages, and the language switch keeps the current page. The bar turns ink while a dark section is under it.
 
 Technology is still on the page as evidence, in small meta lines under each project and case. Readers who want the stack find it; everyone else reads the benefit first.
 
 ### Case studies
 
-Three deep-dive pages, each a separate argument:
+Four deep-dive pages, each a separate argument:
 
 - `/case/myarchery` — Booking platform for Indonesian archery events
 - `/case/opencode` — VS Code extension that routes 30+ AI models into Copilot Chat
 - `/case/pro-archery` — Retail inventory and consumer platform, led as fractional CPO
+- `/case/campaign-forge` — AI campaign generator: one product brief, then ads, sales pages and welcome emails
 
 These are not feature lists. They trace a product from the sentence that was missing to the decision that fixed it.
 
@@ -67,23 +68,24 @@ These are not feature lists. They trace a product from the sentence that was mis
 
 ## Stack
 
-Deliberately small. Four runtime dependencies. No UI framework. No backend.
+Deliberately small. Five runtime dependencies. No UI framework. No database and no auth.
 
 | Layer | Choice | Why |
 |---|---|---|
-| Framework | Next.js 16 (App Router) | Locale-aware routing, static export, `next/font`. |
+| Framework | Next.js 16 (App Router) | Locale-aware routing, pages prerendered at build time, `next/font`. |
 | UI | React 19 | Server components, zero client overhead where possible. |
 | i18n | next-intl 4.13 | URL-driven locale. `/en/...` and `/id/...`. The URL decides the language, not a toggle. |
-| Styling | Vanilla CSS + design tokens | No Tailwind, no CSS-in-JS. One `globals.css`, one set of `:root` variables. |
-| Fonts | Archivo, Instrument Serif, JetBrains Mono | Self-hosted via `next/font`. Editorial display, serif accents, mono for numbers. |
-| Animation | Intersection Observer | Scroll reveal. No Framer Motion. |
-| Backend | None | Static site. No database, no auth, no server actions. |
+| Styling | Vanilla CSS + design tokens | No Tailwind, no CSS-in-JS. Site-wide tokens in `globals.css` (`:root`). The homepage has its own tokens file, `components/home/styles/tokens.css`, scoped to `.home`. |
+| Fonts | Homepage: Newsreader and Atkinson Hyperlegible Next. Other routes: Archivo, Instrument Serif, JetBrains Mono | Self-hosted via `next/font`. The homepage fonts load only on the home route (`components/home/fonts.ts`). |
+| Animation | CSS animation, Intersection Observer, one small canvas | Scroll reveals, the hero's construction-line canvas and the hero 3D scene. No Framer Motion. |
+| 3D | three.js, loaded lazily | The hero scene. It loads when the browser is idle; without WebGL2 the page shows the CSS stage alone. |
+| Backend | One read-only route | `app/api/installs` returns the VS Code Marketplace install count for the OpenCode card (cached for an hour, with a fallback figure). No database, no auth, no server actions. |
 | Language | TypeScript 5 (strict) | |
 
 The entire dependency list:
 
 ```
-next, react, react-dom, next-intl
+next, react, react-dom, next-intl, three
 ```
 
 That is the whole story. Anything else that shows up is a dev dependency or a type definition.
@@ -92,7 +94,7 @@ That is the whole story. Anything else that shows up is a dev dependency or a ty
 
 ## Getting started
 
-Requires Node 18+ and npm.
+Requires Node 20.9+ and npm (the minimum for Next.js 16).
 
 ```bash
 # install
@@ -118,14 +120,20 @@ Without it, sitemap and OG tags fall back to localhost.
 
 ---
 
+## Deployment
+
+Pushing to `main` deploys the site. The GitHub Actions workflow `.github/workflows/deploy.yml` connects to the production server over SSH and runs the server's deploy script. Nothing is deployed from a feature branch: merge into `main` first. The workflow also runs on manual dispatch. The production URL comes from `NEXT_PUBLIC_SITE_URL`, which the server's deploy script must provide; this repository does not record where it is set. Secret values are held only in the repository's secret store.
+
+---
+
 ## How i18n actually works
 
 This part confuses people, so it gets its own section.
 
-The locale lives in the URL. `/en/case/opencode` is English, `/id/case/opencode` is Bahasa Indonesia. There is no runtime language toggle in the navbar. The decision is architectural: URL-driven locale is better for SEO, better for link sharing, and produces a smaller payload because only the matching language ships to the browser.
+The locale lives in the URL. `/en/case/opencode` is English, `/id/case/opencode` is Bahasa Indonesia. The navbar has an EN / ID switch, but it is only a link: it keeps the current page and changes the locale in the URL. The decision is architectural: URL-driven locale is better for SEO, better for link sharing, and produces a smaller payload because only the matching language ships to the browser.
 
 ```
-proxy.ts            →  negotiates locale (Accept-Language + cookie)
+proxy.ts            →  negotiates locale (cookie + Accept-Language)
 app/[locale]/        →  renders the matching language
 components/T.tsx     →  <T en="Work" id="Karya" />  renders only one
 ```
@@ -139,26 +147,32 @@ The `<T>` helper is inline and component-scoped. Framework-level strings (nav la
 ```
 ltmoerdani/
 ├── app/
+│   ├── jual-tanah-bogor/   # standalone landing page, outside i18n
 │   ├── [locale]/           # locale segment (en | id)
 │   │   ├── layout.tsx      # html lang, fonts, NextIntlClientProvider
 │   │   ├── page.tsx        # homepage (plain-language landing page)
+│   │   ├── work-with-me/   # offer page (/work-with-me)
+│   │   ├── writing/        # writing index and posts
 │   │   ├── not-found.tsx   # locale-aware 404
 │   │   └── case/
 │   │       ├── myarchery/
 │   │       ├── opencode/
-│   │       └── pro-archery/
+│   │       ├── pro-archery/
+│   │       └── campaign-forge/
+│   ├── api/installs/       # read-only install count
 │   ├── globals.css         # design tokens + global styles
 │   ├── layout.tsx          # passthrough (real layout in [locale])
 │   ├── robots.ts
 │   └── sitemap.ts
-├── components/             # one file per homepage section
+├── components/
+│   ├── home/               # homepage sections, one file each; hero3d/ holds the hero scene
+│   └── ...                 # shared pieces (T, case study primitives, Reveal)
 ├── i18n/
 │   ├── config.ts           # source of truth: locales, baseUrl
 │   ├── navigation.ts
 │   └── request.ts
 ├── messages/               # en.json, id.json
-├── docs/                   # architecture, worklog, bug fixes
-├── prototype/              # HTML reference designs (v1–v4)
+├── docs/                   # architecture, worklog, bug fixes, design, prototype/ (v1–v3 HTML references)
 ├── proxy.ts               # locale routing
 ├── next.config.js
 └── tsconfig.json           # @/* path alias
@@ -167,30 +181,19 @@ ltmoerdani/
 ### Where things live
 
 - **Copy** lives next to the component that renders it, via `<T>`.
-- **Design tokens** live in `app/globals.css` under `:root`.
+- **Design tokens** live in `app/globals.css` under `:root` (site-wide), and in `components/home/styles/tokens.css` (homepage, scoped to `.home`).
 - **Documentation** lives in `docs/`. Start with `docs/project-context.md`.
-- **Prototypes** live in `prototype/`. They are HTML reference, not production code.
+- **Prototypes** live in `docs/prototype/`. They are HTML reference, not production code.
 
 ---
 
 ## Design tokens
 
-The visual language is intentionally narrow. Three fonts, a small palette, one grain texture.
+The visual language is intentionally narrow: two families on the homepage, a small palette (paper, ink and one blue accent), and one grain layer over the whole page.
 
-```css
-:root {
-  --bg:        /* paper cream */;
-  --ink:       /* near-black */;
-  --accent:    /* single brand accent */;
-  --paper:     /* card surface */;
+The homepage tokens are in `components/home/styles/tokens.css`, scoped to `.home`: `--bg` `#EEF1F4`, `--text` `#0C1722`, `--accent` `#2B45D4` for the pencil marks and the one primary action, `--ink-bg` `#0C1722` for dark sections, and `--accent-on-ink` `#9DB0FF`. The light hero stage overrides `--bg` to `#F8F9FB` (`.h-stage--light`). Site-wide tokens are in `app/globals.css`.
 
-  --font-display:     Archivo;
-  --font-instrument:  Instrument Serif;
-  --font-jetbrains:   JetBrains Mono;
-}
-```
-
-No dark mode toggle. No theme switching. The site picks one mood and commits to it.
+There is no theme switch. Dark sections alternate with paper sections on the same page, and the site keeps one voice across both.
 
 ---
 
@@ -200,7 +203,7 @@ Case studies follow a shared layout built from `CasePrimitives.tsx`. If you are 
 
 1. Create `app/[locale]/case/[slug]/page.tsx`
 2. Compose the page from primitives in `components/CasePrimitives.tsx`
-3. Add an entry card in `components/CaseStudies.tsx`
+3. Add an entry card in `components/home/Work.tsx`
 4. Mirror the content across `en` and `id` using `<T>`
 
 The voice across case studies is consistent: trace the missing sentence first, the product decision second, the outcome last. Not the other way around.

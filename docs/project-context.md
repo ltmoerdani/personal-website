@@ -1,375 +1,311 @@
-# 🌐 ltmoerdani.com — Project Context
+**Status:** 🟢 Active
 
-> **Purpose:** Provide complete context about the ltmoerdani.com project for AI assistants, contributors, and future reference.
+# ltmoerdani.com: Project Context
+
+**Topic:** setup / architecture
+**Created:** 2026-07-05
+**Updated:** 2026-12-15
+**Tags:** #nextjs #react #portfolio #design #i18n
+**Supersedes:** — (the July 2026 version of this file is preserved as section 10)
 
 ---
 
-## 1. Overview
+## Overview
 
-### What is ltmoerdani.com?
+This document describes the current state of ltmoerdani.com for AI assistants, contributors and the owner. It is written so a reader can understand the site without opening other files. Where a detail is in code, the path is given so it can be checked.
 
-**ltmoerdani.com** is the personal portfolio website of **Laksmana (Oci) Tri Moerdani** — Fractional Chief Product Officer (CPO) and co-founder of Reka Cipta Digital. The site serves as a single-page argument-driven portfolio that positions Oci as a senior product leader for Indonesian digital companies.
+Stated facts are checked against the repository on 2026-12-15. Anything planned rather than built is marked as planned.
 
-### Core Concept
+---
 
-> **"This website is not a portfolio — it is an argument."**
+## 1. What the site is
 
-Unlike typical consultant websites that work like brochures (big name, service list, client logos, "Contact Me" button), this site opens with a question that makes the *right* visitor stop and think — and lets the *wrong* visitor leave. It then builds the case gradually: problem → thesis → evidence → conclusion.
+**ltmoerdani.com** is the personal site of Laksmana (Oci) Tri Moerdani, a fractional product leader based in Indonesia. It presents his work to business owners and decision makers who are not technical: founders, owners of small and medium businesses, and people who must approve a software project.
 
-### Target Audience
+The site has four parts:
 
-Founders or CEOs of Indonesian digital companies whose product is running but whose direction has started to blur.
+- **Homepage** (`/en`, `/id`): a single long page. The hero says, in one line, that he helps businesses build the software they need. It then explains the practice, shows selected work, the method, a timeline of proof, and a closing invitation.
+- **Case studies** (`/[locale]/case/...`): long-form write-ups of four projects.
+- **Work with me** (`/[locale]/work-with-me`): the offer page, with a WhatsApp contact.
+- **Writing** (`/[locale]/writing`, `/[locale]/writing/[slug]`): articles, read from `lib/blog.ts`.
 
-### One Job
+The site also shows a live count of installs from an API route (`app/api/installs/route.ts`). It is read-only and cached for an hour, with a fallback figure.
 
-Generate a qualified initial conversation — not clicks, not anonymous form submissions, but someone who already knows exactly why they are contacting Oci.
+The homepage design rationale is in [design/landing-redesign.md](design/landing-redesign.md). [landing-audience-audit.md](landing-audience-audit.md) holds the audience audit (sections 1 to 7) and notes on later iterations (sections 8 and 9).
 
-### Status
+---
+
+## 2. Status
 
 | Aspect | Detail |
 |--------|--------|
 | **Version** | `1.0.0` (`package.json`) |
-| **Status** | In development (i18n architecture in place, content polish ongoing) |
+| **Branch** | `main` is production. Visual work is done on `feat/landing-*` branches and merged with `--no-ff`. |
+| **Production** | `https://ltmoerdani.com`, deployed by GitHub Actions over SSH (see section 7). |
 | **Repository** | Local workspace at `/Users/ltmoerdani/Startup/ltmoerdani` |
-| **Domain** | `ltmoerdani.com` (`NEXT_PUBLIC_SITE_URL` env var) |
 | **Owner** | Laksmana (Oci) Tri Moerdani |
 
 ---
 
-## 2. Tech Stack
+## 3. Tech stack
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                  LTMOERDANI.COM STACK                        │
-├─────────────────────────────────────────────────────────────┤
-│                                                             │
-│  FRAMEWORK         Next.js 16 (App Router)                  │
-│  ├── React 19                                               │
-│  └── Turbopack (default dev bundler)                        │
-│                                                             │
-│  i18n              next-intl 4.13                           │
-│  ├── Locale routing: /en/... and /id/... (prefix required)  │
-│  ├── middleware.ts → locale negotiation + prefix enforce    │
-│  ├── [locale] dynamic segment in app router                 │
-│  ├── Inline <T en id /> helper for component copy           │
-│  └── messages/{en,id}.json for framework-level strings      │
-│                                                             │
-│  LANGUAGE          TypeScript 5 (strict)                    │
-│                                                             │
-│  STYLING           CSS custom properties (design tokens)    │
-│  ├── No CSS framework (vanilla CSS + inline styles)         │
-│  └── globals.css with :root token definitions               │
-│                                                             │
-│  FONTS (next/font)                                          │
-│  ├── Archivo (display + body sans, 400-900)                 │
-│  ├── Instrument Serif (editorial accents, 400 + italic)     │
-│  └── JetBrains Mono (stats, numbers, code refs)             │
-│                                                             │
-│  ANIMATION          Scroll reveal (Intersection Observer)   │
-│  DEPLOY             TBD (likely Vercel)                     │
-│                                                             │
-└─────────────────────────────────────────────────────────────┘
-```
+| Layer | What is used | Where to look |
+|-------|--------------|---------------|
+| Framework | Next.js 16 (App Router), React 19, TypeScript (strict) | `package.json`, `tsconfig.json` |
+| Build | Pages prerendered at build time. Turbopack is the default dev bundler. `next build --webpack` is the verified production build path. | `package.json` scripts |
+| i18n | `next-intl` 4.13. URL-driven locale (`/en/...`, `/id/...`). | `i18n/config.ts`, `i18n/request.ts`, `i18n/navigation.ts`, `messages/en.json`, `messages/id.json` |
+| Request proxy | `proxy.ts` (Next.js 16 replaces `middleware.ts` with this file). It handles locale negotiation and prefix enforcement. | `proxy.ts` |
+| 3D | `three` 0.187 for the hero scene. Loaded lazily. | `components/home/hero3d/` |
+| Styling | Plain CSS with custom properties. No CSS framework. | `app/globals.css`, `components/home/styles/` |
+| Fonts | Homepage: Newsreader (display, quotes) and Atkinson Hyperlegible Next (text and UI). Other pages: Archivo, Instrument Serif, JetBrains Mono. | `components/home/fonts.ts`, `app/layout.tsx` |
 
-### Key Stack Notes
-
-- **i18n via next-intl** — URL-driven locale (`/en/...`, `/id/...`). No runtime toggle; the URL segment decides the language. Better for SEO and payload size.
-- **No backend** — Pure static/portfolio site. No database, no auth, no server actions.
-- **No UI framework** — Vanilla CSS with design tokens.
-- **next/font** — Self-hosted Google Fonts.
-- **Minimal dependencies** — `next`, `react`, `react-dom`, `next-intl`.
+The project has five runtime dependencies: `next`, `react`, `react-dom`, `next-intl` and `three`.
 
 ---
 
-## 3. Architecture & Structure
+## 4. Architecture and structure
 
-### Locale-Aware Routing
-
-```
-ltmoerdani/
-├── app/
-│   ├── [locale]/               # Dynamic locale segment (en | id)
-│   │   ├── layout.tsx          # Locale-aware root layout
-│   │   │                       #   <html lang>, font CSS vars,
-│   │   │                       #   NextIntlClientProvider, metadata
-│   │   ├── page.tsx            # Homepage (single-page portfolio)
-│   │   ├── not-found.tsx       # Locale-aware 404
-│   │   └── case/               # Case study deep-dive pages
-│   │       ├── myarchery/
-│   │       ├── opencode/
-│   │       └── pro-archery/
-│   │
-│   ├── globals.css             # Global styles + design tokens
-│   ├── layout.tsx              # Root passthrough (actual layout in [locale])
-│   ├── robots.ts               # robots.txt
-│   └── sitemap.ts              # Dynamic sitemap
-│
-├── i18n/
-│   ├── config.ts               # SOURCE OF TRUTH: locales, defaultLocale,
-│   │                           #   siteBaseUrl, localeHtmlLang, localeLabels
-│   ├── navigation.ts           # Locale-aware navigation helpers
-│   └── request.ts              # Server-side message loader (next-intl)
-│
-├── messages/                   # Framework-level i18n strings
-│   ├── en.json
-│   └── id.json
-│
-├── middleware.ts               # next-intl middleware:
-│                               #   locale negotiation + prefix enforcement
-│                               #   (Accept-Language + NEXT_LOCALE cookie)
-│
-├── components/
-│   ├── Nav.tsx
-│   ├── Hero.tsx
-│   ├── StatsMarquee.tsx
-│   ├── Positioning.tsx
-│   ├── CaseStudies.tsx
-│   ├── Approach.tsx
-│   ├── Timeline.tsx
-│   ├── Rating.tsx
-│   ├── Testimonials.tsx
-│   ├── Credentials.tsx
-│   ├── Contact.tsx
-│   ├── Reveal.tsx              # Scroll reveal wrapper
-│   ├── T.tsx                   # Inline i18n: <T en="..." id="..." />
-│   ├── CaseNav.tsx
-│   ├── CaseFooter.tsx
-│   └── CasePrimitives.tsx
-│
-├── prototype/                  # Design prototypes (HTML reference)
-│   ├── v1/                     # Initial concept + OCI concept doc
-│   ├── v2/                     # Portfolio variants (light/dark)
-│   ├── v3/                     # Case study pages
-│   └── v4/                     # Latest bundled prototype (current)
-│
-├── public/                     # Static assets
-├── docs/                       # This documentation
-│
-├── package.json                # Deps: next, react, react-dom, next-intl
-├── tsconfig.json               # TS strict config (@/* path alias)
-├── next.config.js              # withNextIntl plugin wrapper
-└── middleware.ts               # Locale routing middleware
-```
-
-### i18n Data Flow
+### Routing
 
 ```
-Visitor hits "/"
-       │
-       ▼
-┌─────────────────────┐
-│  middleware.ts      │  next-intl createMiddleware
-│  (locale negotiate) │  Accept-Language + NEXT_LOCALE cookie
-└────────┬────────────┘
-         │  redirect to /en/... or /id/...
-         ▼
-┌─────────────────────┐
-│  app/[locale]/      │  setRequestLocale() for static rendering
-│  layout.tsx         │  NextIntlClientProvider wraps children
-└────────┬────────────┘
-         │
-         ▼
-┌─────────────────────┐
-│  Components         │  <T en="Work" id="Karya" />
-│  (T.tsx helper)     │  Renders only matching language → smaller payload
-└─────────────────────┘
+app/
+├── layout.tsx                    Root layout (Archivo, Instrument Serif, JetBrains Mono)
+├── globals.css                   Global styles and tokens
+├── [locale]/
+│   ├── layout.tsx                <html lang>, metadata, NextIntlClientProvider
+│   ├── page.tsx                  Homepage (see section 5)
+│   ├── not-found.tsx             Locale-aware 404
+│   ├── case/
+│   │   ├── campaign-forge/
+│   │   ├── myarchery/
+│   │   ├── opencode/
+│   │   └── pro-archery/
+│   ├── work-with-me/page.tsx
+│   └── writing/
+│       ├── page.tsx
+│       └── [slug]/
+├── api/installs/route.ts         Install count (read-only, cached)
+├── jual-tanah-bogor/             Standalone landing page, outside i18n
+├── icon.png                      Favicon
+├── robots.ts, sitemap.ts         Crawl and sitemap
+proxy.ts                          Locale negotiation and prefix enforcement
 ```
 
-### Homepage Section Flow
-
-`app/[locale]/page.tsx` renders sections in this order:
+### Components
 
 ```
-Nav → Hero → StatsMarquee → Positioning → CaseStudies → Approach
-     → Timeline → Rating → Testimonials → Credentials → Contact
+components/
+├── home/                         Homepage sections and shared pieces
+│   ├── Atmos.tsx                 Background layers (aurora, paper, grid, lamp, canvas and more)
+│   ├── Lamp.tsx                  Pointer light
+│   ├── DraftCanvas.tsx           2D canvas: construction lines, crosshair and coordinate labels
+│   ├── Hero.tsx, Hero3D.tsx      Hero text, and the lazy-loaded 3D scene
+│   ├── HomeNav.tsx               Navigation, including the Work with me button
+│   ├── Ledger.tsx, Help.tsx, Practice.tsx, Work.tsx, Method.tsx,
+│   │   Journey.tsx, Proof.tsx, Record.tsx, Closing.tsx, Offers.tsx,
+│   │   Exhibit.tsx, Redline.tsx
+│   ├── fonts.ts                  Homepage fonts
+│   ├── useInView.tsx             Viewport hook
+│   ├── hero3d/                   scene.ts, screens.ts, tier.ts
+│   └── styles/                   One CSS file per section, plus tokens.css
+├── T.tsx                         Inline bilingual copy: <T en="..." id="..." />
+├── Reveal.tsx                    Scroll reveal
+├── LangToggle.tsx, HtmlLang.tsx  Language switching and <html lang>
+└── Case*.tsx                     Case study navigation and primitives
 ```
 
-1. **Hero** — Opening question that filters the audience
-2. **StatsMarquee** — Social proof at a glance
-3. **Positioning** — The thesis
-4. **CaseStudies** — Evidence (links to deep-dive pages)
-5. **Approach** — How Oci works with clients
-6. **Timeline** — 20-year career credibility
-7. **Rating** — Quantified proof
-8. **Testimonials** — Voice-of-customer evidence
-9. **Credentials** — Formal credentials + bio
-10. **Contact** — The ask: start a conversation
+### Other folders
 
-### Case Study Pages
+| Folder | Content |
+|--------|---------|
+| `i18n/` | Locale config (source of truth for locales), navigation helpers, message loader |
+| `messages/` | Framework-level strings in `en.json` and `id.json` |
+| `lib/` | `blog.ts` (writing), `contact.ts` (WhatsApp), `useInstallCount.ts` |
+| `public/logos/` | Logos for the record and timeline sections |
+| `video/` | Remotion project for video exhibits, with its own `package.json` and briefs |
+| `docs/` | Documentation (see [documentation-standards.md](documentation-standards.md)) |
+| `docs/prototype/v1`–`v3` | Earlier HTML prototypes, kept as design reference |
 
-Each case study (`/[locale]/case/[slug]`) is a long-form deep dive:
-- **MyArchery** — Founder & builder, side project → market standard
-- **OpenCode** — (details in page)
-- **Pro Archery** — (details in page)
+### Homepage section order
+
+`app/[locale]/page.tsx` renders the sections in this order. The order is part of the argument.
+
+1. Nav
+2. Hero (headline, 3D scene)
+3. Ledger
+4. Help
+5. Work
+6. Practice
+7. Method
+8. Journey
+9. Proof
+10. Record
+11. Closing
+
+The hero and Ledger share a stage with `<Atmos aurora paper grid lamp canvas />` behind them; other sections mount their own `<Atmos>` layers. `<Lamp />` is mounted on the homepage and the offer page.
+
+### i18n data flow
+
+```
+Visitor opens "/"
+   │
+   ▼
+proxy.ts          Accept-Language and NEXT_LOCALE cookie → redirect to /en or /id
+   │
+   ▼
+app/[locale]/    setRequestLocale() for static rendering; NextIntlClientProvider
+   │
+   ▼
+Components        <T en="Work" id="Karya" /> renders only the active language
+```
 
 ---
 
-## 4. Design System
+## 5. Design system
 
-### Color Tokens
+The homepage uses the "Redline" design language. The full rationale, the iteration history and the rules are in [design/landing-redesign.md](design/landing-redesign.md). This section is a pointer, not a copy.
 
-Defined in `globals.css` `:root`:
+| Item | Where |
+|------|-------|
+| Homepage tokens (`--bg`, ink, accent, motion) | `components/home/styles/tokens.css`, scoped to `.home` |
+| Light hero stage | `.h-stage--light` in `components/home/styles/tokens.css` (`--bg` #F8F9FB) |
+| Global tokens for other pages | `app/globals.css` |
+| Atmosphere (aurora, paper, grid) | `components/home/styles/atmos.css` |
 
-```css
-:root {
-  --bg:           /* warm near-white background */
-  --ink:          /* warm black text */
-  --ink-light:    /* warm mid-gray secondary text */
-  --accent:       /* deep muted green — forest accent */
-  --accent-bg:    /* very light green surface */
-  --white:        /* pure white */
-}
-```
+Principles in use:
 
-**Reasoning:** Deep muted green — deliberate choice for an Indonesian digital consultant. Almost all competitors use blue or gray. Green feels authoritative, measured, not aggressive.
-
-### Typography
-
-| Role | Font | CSS Variable | Usage |
-|------|------|-------------|-------|
-| Display + Body | Archivo (400-900) | `--font-archivo` | Headlines, body, UI |
-| Editorial | Instrument Serif (400 + italic) | `--font-instrument` | Pull quotes, accents |
-| Mono | JetBrains Mono (400/500/700) | `--font-jetbrains` | Stats, numbers, code |
-
-Loaded via `next/font/google` in `app/[locale]/layout.tsx`.
-
-### Design Principles
-
-1. **Argument-driven** — Every section earns its place
-2. **Warm, not corporate** — Paper-like background
-3. **Editorial typography** — Serif accents for authority
-4. **Minimal motion** — Scroll reveal only
-5. **Mobile-first** — Responsive `clamp()` sizing
+1. **Plain language first.** The reader is a business decision maker, not an engineer. Copy avoids jargon.
+2. **Argument, then evidence.** Each section earns its place by answering the one before.
+3. **Motion has a reason.** The hero scene shows paperwork becoming one working system. Reduced motion shows a still frame.
+4. **Works without WebGL.** If the 3D scene cannot run, the CSS stage stands alone.
 
 ---
 
-## 5. Key Features
+## 6. Features
 
-### 5.1 Internationalization (next-intl)
+### 6.1 Internationalization
 
-Fully bilingual (English / Bahasa Indonesia) with URL-driven locale routing:
+- Locales: `en` (default) and `id`, set in `i18n/config.ts`.
+- URL pattern: `/en/...` and `/id/...`. The prefix is always present.
+- Copy lives mostly inline with `<T en="..." id="..." />`. Framework strings live in `messages/`.
+- `hreflang` alternates are generated in metadata.
 
-- **Locales:** `en` (default), `id` — `i18n/config.ts`
-- **URL pattern:** `/en/...` and `/id/...` (prefix always required)
-- **Negotiation:** `middleware.ts` uses `Accept-Language` + `NEXT_LOCALE` cookie
-- **Inline helper:** `<T en="Work" id="Karya" />` — most copy inline in components
-- **Message bundles:** `messages/{en,id}.json` for framework-level strings
-- **SEO:** hreflang alternates in `generateMetadata`
+To add a locale: add it to `locales` in `i18n/config.ts`, create `messages/{code}.json`, and add it to `localeHtmlLang` and `localeLabels`.
 
-**To add a new locale:**
-1. Add code to `locales` in `i18n/config.ts`
-2. Create `messages/{code}.json`
-3. Add to `localeHtmlLang` and `localeLabels`
+### 6.2 Hero 3D scene
 
-### 5.2 Scroll Reveal
+- Built with `three` in `components/home/hero3d/scene.ts`. It is a story: a shop, stock, a phone chat, a laptop shop, dashboard bars, gears and a printer send orders to a blue app-icon core. The core is an app icon with a white tick and a title bar; it hops when an order reaches it.
+- `Hero3D.tsx` loads the scene during browser idle time. It renders only while the hero is on screen and the tab is visible.
+- `tier.ts` picks a quality tier from the GPU and WebGL2 support. The URL parameter `?tier=none`, `low`, `mid` or `high` overrides it for testing.
+- Reduced motion shows a still frame.
 
-- `<Reveal>` wrapper uses Intersection Observer
-- Respects `prefers-reduced-motion`
+### 6.3 Install count
 
-### 5.3 Case Study System
+`app/api/installs/route.ts` is a read-only route. It is cached for an hour and falls back to a fixed figure if the source fails.
 
-- Shared primitives (`CaseStat`, `CaseSection`, `CaseQuote`, `CaseScreenshot`)
-- Consistent `CaseNav` + `CaseFooter`
-- Route: `/[locale]/case/[slug]`
+### 6.4 Case studies
 
-### 5.4 Performance & SEO
+Four case studies: MyArchery, OpenCode, Pro Archery and CampaignForge. Each is a route under `app/[locale]/case/`. Shared pieces are in `components/CasePrimitives.tsx`, `CaseNav.tsx` and `CaseFooter.tsx`.
 
-- `next/font` self-hosting
-- Static generation with `setRequestLocale()`
-- Only active locale content sent to browser
-- `sitemap.ts`, `robots.ts`, hreflang, OG metadata
+### 6.5 Metadata and search
+
+`app/sitemap.ts`, `app/robots.ts`, `hreflang` and Open Graph metadata. A favicon exists at `app/icon.png`.
 
 ---
 
-## 6. Conventions
-
-### Architecture Rules
-
-1. **`app/[locale]/`** — All pages live under `[locale]` segment
-2. **`app/[locale]/layout.tsx`** — Real root layout (fonts, `<html>`, provider, metadata)
-3. **`i18n/config.ts`** — Single source of truth for locale config
-4. **`<T>` for bilingual copy** — Inline `en`/`id` props
-5. **Inline styles for layout** — CSS custom properties for theming
-
-### Import Aliases
-
-```typescript
-import { Nav } from '@/components/Nav';
-import { T } from '@/components/T';
-import { locales, defaultLocale } from '@/i18n/config';
-```
-
-### Naming Conventions
-
-| Type | Convention | Example |
-|------|-----------|---------|
-| Component | PascalCase | `StatsMarquee.tsx` |
-| Page | lowercase | `page.tsx` |
-| CSS variable | kebab-case | `--accent-bg` |
-| Locale folder | bracket | `[locale]/` |
-
-### Git Conventions
-
-- Conventional Commits: `feat:`, `fix:`, `design:`, `i18n:`, `docs:`, `chore:`
-
----
-
-## 7. Environment
+## 7. Environment and deployment
 
 ### Prerequisites
 
-- **Node.js** 20+
-- **npm**
+- Node.js 20.9 or later (Next.js 16 requirement)
+- npm
 
 ### Commands
 
 ```bash
 npm install
-npm run dev      # localhost:3000
-npm run build    # Production build
-npm run start    # Start production
+npm run dev      # local development (Turbopack)
+npm run build    # production build
+npm run start    # serve the production build
 ```
 
-### Environment Variables
+For a production-equivalent build in an isolated copy, `next build --webpack` was used on 2026-12-15 because Turbopack refuses a `node_modules` that is a symlink.
+
+### Environment variables
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `NEXT_PUBLIC_SITE_URL` | Production URL (SEO, sitemap, OG) | `http://localhost:3000` |
+| `NEXT_PUBLIC_SITE_URL` | Public site URL for SEO, sitemap and Open Graph | `http://localhost:3000` |
 
-Production:
-```bash
-NEXT_PUBLIC_SITE_URL=https://ltmoerdani.com
-```
+Production builds need `NEXT_PUBLIC_SITE_URL` set to the public domain. The deploy script on the server must provide it. This document does not record where it is set.
+
+### Deployment
+
+Production is deployed by `.github/workflows/deploy.yml`:
+
+1. A push to `main` (or a manual run of the workflow) starts the job "Deploy to Production".
+2. The job connects to the server over SSH with the `appleboy/ssh-action` action, using repository secrets.
+3. On the server it runs the deploy script. Its path is in the workflow file.
+
+The site is not hosted on Vercel. Hosting and the deploy script's contents are on the server and are not described here. Secret values are held only in GitHub repository secrets.
 
 ---
 
-## 8. Known Issues
+## 8. Known issues
 
-- **Turbopack cache corruption:** If `Internal Server Error` appears with SST file errors, delete `.next/` and restart.
-- **`middleware.ts` deprecation warning:** Next.js 16 may warn about middleware vs proxy convention. Still functional.
-- **No favicon yet** — `GET /favicon.ico 404`.
+- **Turbopack and symlinked `node_modules`:** Turbopack fails in a copied build directory when `node_modules` is a symlink. Use `next build --webpack` there.
+- **Turbopack cache corruption:** if the dev server shows "Internal Server Error" with SST file errors, delete `.next/` and restart.
+- **DraftCanvas comment:** the comment in `components/home/DraftCanvas.tsx` says reduced motion shows "one still drawing". The code draws seven static strokes. The code is the reference until the comment is fixed.
+- **Hero height fix not live:** the rules that keep the hero on one screen on short laptop displays (`components/home/styles/hero.css`) are in the working tree, not committed or deployed, as of 2026-12-15.
+- **Real devices not yet checked:** the hero was checked at 768 px and 390 px in iframes and in a 490 px window, not on a physical tablet or phone.
+- **Reduced motion:** the still frame has not been checked in a real browser.
+- **Case study pages** still use the July typography (Archivo, Instrument Serif, JetBrains Mono). This is intentional until an owner decision on the rest of the site.
 
 ---
 
 ## 9. Roadmap
 
-### ✅ Done
-- [x] Next.js 16 + React 19 + TypeScript setup
-- [x] next-intl i18n with `[locale]` routing (en/id)
-- [x] Design tokens + fonts
-- [x] Homepage 11 sections
-- [x] Case study routing + primitives
-- [x] `<T>` i18n helper + `<Reveal>` scroll
-- [x] SEO scaffolding (sitemap, robots, hreflang)
+### Done
 
-### 🟡 Next
-- [ ] Final copy polish (EN/ID)
-- [ ] Real case study data + screenshots
-- [ ] Favicon + OG image
-- [ ] Mobile QA
-- [ ] Deploy to ltmoerdani.com
-- [ ] Contact form + analytics
+- [x] Next.js 16, React 19, TypeScript strict
+- [x] next-intl with `[locale]` routing (en, id)
+- [x] Homepage redesign ("Redline") with light hero stage, atmosphere and pointer layer
+- [x] Hero 3D scene: from paperwork to one working system
+- [x] Case studies: MyArchery, OpenCode, Pro Archery, CampaignForge
+- [x] Work with me page with WhatsApp contact
+- [x] Writing section
+- [x] Install count API route
+- [x] Deploy to production via GitHub Actions and SSH (`main` → `ltmoerdani.com`), HTTP 200 on `/en` and `/id` on 2026-12-15
+- [x] Favicon (`app/icon.png`)
+
+### Next
+
+- [ ] Owner review of the live homepage (desktop, tablet, phone, both languages, reduced motion)
+- [ ] Re-run the 5-second test from [landing-audience-audit.md](landing-audience-audit.md) after the visual changes
+- [ ] Real case study data and screenshots (CONTENT-02 in [worklog.md](worklog.md))
+- [ ] OG image and SEO polish (SEO-01, SEO-02 in [worklog.md](worklog.md))
+- [ ] Decide whether the July typography on case pages changes to the homepage fonts
 
 ---
 
-*This document reflects the current state of ltmoerdani.com. Update when significant changes occur.*
+## 10. History: July 2026 baseline
+
+This section keeps the July 2026 description of the project, which was accurate then. It is historical. Do not use it as current guidance.
+
+| Topic | July 2026 (historical) |
+|-------|------------------------|
+| Audience | "Founders or CEOs of Indonesian digital companies whose product is running but whose direction has started to blur." |
+| Concept | "This website is not a portfolio — it is an argument." A question-led single page: problem, thesis, evidence, conclusion. |
+| Homepage flow | Nav → Hero → StatsMarquee → Positioning → CaseStudies → Approach → Timeline → Rating → Testimonials → Credentials → Contact |
+| Fonts | Archivo (display and body), Instrument Serif (editorial), JetBrains Mono (numbers) |
+| Colour | Deep muted green accent (forest), warm paper background |
+| Routing | `middleware.ts` for locale negotiation |
+| Deploy | "TBD (likely Vercel)". Not the case: deployment uses GitHub Actions and SSH. |
+| Known issues | Favicon 404 (since fixed); `middleware.ts` deprecation warning (since replaced by `proxy.ts`) |
+| Structure | `components/Hero.tsx`, `StatsMarquee.tsx`, `CaseStudies.tsx`, `Timeline.tsx` and others, all replaced by `components/home/` |
+
+The full July text is in the git history of this file, before 2026-12-15.
+
+---
+
+*This document reflects the state of ltmoerdani.com on 2026-12-15. Update it when a significant change lands.*

@@ -1,10 +1,12 @@
-**Status:** ✅ Solved
+**Status:** ⚠️ Deprecated
 
 # Hero Text Size & Line Count Fix
 
+> ⚠️ **Deprecated on 2026-12-15.** Superseded by [landing-redesign.md](landing-redesign.md). The hero described here was replaced by the Redline hero, and the components named below (`components/Hero.tsx`, `Positioning.tsx`, `Approach.tsx`, `CaseStudies.tsx`, `Contact.tsx` and others) no longer exist at that path; their homepage successors live in `components/home/`. Kept as history: the copy decisions and the em-dash cleanup are still a reference when checking current copy.
+
 **Topic:** design / ui / copywriting
 **Created:** 2026-07-05
-**Updated:** 2026-07-05
+**Updated:** 2026-12-15
 **Tags:** #hero #ui #design #typography #copywriting #em-dash
 **Supersedes:** —
 

@@ -1,4 +1,12 @@
+**Status:** 🟢 Active
+
 # Release Guide
+
+**Topic:** setup
+**Created:** 2026-07-05
+**Updated:** 2026-12-15
+**Tags:** #deploy #release
+**Supersedes:** —
 
 Workflow for shipping public releases of **ltmoerdani.com**.
 
@@ -10,7 +18,7 @@ For a personal portfolio, releases are lightweight. No dual-track (internal chan
 
 | Document | Audience | Tone |
 |----------|----------|------|
-| `CHANGELOG.md` or `docs/worklog.md` | Owner, AI, contributors | Technical, concise |
+| `docs/worklog.md` (there is no `CHANGELOG.md` yet) | Owner, AI, contributors | Technical, concise |
 | Git tags | Public (if open repo) | Neutral |
 
 ---
@@ -36,6 +44,18 @@ v2.0.0  — Full redesign
 
 ---
 
+## How a Deploy Happens
+
+Production is not hosted on Vercel. A push to `main` runs `.github/workflows/deploy.yml` ("Deploy to Production"), which connects to the server over SSH and runs the server's deploy script. The workflow can also be started by hand (`workflow_dispatch`) from the Actions tab.
+
+Consequences for releases:
+
+- Merging to `main` is the deploy. Nothing else needs to be triggered for a routine release.
+- Check the run in the Actions tab. A green run means the script finished, not that the page is right. Confirm the page afterwards (see the smoke test below).
+- The deploy script, server address and secret values are not recorded in this repository. They are managed on the server and in the repository's secret store.
+
+---
+
 ## Workflow
 
 ### A. Routine Patch
@@ -43,8 +63,9 @@ v2.0.0  — Full redesign
 1. Code + test
 2. Add changelog entry (if maintained)
 3. Commit: `docs: changelog x.y.z`
-4. Deploy
-5. Done
+4. Merge to `main` (this starts the deploy, see "How a Deploy Happens")
+5. Check the Actions run, then the smoke test: `/en` and `/id` return 200 and show the change
+6. Done
 
 ### B. Minor Release
 
@@ -55,7 +76,7 @@ v2.0.0  — Full redesign
    git tag -a vX.Y.Z -m "Release vX.Y.Z — [Name]"
    git push origin main --tags
    ```
-4. Deploy
+4. Deploy (merging to `main` starts it)
 5. Optional: share on social
 
 ### C. Major Release
@@ -88,15 +109,15 @@ v2.0.0  — Full redesign
 - [ ] `package.json` version matches
 - [ ] `npm run build` succeeds
 - [ ] Both `/en` and `/id` render correctly
-- [ ] Fonts loading (Archivo, Instrument Serif, JetBrains Mono)
+- [ ] Fonts loading (homepage: Newsreader, Atkinson Hyperlegible Next; case pages: Archivo, Instrument Serif, JetBrains Mono)
 - [ ] No console errors
 - [ ] `NEXT_PUBLIC_SITE_URL` set for production
 - [ ] SEO: metadata, hreflang, OG, sitemap
 
 ### Deployment
-- [ ] Domain `ltmoerdani.com` configured
-- [ ] HTTPS working
-- [ ] Deploy successful
+- [ ] Domain `ltmoerdani.com` resolves and serves over HTTPS
+- [ ] Deploy workflow run is green
+- [ ] `/en` and `/id` return HTTP 200 after the deploy
 
 ---
 
@@ -107,4 +128,4 @@ v2.0.0  — Full redesign
 
 ---
 
-*Updated: 2026-07-05 • Project: ltmoerdani.com*
+*Updated: 2026-12-15 • Project: ltmoerdani.com*
