@@ -117,17 +117,27 @@
   pointer-events: none;
   opacity: 0;
   transition: opacity 1200ms var(--ease-out);
+  /* the scene fits itself into the band between the headline and the buttons
+     (see freeBand in hero3d/scene.ts); the mask only has to clear the text
+     column on the left and fade the grid out under the buttons */
   -webkit-mask-image:
     linear-gradient(90deg, transparent 22%, #000 50%),
-    linear-gradient(#000 78%, transparent 100%);
+    linear-gradient(#000 86%, transparent 95%);
   -webkit-mask-composite: source-in;
   mask-image:
     linear-gradient(90deg, transparent 22%, #000 50%),
-    linear-gradient(#000 78%, transparent 100%);
+    linear-gradient(#000 86%, transparent 95%);
   mask-composite: intersect;
 }
 .h-hero__gl.is-on { opacity: 1; }
 .h-hero__gl canvas { display: block; width: 100%; height: 100%; }
+/* 900-1199px: the lead fills the column, so there is no free band beside it.
+   The system steps back into a quiet backdrop behind the text, and the lead
+   gets the same paper halo as the headline so it stays easy to read. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .h-hero__gl.is-on { opacity: 0.45; }
+  .h-stage.has-3d .h-hero__lead { text-shadow: 0 0 2px rgba(248, 249, 251, 0.9), 0 0 18px rgba(248, 249, 251, 0.95); }
+}
 /* with the scene on, the pencil layer (construction lines, the crosshair and
    its grid numbers) steps back a little but stays legible on the paper, and
    the flat grid fades out where the scene draws its own, so two grids never

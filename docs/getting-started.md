@@ -76,7 +76,7 @@ ltmoerdani/
 │   └── sitemap.ts
 ├── components/
 │   ├── home/                      # Homepage sections, one file each
-│   │   ├── hero3d/                # Hero 3D scene (scene.ts, screens.ts, tier.ts)
+│   │   ├── hero3d/                # Hero 3D scene (scene.ts, stage.ts, kit.ts, modules/, wires.ts, …)
 │   │   └── styles/                # One CSS file per section, tokens.css for the homepage
 │   ├── T.tsx                      # Inline bilingual copy
 │   ├── Reveal.tsx                 # Scroll reveal wrapper

@@ -106,7 +106,7 @@ components/
 │   │   Exhibit.tsx, Redline.tsx
 │   ├── fonts.ts                  Homepage fonts
 │   ├── useInView.tsx             Viewport hook
-│   ├── hero3d/                   scene.ts, screens.ts, tier.ts
+│   ├── hero3d/                   scene.ts, stage.ts, kit.ts, modules/, merge.ts, wires.ts, base.ts, assemble.ts, screens.ts, tier.ts
 │   └── styles/                   One CSS file per section, plus tokens.css
 ├── T.tsx                         Inline bilingual copy: <T en="..." id="..." />
 ├── Reveal.tsx                    Scroll reveal
@@ -195,6 +195,7 @@ To add a locale: add it to `locales` in `i18n/config.ts`, create `messages/{code
 ### 6.2 Hero 3D scene
 
 - Built with `three` in `components/home/hero3d/scene.ts`. It is a story: a shop, stock, a phone chat, a laptop shop, dashboard bars, gears and a printer send orders to a blue app-icon core. The core is an app icon with a white tick and a title bar; it hops when an order reaches it.
+- Each module is its own file in `hero3d/modules/`; `stage.ts` holds the lighting, soft VSM shadows, ambient occlusion (high tier), tone mapping and canvas output; `kit.ts` the shared materials and geometry; `wires.ts` the connection ribbons and pulses. Once a module is built, `merge.ts` merges its still meshes per material.
 - `Hero3D.tsx` loads the scene during browser idle time. It renders only while the hero is on screen and the tab is visible.
 - `tier.ts` picks a quality tier from the GPU and WebGL2 support. The URL parameter `?tier=none`, `low`, `mid` or `high` overrides it for testing.
 - Reduced motion shows a still frame.

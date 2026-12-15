@@ -11,7 +11,8 @@ import * as THREE from 'three';
 
 export type ScreenKind = 'shop' | 'chat' | 'paper' | 'note' | 'blank';
 
-const C = {
+/** The UI palette every screen drawing shares. */
+export const C = {
   white: '#FFFFFF',
   screen: '#EEF2FF',
   paleBlue: '#D6DDFB',
@@ -24,7 +25,7 @@ const C = {
 
 const cache = new Map<string, THREE.CanvasTexture>();
 
-function roundRect(
+export function roundRect(
   ctx: CanvasRenderingContext2D,
   x: number,
   y: number,
@@ -46,7 +47,7 @@ function roundRect(
   ctx.closePath();
 }
 
-function fillRound(
+export function fillRound(
   ctx: CanvasRenderingContext2D,
   x: number,
   y: number,
@@ -216,6 +217,37 @@ export function makeScreen(kind: ScreenKind, w = 256, h = 160): THREE.CanvasText
   if (!ctx) throw new Error('makeScreen: 2D canvas context unavailable');
 
   DRAWERS[kind](ctx, w, h);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+  texture.needsUpdate = true;
+
+  cache.set(key, texture);
+  return texture;
+}
+
+/**
+ * A screen of your own: draw it once into a canvas and use it as a texture.
+ * `key` must be unique per drawing (it is the cache key, like 'dash:512x320').
+ * Draw big flat shapes only: the parent object is 60-150 CSS px wide on screen.
+ */
+export function makeCanvasTexture(
+  key: string,
+  w: number,
+  h: number,
+  draw: (ctx: CanvasRenderingContext2D, w: number, h: number) => void,
+): THREE.CanvasTexture {
+  const cached = cache.get(key);
+  if (cached) return cached;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('makeCanvasTexture: 2D canvas context unavailable');
+
+  draw(ctx, w, h);
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
