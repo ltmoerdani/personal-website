@@ -56,10 +56,10 @@ export default async function HomePage({
       </a>
       <HomeNav />
       <main id="main">
-        {/* Hero and figures share one lit stage, so the light runs on
-            unbroken behind both and only breaks at the paper below. */}
-        <div className="h-stage on-ink has-atmos">
-          <Atmos aurora vignette grid lamp canvas />
+        {/* Hero and figures share one daylight stage on the page's paper:
+            pale light drifts behind both; the desk scene has its own column. */}
+        <div className="h-stage h-stage--light has-atmos">
+          <Atmos aurora paper />
           <Hero />
           <Ledger />
         </div>

@@ -47,7 +47,7 @@ No eyebrows, middot pill rows, thick left borders, decorative 01/02/03, emoji ic
 |---|---|---|---|
 | Nav | — | wayfinding, language, contact | current section marked with `aria-current`; a filled "Work with me" button at the right end of the bar (to `/work-with-me`); the bar turns ink while a dark section sits under it |
 | Hero | `top` | thesis + who | load choreography: pencil strikes "engineering", writes "clarity"; three hand-set lines |
-| Ledger | — | the numbers, as a ledger row | figures count up once in view; sits on the dark hero stage with ink rules and labels |
+| Ledger | — | the numbers, as a ledger row | figures count up once in view; sits on the light hero stage (paper, page ink, ink rules and labels) |
 | Practice | `practice` | three ways to work with Oci | typographic list, varied scale (not 3 cards) |
 | Work | `work` | proof of work | Pro Archery phases fill along a rail as you scroll; index as a two-column ledger |
 | Method | `approach` | how decisions get made | second pencil edit |
@@ -67,9 +67,9 @@ No eyebrows, middot pill rows, thick left borders, decorative 01/02/03, emoji ic
 - **Grid:** 32px minor and 160px major lines, faded at the edges. Anchored to each section's top-left, so the hero canvas snaps to the same lines.
 - **Lamp:** the same grid, brighter, shown only in a 200px circle around the pointer, with a soft 520px glow. `Lamp.tsx` (mounted once in `page.tsx`) is the only pointer listener; it writes `--lx`, `--ly`, `--lo` on each visible lamp layer, at most once per frame.
 - **Aurora:** three radial-gradient lights on 34s, 41s and 47s alternating loops. Dark sections use blue and violet; `paper` sections use pale tints.
-- **Canvas** (hero only, `DraftCanvas.tsx`): construction lines draw in, hold and fade. Horizontal and vertical runs and diagonals snap to the 32px grid, arcs carry compass points, and runs carry a mono length label. Some spawn near the pointer, and a fine pointer gets a crosshair with its grid coordinates. At most 9 strokes; 30fps; DPR capped at 1.5; paused when the hero is off screen or the tab is hidden.
+- **Canvas** (hero only, `DraftCanvas.tsx`): construction lines draw in, hold and fade, in `--accent` on the light stage (`.on-ink` keeps `--accent-on-ink`). Horizontal and vertical runs and diagonals snap to the 32px grid, arcs carry compass points, and runs carry a mono length label. Some spawn near the pointer, and a fine pointer gets a crosshair with its grid coordinates. At most 9 strokes; 30fps; DPR capped at 1.5; paused when the hero is off screen or the tab is hidden.
 - **Ruler:** a 14px tick ruler along a section's top edge. Its scaleX follows scroll (CSS `view()` timeline, entry 0% to 80%); without view-timeline support it shows finished.
-- **Spill:** a 420px soft light from the dark section above, on the paper below the stage.
+- **Spill:** a 420px soft light from the section above, on the paper below it.
 - **Vignette:** darkens the edges of dark sections so text areas stay calm.
 - **Stage sink:** the hero's aurora and canvas drift 22vh slower than the page as it leaves (scroll-driven CSS, no JS).
 - **Grain:** one fixed SVG noise layer (`.h-grain`, 5%, static, `pointer-events: none`) in `page.tsx`.
@@ -80,7 +80,7 @@ No eyebrows, middot pill rows, thick left borders, decorative 01/02/03, emoji ic
 
 | Section | Surface | Layers | Notes |
 |---|---|---|---|
-| Stage (hero and ledger) | ink | aurora, vignette, grid, lamp, canvas | one dark block, so the light runs unbroken behind the hero and figures; the Ledger has no layer of its own |
+| Stage (hero and ledger) | paper (`h-stage--light`, `--bg`, page ink) | aurora (`paper`), grid, lamp, canvas | one light block, so the grid and pale aurora run unbroken behind the hero and figures; no vignette; the Ledger has no layer of its own |
 | Help | paper | spill, grid, lamp, ruler | spill from the stage above |
 | Work head | paper | spill, grid, lamp, ruler | |
 | Work feature | ink | aurora, vignette, grid, lamp | the feature card |
@@ -107,9 +107,63 @@ Ink nav: while a `.on-ink` section sits under the bar, the nav switches to ink (
 | `vignette` | edge darkening for dark sections |
 | `canvas` | hero construction-line canvas (`DraftCanvas`) |
 
+## Hero 3D scene (15 Dec 2026)
+
+**Status.** The scene was rewritten the same day. The first version was a dark glass tower on the navy stage: 12 PBR glass plates with blueprint outlines, helical connectors, bloom and a studio HDRI. The owner rejected it as too dark, heavy and passive, "like a dark blue sheet of paper". The direction that replaced it: bring life into the bright design, not replace it with a dark animated scene. The glass tower and its post-processing are gone from `hero3d/scene.ts`, which was rewritten in full. `Hero3D.tsx` and `hero3d/tier.ts` were kept.
+
+**Idea.** A plan on paper grows into a working system. The scene uses the page's own drafting language: blue construction lines first, then solid white modules built on those lines, then wires and traffic. It is a town of 7 by 6 plots, not a tower. The canvas is transparent and sits over the light stage, so the paper shows through. The scene is in `components/home/Hero3D.tsx` and `components/home/hero3d/scene.ts`. Its town is generated from a seeded random source, so it is the same on every visit.
+
+**Build sequence** (one pass on load, then the scene keeps running):
+1. The street grid draws outward from a seed point over about 1.6s.
+2. Each plot's outline is drawn in blue.
+3. A white matte module rises out of each outline. While it rises, its edges are blueprint blue; once built, they turn pencil grey.
+4. Each new module is wired to its nearest neighbour along the streets.
+5. Blue packets travel along the wires and bounce between modules. A module's top lights pale blue when a packet arrives.
+
+One module is solid brand blue (#2B45D4): "the need". On desktop in English it sits just below the word "need." in the headline.
+
+**Motion after the build.**
+- One event every 2.8s: an empty plot is planned and built next to the existing ones.
+- Once the lot is full, an old leaf module (one wire) sinks back to its outline and is rebuilt later.
+- Pointer: the view turns a few degrees toward the pointer.
+- Scroll: the camera rises toward plan view and the modules sink back into their outlines, so the town turns back into the drawing as the reader leaves the hero.
+- Reduced motion: one still frame of the finished, wired town, with no packets and no events.
+
+**Look.**
+- Orthographic isometric camera, so the plots read as a plan.
+- White matte Lambert modules. Lighting is a hemisphere sky light and a soft sun. Shadows are PCF soft shadows, cast onto a `ShadowMaterial` tinted blue-slate at opacity 0.13.
+- No tone mapping and no post-processing: no bloom, no composer, no PMREM, no dust.
+- MSAA antialiasing.
+
+**Layout** (town centre, as a share of the canvas):
+- 1200px and up: 78% across, 64% down.
+- 900 to 1199px: 77% across, 66% down.
+- 600 to 899px: top right.
+- Under 600px: top, faint.
+
+**Integration.**
+- The canvas (`.h-hero__gl`) sits inside the hero header, behind the content. It runs up behind the nav.
+- A CSS mask fades it toward the headline (left) and the figures (bottom), retuned for the light stage.
+- With the scene on, the headline letters get a paper-coloured halo (`rgba(238,241,244,…)`, `.h-stage.has-3d .h-hero__line`), so the drawing does not sit behind the text at full contrast.
+- With the scene on, the `DraftCanvas` construction lines dim to 0.45 in the stage.
+
+**Performance.**
+- Tiers `none`, `low`, `mid` and `high` come from `components/home/hero3d/tier.ts`, based on WebGL2 support, the GPU renderer string, core count, device memory and pointer type. Add `?tier=low` (or any tier) to the URL to test a tier.
+- three.js is loaded lazily when the browser is idle (`requestIdleCallback`, 1.2s timeout).
+- The scene renders only while the hero is on screen (IntersectionObserver) and the tab is visible.
+- DPR is adaptive. Each tier has its own range (`TIER_DPR`: low 0.6 to 1, mid 0.75 to 1.5, high 1 to 1.75). A level that proved slow sets a ceiling, and the scene never retries it.
+- Measured 15 Dec 2026 on a 120Hz desktop display, hero in view: about 111 fps at full DPR 1.75 (no downscaling needed; the glass tower managed about 86 fps only after dropping to DPR 1.45). No console errors. The frame-rate figures from the glass-tower version no longer apply.
+
+**Fallbacks.**
+- No WebGL2, a software renderer, or Save-Data: the CSS stage alone.
+- Reduced motion: one still frame, with no animation.
+- Context loss: the canvas fades out and the CSS stage remains.
+
+**Dependency.** `three` (r187), unchanged. Remotion is not used for this scene. The Bans section does not forbid WebGL or new dependencies, so nothing in it needs superseding.
+
 ## Section notes
 
-**Hero.** Both languages set the headline in three hand-broken lines. English: "Most product failures" / "are ~~engineering~~ ‸" / "clarity problems." The struck word and its caret close line 2; the correction opens line 3, flush left. `Redline` is split into two exported halves, `RedlineFrom` (strike, optional caret) and `RedlineTo` (correction, caret optional, default on), so the two halves can sit on different lines; each half carries its own `is-on` and they animate as one sequence. The Indonesian headline still uses the combined `Redline` on line 3. At 480px and below the headline size is `clamp(1.875rem, 9.4vw, 2.75rem)` in place of `--t-display`, so the three hand-set lines hold down to 320px; from 481px up it is `--t-display`. Below 1200px the lead stacks above the two buttons, because the body column is then too narrow for both; at 1200px and up they sit side by side, the lead in the flexible column and the actions in an auto-width right column. The portrait is in full colour (owner request, 15 Dec 2026; the grayscale filter is gone) and sits in a frame with corner crop marks (`.h-hero__frame`). The construction-line canvas behind the stage is described under Atmosphere.
+**Hero.** Both languages set the headline in three hand-broken lines. English: "Most product failures" / "are ~~engineering~~ ‸" / "clarity problems." The struck word and its caret close line 2; the correction opens line 3, flush left. `Redline` is split into two exported halves, `RedlineFrom` (strike, optional caret) and `RedlineTo` (correction, caret optional, default on), so the two halves can sit on different lines; each half carries its own `is-on` and they animate as one sequence. The Indonesian headline still uses the combined `Redline` on line 3. At 480px and below the headline size is `clamp(1.875rem, 9.4vw, 2.75rem)` in place of `--t-display`, so the three hand-set lines hold down to 320px; from 481px up it is `--t-display`. Below 1200px the lead stacks above the two buttons, because the body column is then too narrow for both; at 1200px and up they sit side by side, the lead in the flexible column and the actions in an auto-width right column. The hero and the Ledger share one light stage (`h-stage--light`: paper and page ink, not a dark block). The portrait is in full colour (owner request, 15 Dec 2026; the grayscale filter is gone) on a `--surface` plate with a blue-slate shadow and a `--line` ring, in a frame (`.h-hero__frame`) with corner crop marks in `--accent`. The construction-line canvas behind the stage is described under Atmosphere.
 
 **Work index.** "Products built, and one book" is a two-column ledger spanning the full frame (`h-full`, not the 9fr body column): a 1.5px `--text` rule on top, 1px `--line` rules between rows and between columns. Rows without an exhibit (JAKI, Novaliners) carry text only. The book closes the ledger on a full-width row; its cover shows at 220px on desktop and is never hover-only. The cursor-following preview (JS pointer loop plus fixed-position image box) is gone; a linked row now moves its title 12px and its arrow 4px on hover. Exhibits sit at the bottom of their cell (`margin-top: auto`) and their captions reserve two lines (`min-height: 2lh` at 900px and up), so both exhibits in a row start level. Below 900px the ledger is one column and the book cover becomes a 16:9 thumb.
 

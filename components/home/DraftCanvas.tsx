@@ -38,7 +38,7 @@ export function DraftCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     let w = 0;
     let h = 0;
-    let colour = '#9DB0FF';
+    let colour = '#2B45D4';
     const strokes: Stroke[] = [];
     const ptr = { x: -1, y: -1, t: 0 };
 

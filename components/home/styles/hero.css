@@ -35,7 +35,7 @@
 .h-hero__lead {
   font-size: var(--t-lg);
   line-height: 1.45;
-  color: var(--ink-muted);
+  color: var(--text-muted);
   max-width: 46ch;
 }
 .h-hero__actions { display: flex; gap: var(--s-3); flex-wrap: wrap; }
@@ -55,8 +55,8 @@
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: 50% 30%;
-  background: var(--ink-raised);
-  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--ink-line);
+  background: var(--surface);
+  box-shadow: 0 30px 60px -34px rgba(42, 63, 143, 0.35), 0 0 0 1px var(--line);
 }
 /* crop marks at the corners: the portrait is pinned to the drawing */
 .h-hero__frame { position: relative; display: block; max-width: 260px; }
@@ -66,15 +66,12 @@
   position: absolute;
   width: 14px;
   height: 14px;
-  border: 0 solid var(--accent-on-ink);
+  border: 0 solid var(--accent);
   opacity: 0.8;
 }
 .h-hero__frame::before { top: -8px; left: -8px; border-top-width: 1px; border-left-width: 1px; }
 .h-hero__frame::after { bottom: -8px; right: -8px; border-bottom-width: 1px; border-right-width: 1px; }
 
-/* the pencil glows a little on the dark stage, like ink catching the lamp */
-.h-hero__title .h-red__strike { filter: drop-shadow(0 0 10px rgba(157, 176, 255, 0.55)); }
-.h-hero__title .h-red__to { text-shadow: 0 0 28px rgba(110, 135, 255, 0.45); }
 .h-hero__portrait figcaption { padding-top: var(--s-5); }
 
 @keyframes h-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
@@ -108,3 +105,51 @@
      of full-width targets sits under the thumb. */
   .h-hero__actions .h-btn { flex: 1 1 100%; justify-content: space-between; }
 }
+
+/* ── the 3D stage (Hero3D, hero3d/scene.ts): a town of modules growing out of
+   its plan, drawn on a transparent canvas over the page's paper. It runs up
+   behind the nav and fades out toward the headline and the figures below, so
+   the scene sits in the open space and never under the words. */
+.h-hero__gl {
+  position: absolute;
+  inset: -64px 0 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1200ms var(--ease-out);
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 22%, #000 50%),
+    linear-gradient(#000 78%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 22%, #000 50%),
+    linear-gradient(#000 78%, transparent 100%);
+  mask-composite: intersect;
+}
+.h-hero__gl.is-on { opacity: 1; }
+.h-hero__gl canvas { display: block; width: 100%; height: 100%; }
+/* with the scene on, the flat construction lines step back in the hero */
+.h-stage.has-3d .h-atmos__canvas { opacity: 0.35; transition: opacity 1200ms var(--ease-out); }
+
+@media (max-width: 899px) {
+  /* tablet: the town stands bottom right, beside the portrait caption */
+  .h-hero__gl {
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent 42%, #000 66%),
+      linear-gradient(transparent 52%, #000 68%, #000 92%, transparent 100%);
+    mask-image:
+      linear-gradient(90deg, transparent 42%, #000 66%),
+      linear-gradient(transparent 52%, #000 68%, #000 92%, transparent 100%);
+  }
+}
+@media (max-width: 599px) {
+  /* phone: a small town top right, faint, fading before the lead */
+  .h-hero__gl {
+    -webkit-mask-image: linear-gradient(#000 12%, transparent 26%);
+    mask-image: linear-gradient(#000 12%, transparent 26%);
+  }
+  .h-hero__gl.is-on { opacity: 0.5; }
+}
+/* where a long line runs over the town (the ID headline is wider), a paper
+   halo lifts each letter off the modules behind it */
+.h-stage.has-3d .h-hero__line { text-shadow: 0 0 2px rgba(238, 241, 244, 0.9), 0 0 22px rgba(238, 241, 244, 0.95); }

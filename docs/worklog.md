@@ -9,23 +9,23 @@
 
 | Field | Value |
 |-------|-------|
-| **Last Session** | 2026-12-15 — Landing Atmosphere docs (`docs/design/landing-redesign.md`: Atmosphere section, Bans, Hero/Journey/Nav/Ledger/Closing notes). No commit made. |
-| **Worked On** | **LANDING ATMOSPHERE (docs only).** Documented the uncommitted landing pass on `feat/landing-redline`: drafting-table atmosphere (`Atmos`, `Lamp`, `DraftCanvas`, `atmos.css`), section rhythm, full-colour portrait and Journey logos, filled "Work with me" nav button with ink bar. Code was read, not changed. |
-| **Stopped At** | Design doc updated. Code changes (22 modified, 4 new files) are still uncommitted. |
-| **Next Action** | → (a) Owner reviews the atmosphere pass in the browser (desktop, tablet, phone, reduced motion). (b) Decide: align `DraftCanvas.tsx` header comment ("one still drawing") with the code (7 static strokes), and the Tokens note "Moves ≤ 16px" with `h-title-in` (28px) and the stage sink. (c) Commit when approved. |
-| **Open Issues** | (1) Uncommitted landing work on `feat/landing-redline`. (2) `DraftCanvas.tsx` comment says reduced motion draws one stroke; code draws seven. (3) `landing-redesign.md` Tokens "Moves ≤ 16px" and "all removed under reduced motion" no longer hold exactly (see Next Action b). (4) `GET /favicon.ico 404` — no favicon yet. (5) Next.js 16 `middleware.ts` deprecation warning (still functional, monitor). (6) Branch not yet merged to main. |
+| **Last Session** | 2026-12-15 — Hero back to a light stage, and the 3D scene rewritten (`app/[locale]/page.tsx`, `styles/tokens.css`, `ledger.css`, `atmos.css`, `hero.css`, `hero3d/scene.ts` rewritten in full; design doc section "Hero 3D scene" and the light-stage notes). Owner rejected the dark glass-tower hero. No commit made. |
+| **Worked On** | **LIGHT HERO STAGE + PLAN-ON-PAPER SCENE.** Hero and Ledger now sit on paper (`h-stage--light`, page ink). The hero canvas draws in blue on paper, the portrait has a `--surface` plate, and the text halo is paper-coloured. The 3D scene is a transparent canvas over the paper: streets grow from a seed, plot outlines are drawn, white modules rise onto them and get wired, packets travel the wires, and one plot is planned and built every 2.8s. One blue "need" module sits below "need." on desktop EN. Lighting is hemisphere plus soft sun with PCF shadows; no bloom, composer, PMREM or dust. The town is seeded, so it is the same on each visit. `Hero3D.tsx` and `tier.ts` unchanged. |
+| **Stopped At** | Code written. Docs updated in this step (code not touched by it). Browser review of the light stage and the new scene is not recorded. Not committed. Production build not run. |
+| **Next Action** | → (a) Owner reviews live at `localhost:3000`: desktop EN and ID, 768px, 390px, reduced motion, cursor and scroll. (b) Check the blue "need" module sits under "need." at 1200px and up, and that the town at 900–1199px does not crowd the headline. (c) Commit once approved. |
+| **Open Issues** | (1) Uncommitted landing work on `feat/landing-redline` (light stage, new scene, Atmosphere, `three` in `package.json`). (2) Performance of the new scene is not measured; the glass-tower figures (about 86 fps) no longer apply. (3) Help section spill now comes from the paper stage above; check it still reads. (4) `DraftCanvas.tsx` comment says reduced motion draws one stroke; code draws seven. (5) `landing-redesign.md` Tokens "Moves ≤ 16px" and "all removed under reduced motion" no longer hold exactly. (6) `GET /favicon.ico 404` — no favicon yet. (7) Next.js 16 `middleware.ts` deprecation warning (still functional, monitor). (8) Branch not yet merged to main. (9) Production build not yet run. (10) Bundle size of the three chunk not yet measured. |
 
 ---
 
-## ⚡ Previous Session (2026-07-12)
+## ⚡ Previous Session (2026-12-15, Hero 3D glass tower, superseded)
 
 | Field | Value |
 |-------|-------|
-| **Last Session** | 2026-07-12 — CampaignForge case study: new page + homepage card + 7 screenshots |
-| **Worked On** | **CAMPAIGNFORGE CASE STUDY.** (1) New case study page `app/[locale]/case/campaign-forge/page.tsx` — 9 narrative sections, 6 screenshots, bilingual EN/ID, stats grid, CaseQuote. (2) Homepage card in `CaseStudies.tsx` — `CampaignForgeCard()`, counter `(06)`→`(07)`. (3) 7 screenshots captured from live CampaignForge dev server (landing, problem, showcase, app form, impact, how-it-works, stack). (4) OpenCode footer nav updated with next→CampaignForge. (5) Card positioning iterated 4× (featured full-width → span 2 → span 2 normal → final: normal 1-column card, 3 per row). (6) Card order: swapped OpenCode/MyArchery positions. All verified via Playwright DOM inspection. |
-| **Stopped At** | Case study page live, all content bilingual, screenshots captured, card positioned as normal grid card. Documentation created. |
-| **Next Action** | → (a) Add favicon + OG image (currently 404). (b) Commit Session 7 changes. (c) Set `NEXT_PUBLIC_SITE_URL=https://ltmoerdani.com` for production. (d) Deploy to Vercel. (e) Pro Archery case study enrichment. (f) Merge to main when ready. |
-| **Open Issues** | (1) `GET /favicon.ico 404` — no favicon yet. (2) Next.js 16 `middleware.ts` deprecation warning (still functional, monitor). (3) Pro Archery case study still needs enrichment. (4) Branch not yet merged to main. (5) Session 7 changes not yet committed. |
+| **Last Session** | 2026-12-15 — Hero 3D glass tower (`Hero3D.tsx`, `hero3d/scene.ts`, `hero3d/tier.ts`). Superseded the same day; see Session Handoff above. No commit made. |
+| **Worked On** | Dark glass tower on the navy stage: 12 glass plates with blueprint outlines, helical corner connectors, plan drawn on the floor, one blue "need" plate. PBR glass, bloom, studio HDRI. Rejected by the owner as too dark, heavy and passive. The tier, lazy-load and fallback code was kept for the new scene. |
+| **Stopped At** | Browser-checked at desktop EN and ID, 768px and 390px. Replaced before commit. |
+| **Next Action** | None for this version. Code replaced by the plan-on-paper scene. |
+| **Open Issues** | See Session Handoff. |
 
 ---
 
@@ -60,6 +60,13 @@
 ---
 
 ## ✅ COMPLETED (Recent)
+
+### 📅 2026-12-15 — Light hero stage and plan-on-paper scene
+| ID | Tag | Task — Impact | Time |
+|----|-----|---------------|------|
+| UI-11 | `ui` | Hero and Ledger moved from the navy stage to paper: `h-stage--light` in `page.tsx`, `.h-stage--light` token in `tokens.css`, ink overrides removed from `ledger.css`, hero canvas draws in `--accent` on paper, portrait on a `--surface` plate with a blue-slate shadow and accent crop marks, paper-coloured text halo | — |
+| UI-12 | `ui` | 3D scene rewritten as "a plan on paper grows into a working system": transparent canvas, isometric camera, 7×6 lot, modules wired and packets travelling, seeded town, blue-slate shadow only (no bloom, composer, PMREM or dust); layout per width. Glass tower rejected by owner as too dark, heavy and passive | — |
+| DOC-11 | `docs` | `docs/design/landing-redesign.md` — "Hero 3D scene" rewritten with the rejected version recorded; Structure (Ledger), Atmosphere (canvas, spill, stage row) and Hero notes corrected for the light stage; this worklog | — |
 
 ### 📅 2026-12-15 — Landing Atmosphere: docs for the lifted bans
 | ID | Tag | Task — Impact | Time |
@@ -167,5 +174,5 @@
 
 ---
 
-*Last updated: 2026-07-07*
+*Last updated: 2026-12-15*
 *Project: **ltmoerdani.com** — Personal portfolio*

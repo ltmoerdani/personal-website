@@ -82,7 +82,9 @@ html:has(.home) { background: #EEF1F4; }
 .h-section { padding: var(--section-y) 0; }
 .h-section.on-ink { background: var(--ink-bg); color: var(--ink-text); }
 .h-stage { background: var(--ink-bg); color: var(--ink-text); }
-/* the stage runs up behind the sticky nav, so the bar reads as part of the night scene */
+/* the hero's stage is daylight: the page's own paper, with the scene drawn on it */
+.h-stage--light { background: var(--bg); color: var(--text); }
+/* the stage runs up behind the sticky nav, so the bar reads as part of the scene */
 .h-nav + main > .h-stage:first-child { margin-top: -64px; padding-top: 64px; }
 html:has(.home) { scroll-padding-top: 72px; }
 

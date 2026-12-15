@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { T } from '@/components/T';
 import { Redline } from './Redline';
+import { Hero3D } from './Hero3D';
 
 /**
  * Load choreography (total ≈ 1.5s, each move ≤ 400ms):
@@ -26,6 +27,7 @@ export function Hero() {
 
   return (
     <header id="top" className="h-hero">
+      <Hero3D />
       <div className="h-frame">
         <aside className="h-margin h-hero__margin">
           <figure className="h-hero__portrait">
