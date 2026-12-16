@@ -74,10 +74,10 @@ Deliberately small. Five runtime dependencies. No UI framework. No database and 
 |---|---|---|
 | Framework | Next.js 16 (App Router) | Locale-aware routing, pages prerendered at build time, `next/font`. |
 | UI | React 19 | Server components, zero client overhead where possible. |
-| i18n | next-intl 4.13 | URL-driven locale. `/en/...` and `/id/...`. The URL decides the language, not a toggle. |
-| Styling | Vanilla CSS + design tokens | No Tailwind, no CSS-in-JS. Site-wide tokens in `globals.css` (`:root`). The homepage has its own tokens file, `components/home/styles/tokens.css`, scoped to `.home`. |
-| Fonts | Homepage: Newsreader and Atkinson Hyperlegible Next. Other routes: Archivo, Instrument Serif, JetBrains Mono | Self-hosted via `next/font`. The homepage fonts load only on the home route (`components/home/fonts.ts`). |
-| Animation | CSS animation, Intersection Observer, one small canvas | Scroll reveals, the hero's construction-line canvas and the hero 3D scene. No Framer Motion. |
+| i18n | next-intl 4.13 | URL-driven locale. `/en/...` and `/id/...`. The URL decides the language; one flag link in the shared nav switches to the other locale prefix. |
+| Styling | Vanilla CSS + design tokens | No Tailwind, no CSS-in-JS. Site-wide tokens in `globals.css` (`:root`). The `.home` tokens in `components/home/styles/tokens.css` are shared by the homepage and, through `DocShell`, the case, writing and 404 pages. |
+| Fonts | All `[locale]` pages: Newsreader and Atkinson Hyperlegible Next. `/jual-tanah-bogor`: Archivo, Instrument Serif, JetBrains Mono | Self-hosted via `next/font`. The first pair is declared in `components/home/fonts.ts` and applied on the `[locale]` layout wrapper; the root layout's older trio is consumed only by `/jual-tanah-bogor`. |
+| Animation | CSS animation, Intersection Observer, one small canvas | Scroll reveals (only on `/jual-tanah-bogor`), the hero's construction-line canvas and the hero 3D scene. Document pages use CSS entrance motion (`d-rise`/`d-fade`). No Framer Motion. |
 | 3D | three.js, loaded lazily | The hero scene. It loads when the browser is idle; without WebGL2 the page shows the CSS stage alone. |
 | Backend | One read-only route | `app/api/installs` returns the VS Code Marketplace install count for the OpenCode card (cached for an hour, with a fallback figure). No database, no auth, no server actions. |
 | Language | TypeScript 5 (strict) | |
@@ -130,7 +130,7 @@ Pushing to `main` deploys the site. The GitHub Actions workflow `.github/workflo
 
 This part confuses people, so it gets its own section.
 
-The locale lives in the URL. `/en/case/opencode` is English, `/id/case/opencode` is Bahasa Indonesia. The navbar has an EN / ID switch, but it is only a link: it keeps the current page and changes the locale in the URL. The decision is architectural: URL-driven locale is better for SEO, better for link sharing, and produces a smaller payload because only the matching language ships to the browser.
+The locale lives in the URL. `/en/case/opencode` is English, `/id/case/opencode` is Bahasa Indonesia. The navbar has one icon-only flag link for EN↔ID, but it is only a link: it keeps the current page and changes the locale in the URL. The decision is architectural: URL-driven locale is better for SEO, better for link sharing, and produces a smaller payload because only the matching language ships to the browser.
 
 ```
 proxy.ts            →  negotiates locale (cookie + Accept-Language)
@@ -161,12 +161,13 @@ ltmoerdani/
 │   │       └── campaign-forge/
 │   ├── api/installs/       # read-only install count
 │   ├── globals.css         # design tokens + global styles
-│   ├── layout.tsx          # passthrough (real layout in [locale])
+│   ├── layout.tsx          # passthrough + legacy fonts for /jual-tanah-bogor (real layout in [locale])
 │   ├── robots.ts
 │   └── sitemap.ts
 ├── components/
 │   ├── home/               # homepage sections, one file each; hero3d/ holds the hero scene
-│   └── ...                 # shared pieces (T, case study primitives, Reveal)
+│   ├── doc/                # DocShell, DocHero for case, writing and 404 pages
+│   └── ...                 # shared pieces (T, case study primitives; Reveal only for /jual-tanah-bogor)
 ├── i18n/
 │   ├── config.ts           # source of truth: locales, baseUrl
 │   ├── navigation.ts
@@ -181,7 +182,7 @@ ltmoerdani/
 ### Where things live
 
 - **Copy** lives next to the component that renders it, via `<T>`.
-- **Design tokens** live in `app/globals.css` under `:root` (site-wide), and in `components/home/styles/tokens.css` (homepage, scoped to `.home`).
+- **Design tokens** live in `app/globals.css` under `:root` (site-wide), and in `components/home/styles/tokens.css` (scoped to `.home`, shared with the document pages through `DocShell`).
 - **Documentation** lives in `docs/`. Start with `docs/project-context.md`.
 - **Prototypes** live in `docs/prototype/`. They are HTML reference, not production code.
 
@@ -189,9 +190,9 @@ ltmoerdani/
 
 ## Design tokens
 
-The visual language is intentionally narrow: two families on the homepage, a small palette (paper, ink and one blue accent), and one grain layer over the whole page.
+The visual language is intentionally narrow: two families across all `[locale]` pages, a small palette (paper, ink and one blue accent), and one grain layer over the whole page.
 
-The homepage tokens are in `components/home/styles/tokens.css`, scoped to `.home`: `--bg` `#EEF1F4`, `--text` `#0C1722`, `--accent` `#2B45D4` for the pencil marks and the one primary action, `--ink-bg` `#0C1722` for dark sections, and `--accent-on-ink` `#9DB0FF`. The light hero stage overrides `--bg` to `#F8F9FB` (`.h-stage--light`). Site-wide tokens are in `app/globals.css`.
+The `.home` tokens are in `components/home/styles/tokens.css`, scoped to `.home` and shared with the document pages through `DocShell`: `--bg` `#EEF1F4`, `--text` `#0C1722`, `--accent` `#2B45D4` for the pencil marks and the one primary action, `--ink-bg` `#0C1722` for dark sections, and `--accent-on-ink` `#9DB0FF`. The light hero stage overrides `--bg` to `#F8F9FB` (`.h-stage--light`). Site-wide tokens are in `app/globals.css`.
 
 There is no theme switch. Dark sections alternate with paper sections on the same page, and the site keeps one voice across both.
 
@@ -199,12 +200,13 @@ There is no theme switch. Dark sections alternate with paper sections on the sam
 
 ## Case study authoring
 
-Case studies follow a shared layout built from `CasePrimitives.tsx`. If you are adding a new one:
+Case studies are server components in the shared Redline document layout described in [`docs/design/landing-redesign.md`](docs/design/landing-redesign.md) (including its `Document pages on Redline` section). If you are adding a new one:
 
-1. Create `app/[locale]/case/[slug]/page.tsx`
-2. Compose the page from primitives in `components/CasePrimitives.tsx`
-3. Add an entry card in `components/home/Work.tsx`
-4. Mirror the content across `en` and `id` using `<T>`
+1. Create `app/[locale]/case/[slug]/page.tsx` as a server component
+2. Export `generateStaticParams()` for both locales and an async per-locale `generateMetadata()` (title, description, canonical, alternates, Open Graph); call `setRequestLocale(locale)` in the page
+3. Wrap the content in `<DocShell footer={<CaseFooter ... />}>` from `components/doc/DocShell.tsx`, with `<DocHero ...>` from `components/doc/DocHero.tsx` first
+4. Compose the body from the primitives in `components/CasePrimitives.tsx` (`CaseSection`, `CaseBand`, `CaseFigure`, `CaseQuote` and friends); use `Link` from `@/i18n/navigation` for internal links. Add `components/home/styles/doc-[slug].css` only if the page needs its own rules — `DocShell` already loads the shared `.home` tokens and `doc.css`
+5. Add an entry card in `components/home/Work.tsx` and mirror the copy across `en` and `id` using `<T>`
 
 The voice across case studies is consistent: trace the missing sentence first, the product decision second, the outcome last. Not the other way around.
 
@@ -226,7 +228,7 @@ If you are a developer evaluating Oci for work and you want to see how the codeb
 | `docs/worklog.md` | Session-by-session changelog. Read this to understand recent decisions. |
 | `docs/architecture/` | Design decisions, indexed by date |
 | `docs/bug-fixes/` | Problems and how they were traced |
-| `docs/design/` | Visual and editorial decisions |
+| `docs/design/` | Visual and editorial decisions; `landing-redesign.md` covers the landing page and the 16 Dec 2026 document pages (case studies, writing, 404) |
 | `docs/landing-audience-audit.md` | Homepage evaluation for non-technical readers: heuristic scores, persona walk-through, questions for testing with real people |
 
 Start with `project-context.md`. It is the source of truth for why this site is shaped the way it is.

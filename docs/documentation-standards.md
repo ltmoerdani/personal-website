@@ -1,7 +1,7 @@
 # 📋 Documentation Standards
 
 **Project:** ltmoerdani.com — Personal portfolio website
-**Version:** 1.1 | **Updated:** 2026-12-15
+**Version:** 1.1 | **Updated:** 2026-12-16
 
 ---
 
@@ -109,17 +109,17 @@ The site has no database or form backend (its only server code is the read-only 
 
 ## 📂 Folder Structure
 
-Current layout as of 2026-12-15. Verify against the repository before relying on it; this tree is a summary, not a generated index.
+Layout first recorded 2026-12-15, verified against the repository on 2026-12-16. Verify again before relying on it; this tree is a summary, not a generated index.
 
 ```
 /
 ├── app/                              # Next.js App Router
-│   ├── layout.tsx                    # Root layout (Archivo, Instrument Serif, JetBrains Mono)
-│   ├── globals.css                   # Global styles and tokens
+│   ├── layout.tsx                    # Root layout (legacy fonts, only for /jual-tanah-bogor)
+│   ├── globals.css                   # Legacy global styles and tokens (/jual-tanah-bogor)
 │   ├── icon.png                      # Favicon
 │   ├── robots.ts, sitemap.ts         # Crawl and sitemap
 │   ├── [locale]/                     # All pages live under the locale segment
-│   │   ├── layout.tsx                # <html lang>, metadata, providers
+│   │   ├── layout.tsx                # <html lang>, metadata, providers; Redline fonts
 │   │   ├── page.tsx                  # Homepage
 │   │   ├── not-found.tsx             # Locale-aware 404
 │   │   ├── case/                     # campaign-forge, myarchery, opencode, pro-archery
@@ -133,11 +133,12 @@ Current layout as of 2026-12-15. Verify against the repository before relying on
 ├── components/
 │   ├── home/                         # Homepage sections, atmosphere, hero 3D
 │   │   ├── hero3d/                   # scene.ts, stage.ts, kit.ts, modules/, wires.ts, base.ts, …
-│   │   └── styles/                   # One CSS file per section, plus tokens.css
+│   │   └── styles/                   # One CSS file per section, tokens.css and doc*.css
+│   ├── doc/                          # Shared Redline document layer (DocShell, DocHero, OpencodeLive)
 │   ├── T.tsx                         # Inline bilingual copy
-│   ├── Reveal.tsx                    # Scroll reveal wrapper
-│   ├── LangToggle.tsx, HtmlLang.tsx  # Language switching and <html lang>
-│   └── Case*.tsx                     # Case study navigation and primitives
+│   ├── HtmlLang.tsx                  # <html lang>
+│   ├── Reveal.tsx                    # Scroll reveal wrapper (only /jual-tanah-bogor)
+│   └── CasePrimitives.tsx, CaseFooter.tsx  # Case study primitives and prev/next footer
 │
 ├── i18n/                             # config.ts (source of truth), navigation.ts, request.ts
 ├── messages/                         # en.json, id.json (framework-level strings)
@@ -168,6 +169,8 @@ Current layout as of 2026-12-15. Verify against the repository before relying on
 ├── next.config.js                    # Build configuration (next-intl plugin)
 └── next-env.d.ts
 ```
+
+Fonts: `app/layout.tsx` loads Archivo, Instrument Serif and JetBrains Mono only for `/jual-tanah-bogor`; all locale pages load Newsreader and Atkinson Hyperlegible Next from `app/[locale]/layout.tsx` (declared in `components/home/fonts.ts`). Canonical design reference: [design/landing-redesign.md](design/landing-redesign.md).
 
 ### Subfolder Clustering Guide (when docs grow)
 

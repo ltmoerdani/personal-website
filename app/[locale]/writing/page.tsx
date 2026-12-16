@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 
 import { locales, defaultLocale, siteBaseUrl, type Locale } from '@/i18n/config';
-import { CaseNav } from '@/components/CaseNav';
+import { DocShell } from '@/components/doc/DocShell';
+import { DocHero } from '@/components/doc/DocHero';
+import { CaseBand } from '@/components/CasePrimitives';
 import { CaseFooter } from '@/components/CaseFooter';
-import { Reveal } from '@/components/Reveal';
 import { getSortedPosts, formatDate, type BlogPost } from '@/lib/blog';
 
 export function generateStaticParams() {
@@ -53,89 +55,35 @@ export async function generateMetadata({
   };
 }
 
-function PostCard({ post, locale }: { post: BlogPost; locale: Locale }) {
+function PostRow({ post, locale }: { post: BlogPost; locale: Locale }) {
   return (
-    <Reveal index={0}>
-      <a
-        href={`/${locale}/writing/${post.slug}`}
-        style={{
-          display: 'block',
-          padding: '28px 0',
-          borderTop: '1px solid rgba(29,28,26,0.12)',
-          transition: 'padding .3s var(--ease)',
-        }}
-      >
-        <div
-          style={{
-            display: 'flex',
-            gap: 16,
-            alignItems: 'baseline',
-            flexWrap: 'wrap',
-            marginBottom: 8,
-          }}
-        >
-          <span
-            style={{
-              fontFamily: 'var(--font-jetbrains), monospace',
-              fontSize: 12,
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
-              color: 'var(--accent)',
-            }}
-          >
+    <li>
+      <Link href={`/writing/${post.slug}`} className="d-post">
+        <span className="d-post__meta">
+          <span className="d-post__cat">
             {locale === 'id' ? post.category.id : post.category.en}
           </span>
-          <span
-            style={{
-              fontFamily: 'var(--font-jetbrains), monospace',
-              fontSize: 12,
-              color: 'rgba(29,28,26,0.4)',
-            }}
-          >
+          <span>
             {formatDate(post.date, locale)} · {post.readingTime}{' '}
             {locale === 'id' ? 'menit' : 'min read'}
           </span>
           {post.syndicatedFrom && (
-            <span
-              style={{
-                fontFamily: 'var(--font-jetbrains), monospace',
-                fontSize: 10,
-                letterSpacing: '0.04em',
-                color: 'rgba(29,28,26,0.35)',
-                border: '1px solid rgba(29,28,26,0.15)',
-                padding: '2px 8px',
-                borderRadius: 4,
-              }}
-            >
-              ↗ {post.syndicatedFrom}
-            </span>
+            <span className="d-post__badge">↗ {post.syndicatedFrom}</span>
           )}
+        </span>
+        <div>
+          <h2 className="d-post__title">
+            {locale === 'id' ? post.title.id : post.title.en}
+          </h2>
+          <p className="d-post__desc">
+            {locale === 'id' ? post.description.id : post.description.en}
+          </p>
         </div>
-        <h3
-          style={{
-            fontFamily: 'var(--font-instrument), serif',
-            fontStyle: 'italic',
-            fontWeight: 400,
-            fontSize: 'clamp(24px,3vw,34px)',
-            lineHeight: 1.2,
-            margin: '0 0 8px',
-            transition: 'color .2s',
-          }}
-        >
-          {locale === 'id' ? post.title.id : post.title.en}
-        </h3>
-        <p
-          style={{
-            fontSize: 16,
-            lineHeight: 1.6,
-            color: 'rgba(29,28,26,0.6)',
-            margin: 0,
-          }}
-        >
-          {locale === 'id' ? post.description.id : post.description.en}
-        </p>
-      </a>
-    </Reveal>
+        <span className="d-post__go" aria-hidden="true">
+          →
+        </span>
+      </Link>
+    </li>
   );
 }
 
@@ -156,59 +104,22 @@ export default async function WritingIndex({
   const posts = getSortedPosts();
 
   return (
-    <div style={{ background: 'var(--bg)', color: 'var(--ink)', overflowX: 'clip' }}>
-      <CaseNav />
-
-      <header style={{ maxWidth: 820, margin: '0 auto', padding: 'clamp(64px,10vh,120px) clamp(20px,4vw,56px) clamp(32px,5vh,48px)' }}>
-        <div
-          style={{
-            fontFamily: 'var(--font-jetbrains), monospace',
-            fontSize: 12,
-            letterSpacing: '0.1em',
-            textTransform: 'uppercase',
-            color: 'var(--accent)',
-            marginBottom: 16,
-          }}
-        >
-          {active === 'id' ? 'Tulisan' : 'Writing'}
-        </div>
-        <h1
-          style={{
-            fontFamily: 'var(--font-instrument), serif',
-            fontStyle: 'italic',
-            fontWeight: 400,
-            fontSize: 'clamp(38px,6vw,68px)',
-            lineHeight: 1.05,
-            letterSpacing: '-0.02em',
-            margin: '0 0 20px',
-          }}
-        >
-          {active === 'id'
-            ? 'Catatan dari membangun.'
-            : 'Notes from building.'}
-        </h1>
-        <p
-          style={{
-            fontSize: 18,
-            lineHeight: 1.7,
-            color: 'rgba(29,28,26,0.6)',
-            maxWidth: 560,
-            margin: 0,
-          }}
-        >
-          {active === 'id'
-            ? 'Product, AI tooling, dan pelajaran dari membangun perangkat lunak di Indonesia. Beberapa tulisan juga saya terbitkan di dev.to.'
-            : 'Product, AI tooling, and lessons from building software in Indonesia. Some pieces are cross-published on dev.to.'}
-        </p>
-      </header>
-
-      <main style={{ maxWidth: 820, margin: '0 auto', padding: '0 clamp(20px,4vw,56px) clamp(64px,10vh,120px)' }}>
-        {posts.map((post) => (
-          <PostCard key={post.slug} post={post} locale={active} />
-        ))}
-      </main>
-
-      <CaseFooter />
-    </div>
+    <DocShell footer={<CaseFooter />}>
+      <DocHero
+        noteEn="Writing · Oci Moerdani"
+        noteId="Tulisan · Oci Moerdani"
+        titleEn="Notes from building."
+        titleId="Catatan dari membangun."
+        ledeEn="Product, AI tooling, and lessons from building software in Indonesia. Some pieces are cross-published on dev.to."
+        ledeId="Product, AI tooling, dan pelajaran dari membangun perangkat lunak di Indonesia. Beberapa tulisan juga saya terbitkan di dev.to."
+      />
+      <CaseBand ruler>
+        <ol className="d-posts">
+          {posts.map((post) => (
+            <PostRow key={post.slug} post={post} locale={active} />
+          ))}
+        </ol>
+      </CaseBand>
+    </DocShell>
   );
 }

@@ -1,7 +1,9 @@
 'use client';
 
+import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { T } from './T';
+import { Atmos } from './home/Atmos';
 
 type NavTarget = {
   href: string;
@@ -9,6 +11,10 @@ type NavTarget = {
   id: string;
 };
 
+/**
+ * End of a document: the next and previous pages as large display-serif
+ * links on the ink stage. With no `prev`, the back link returns to the index.
+ */
 export function CaseFooter({
   prev,
   next,
@@ -16,60 +22,32 @@ export function CaseFooter({
   prev?: NavTarget;
   next?: NavTarget;
 }) {
+  const locale = useLocale();
+  const back: NavTarget = prev ?? { href: '/', en: 'All work', id: 'Semua karya' };
+
   return (
-    <footer style={{ borderTop: '1.5px solid rgba(29,28,26,0.12)' }}>
-      <div
-        style={{
-          maxWidth: 1100,
-          margin: '0 auto',
-          padding: '36px clamp(20px,4vw,56px)',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: 20,
-          flexWrap: 'wrap',
-        }}
-      >
-        <span>
-          {prev ? (
-            <Link
-              href={prev.href}
-              style={{
-                fontFamily: 'var(--font-jetbrains), monospace',
-                fontSize: 13,
-                color: 'var(--ink)',
-              }}
-            >
-              ← <T en={prev.en} id={prev.id} />
-            </Link>
-          ) : (
-            <Link
-              href="/"
-              style={{
-                fontFamily: 'var(--font-jetbrains), monospace',
-                fontSize: 13,
-                color: 'var(--ink)',
-              }}
-            >
-              ← <T en="All work" id="Semua karya" />
-            </Link>
-          )}
-        </span>
-        <span>
+    <footer className="d-foot on-ink has-atmos">
+      <Atmos aurora vignette grid lamp />
+      <div className="h-frame">
+        <nav
+          className="h-full d-foot__nav"
+          aria-label={locale === 'id' ? 'Halaman lain' : 'More pages'}
+        >
+          <Link href={back.href} className="d-foot__link d-foot__link--prev">
+            <span className="d-foot__title">
+              <span className="d-foot__arrow" aria-hidden="true">←</span>
+              <T en={back.en} id={back.id} />
+            </span>
+          </Link>
           {next && (
-            <Link
-              href={next.href}
-              style={{
-                fontFamily: 'var(--font-jetbrains), monospace',
-                fontSize: 13,
-                color: 'var(--accent)',
-                fontWeight: 700,
-              }}
-            >
-              <T en={next.en} id={next.id} /> →
+            <Link href={next.href} className="d-foot__link d-foot__link--next">
+              <span className="d-foot__title">
+                <T en={next.en} id={next.id} />
+                <span className="d-foot__arrow" aria-hidden="true">→</span>
+              </span>
             </Link>
           )}
-        </span>
+        </nav>
       </div>
     </footer>
   );

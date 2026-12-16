@@ -10,6 +10,8 @@
 
 ---
 
+> **Historical record (2026-07-11).** The client-component page and legacy Reveal/dark-header treatment described below are historical; the case study is now a server component on Redline. Its content decisions — facts, structure, screenshots, card placement — remain valuable. Current document-page architecture: [Document pages on Redline (16 Dec 2026)](../design/landing-redesign.md#document-pages-on-redline-16-dec-2026).
+
 ## Overview
 
 New case study page for **CampaignForge** — an AI tool that turns one brief into 5 ad copies, a self-hostable landing page, and a 3-email welcome sequence, then deploys to Meta Ads, Vercel, and Brevo in a single click. Built as a 2-week prototype for an affiliate marketing build challenge.

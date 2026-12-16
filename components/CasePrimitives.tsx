@@ -1,188 +1,196 @@
 'use client';
 
 import { ReactNode } from 'react';
+import { useLocale } from 'next-intl';
 import { T } from './T';
-import { Reveal } from './Reveal';
+import { Atmos } from './home/Atmos';
 
-/** Single key metric in a case-study stat grid. */
+/**
+ * Redline document primitives for case studies: ink hero ledger, ruled
+ * sections on the drafting grid, display-serif pull quotes and framed
+ * figures. See components/home/styles/doc.css and docs/design/landing-redesign.md.
+ */
+
+/** One figure in the ruled ledger (`CaseStatGrid`). */
 export function CaseStat({
   value,
   labelEn,
   labelId,
-  accent = 'dark',
 }: {
   value: ReactNode;
   labelEn: string;
   labelId: string;
+  /** Kept for call-site compatibility; colour follows the surface. */
   accent?: 'dark' | 'light';
 }) {
-  const valueColor =
-    accent === 'dark' ? 'var(--accent)' : 'color-mix(in oklab, var(--accent) 45%, white)';
-  const labelColor =
-    accent === 'dark' ? 'rgba(29,28,26,0.5)' : 'rgba(248,247,243,0.5)';
-  const cellBg = accent === 'dark' ? 'var(--bg)' : 'var(--ink)';
-
   return (
-    <div style={{ background: cellBg, padding: 24 }}>
-      <div
-        style={{
-          fontWeight: 900,
-          fontSize: 34,
-          letterSpacing: '-0.03em',
-          color: valueColor,
-        }}
-      >
-        {value}
-      </div>
-      <div
-        style={{
-          fontFamily: 'var(--font-jetbrains), monospace',
-          fontSize: '11.5px',
-          letterSpacing: '0.08em',
-          textTransform: 'uppercase',
-          color: labelColor,
-          marginTop: 4,
-        }}
-      >
+    <div className="d-stat">
+      <dt>
         <T en={labelEn} id={labelId} />
-      </div>
+      </dt>
+      <dd className="num">{value}</dd>
     </div>
   );
 }
 
+/** The figures under a document title, ruled like the landing Ledger. */
 export function CaseStatGrid({
   children,
-  accent = 'dark',
 }: {
   children: ReactNode;
   accent?: 'dark' | 'light';
 }) {
-  const border = accent === 'dark' ? 'rgba(29,28,26,0.14)' : 'rgba(248,247,243,0.15)';
-  return (
-    <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))',
-        gap: 1,
-        background: border,
-        border: `1px solid ${border}`,
-        borderRadius: 16,
-        overflow: 'hidden',
-        marginTop: 52,
-        animation: 'ltm-rise 0.9s var(--ease) 0.4s both',
-      }}
-    >
-      {children}
-    </div>
-  );
+  return <dl className="d-stats">{children}</dl>;
 }
 
-/** A section title + paragraph block, max-width 820px. */
+/** Standard reading section: margin note (optional), display title, body. */
 export function CaseSection({
   titleEn,
   titleId,
+  noteEn,
+  noteId,
+  ruler = false,
   children,
 }: {
   titleEn: string;
   titleId: string;
+  noteEn?: string;
+  noteId?: string;
+  ruler?: boolean;
   children: ReactNode;
 }) {
   return (
-    <section
-      style={{
-        maxWidth: 820,
-        margin: '0 auto',
-        padding: 'clamp(40px,6vh,64px) clamp(20px,4vw,56px) 0',
-      }}
-    >
-      <Reveal index={0}>
-        <h2 style={sectionTitle}>
-          <T en={titleEn} id={titleId} />
-        </h2>
-        <p style={sectionBody}>{children}</p>
-      </Reveal>
-    </section>
-  );
-}
-
-const sectionTitle: React.CSSProperties = {
-  margin: '0 0 16px',
-  fontFamily: 'var(--font-instrument), serif',
-  fontStyle: 'italic',
-  fontWeight: 400,
-  fontSize: 'clamp(30px,3.6vw,44px)',
-};
-
-const sectionBody: React.CSSProperties = {
-  margin: 0,
-  fontSize: 17,
-  lineHeight: 1.8,
-  color: 'rgba(29,28,26,0.72)',
-};
-
-/** Pull quote at the end of a case study. */
-export function CaseQuote({ en, id, accentColor }: { en: ReactNode; id: ReactNode; accentColor?: string }) {
-  return (
-    <section
-      style={{
-        maxWidth: 820,
-        margin: '0 auto',
-        padding: 'clamp(40px,6vh,64px) clamp(20px,4vw,56px) clamp(56px,9vh,100px)',
-      }}
-    >
-      <Reveal index={0}>
-        <div style={{ borderLeft: `3px solid ${accentColor || 'var(--accent)'}`, paddingLeft: 28 }}>
-          <p
-            style={{
-              margin: 0,
-              fontFamily: 'var(--font-instrument), serif',
-              fontStyle: 'italic',
-              fontSize: 'clamp(24px,2.8vw,32px)',
-              lineHeight: 1.5,
-            }}
-          >
-            <T en={en} id={id} />
-          </p>
+    <section className="d-sec has-atmos">
+      <Atmos grid lamp ruler={ruler} />
+      <div className="h-frame">
+        <aside className="h-margin">
+          {noteEn && noteId && (
+            <p className="h-note">
+              <T en={noteEn} id={noteId} />
+            </p>
+          )}
+        </aside>
+        <div className="h-body">
+          <h2 className="d-sec__title">
+            <T en={titleEn} id={titleId} />
+          </h2>
+          <div className="d-sec__body">{children}</div>
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }
 
-/** Dashed placeholder box for a screenshot that's not yet available. */
+/** A section band without title: figures, charts, custom blocks. */
+export function CaseBand({
+  children,
+  ruler = false,
+  className = '',
+}: {
+  children: ReactNode;
+  ruler?: boolean;
+  className?: string;
+}) {
+  return (
+    <section className={`d-sec d-sec--flush has-atmos ${className}`.trim()}>
+      <Atmos grid lamp ruler={ruler} />
+      <div className="h-frame">
+        <div className="h-margin" />
+        <div className="h-body">{children}</div>
+      </div>
+    </section>
+  );
+}
+
+/** Image with a standalone alt choice and an optional serif caption. */
+export function CaseFigure({
+  src,
+  altEn,
+  altId,
+  alt,
+  captionEn,
+  captionId,
+  width,
+  height,
+  priority = false,
+  className = '',
+}: {
+  src: string;
+  altEn?: string;
+  altId?: string;
+  /** Single-language alt fallback (used when altEn/altId are absent). */
+  alt?: string;
+  captionEn?: string;
+  captionId?: string;
+  width?: number;
+  height?: number;
+  priority?: boolean;
+  className?: string;
+}) {
+  const locale = useLocale();
+  const altText = locale === 'id' ? (altId ?? altEn ?? alt ?? '') : (altEn ?? altId ?? alt ?? '');
+  return (
+    <figure className={`d-fig ${className}`.trim()}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt={altText}
+        width={width}
+        height={height}
+        loading={priority ? 'eager' : 'lazy'}
+        decoding={priority ? 'sync' : 'async'}
+      />
+      {captionEn && captionId && (
+        <figcaption className="d-fig__cap">
+          <T en={captionEn} id={captionId} />
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
+/** A grid of `CaseFigure`s inside one drafting-grid band. */
+export function CaseFigureGrid({
+  children,
+  cols = 2,
+  ruler = false,
+}: {
+  children: ReactNode;
+  cols?: 2 | 3;
+  ruler?: boolean;
+}) {
+  return (
+    <CaseBand ruler={ruler}>
+      <div className={`d-figs${cols === 3 ? ' d-figs--3' : ''}`}>{children}</div>
+    </CaseBand>
+  );
+}
+
+/** Pull quote on a raised paper band. */
+export function CaseQuote({ en, id }: { en: ReactNode; id: ReactNode; accentColor?: string }) {
+  return (
+    <section className="d-quote">
+      <div className="h-frame">
+        <div className="h-margin" aria-hidden="true">
+          <span className="d-quote__mark">“</span>
+        </div>
+        <blockquote className="h-body d-quote__text">
+          <T en={en} id={id} />
+        </blockquote>
+      </div>
+    </section>
+  );
+}
+
+/** Drafting-sheet placeholder for a screenshot not yet supplied. */
 export function CaseScreenshot({ en, id }: { en: string; id: string }) {
   return (
-    <section
-      style={{
-        maxWidth: 820,
-        margin: '0 auto',
-        padding: 'clamp(40px,6vh,64px) clamp(20px,4vw,56px) 0',
-      }}
-    >
-      <Reveal index={0}>
-        <div
-          style={{
-            border: '1.5px dashed rgba(29,28,26,0.3)',
-            borderRadius: 16,
-            aspectRatio: '16 / 8',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background:
-              'repeating-linear-gradient(-45deg,rgba(29,28,26,0.03) 0 12px,transparent 12px 24px)',
-          }}
-        >
-          <span
-            style={{
-              fontFamily: 'var(--font-jetbrains), monospace',
-              fontSize: '12.5px',
-              color: 'rgba(29,28,26,0.5)',
-            }}
-          >
-            <T en={en} id={id} />
-          </span>
-        </div>
-      </Reveal>
-    </section>
+    <CaseBand>
+      <div className="d-blank">
+        <span>
+          <T en={en} id={id} />
+        </span>
+      </div>
+    </CaseBand>
   );
 }

@@ -31,7 +31,7 @@ The site has four parts:
 
 The site also shows a live count of installs from an API route (`app/api/installs/route.ts`). It is read-only and cached for an hour, with a fallback figure.
 
-The homepage design rationale is in [design/landing-redesign.md](design/landing-redesign.md). [landing-audience-audit.md](landing-audience-audit.md) holds the audience audit (sections 1 to 7) and notes on later iterations (sections 8 and 9).
+The canonical design reference is [design/landing-redesign.md](design/landing-redesign.md): it covers the homepage rationale and the 16 Dec 2026 extension of Redline to case studies, writing and 404. [landing-audience-audit.md](landing-audience-audit.md) holds the audience audit (sections 1 to 7) and notes on later iterations (sections 8 and 9).
 
 ---
 
@@ -44,7 +44,7 @@ The homepage design rationale is in [design/landing-redesign.md](design/landing-
 | **Production** | `https://ltmoerdani.com`, deployed by GitHub Actions over SSH (see section 7). |
 | **Repository** | Local workspace at `/Users/ltmoerdani/Startup/ltmoerdani` |
 | **Owner** | Laksmana (Oci) Tri Moerdani |
-| **Working tree** | The iteration 5 hero paperwork rebuild is committed on `feat/hero3d-premium-fidelity` as of 2026-12-16 (`kit.ts`, `scene.ts` and `screens.ts` modified; `documents.ts` and `paperwork.ts` new); not yet merged to `main` or deployed. |
+| **Working tree** | The document-page migration (case studies, writing, 404) sits uncommitted on `feat/landing-section-polish` as of 2026-12-16. Hero 3D iteration 5 was merged to `main` in `c503ad1`; production deployment of either change was not verified in this session. |
 
 ---
 
@@ -57,8 +57,8 @@ The homepage design rationale is in [design/landing-redesign.md](design/landing-
 | i18n | `next-intl` 4.13. URL-driven locale (`/en/...`, `/id/...`). | `i18n/config.ts`, `i18n/request.ts`, `i18n/navigation.ts`, `messages/en.json`, `messages/id.json` |
 | Request proxy | `proxy.ts` (Next.js 16 replaces `middleware.ts` with this file). It handles locale negotiation and prefix enforcement. | `proxy.ts` |
 | 3D | `three` 0.187 for the hero scene. Loaded lazily. | `components/home/hero3d/` |
-| Styling | Plain CSS with custom properties. No CSS framework. | `app/globals.css`, `components/home/styles/` |
-| Fonts | Homepage: Newsreader (display, quotes) and Atkinson Hyperlegible Next (text and UI). Other pages: Archivo, Instrument Serif, JetBrains Mono. | `components/home/fonts.ts`, `app/layout.tsx` |
+| Styling | Plain CSS with custom properties. No CSS framework. | `components/home/styles/` (`app/globals.css` is loaded globally but consumed only by `/jual-tanah-bogor`) |
+| Fonts | All locale pages: Newsreader (display, quotes) and Atkinson Hyperlegible Next (text and UI), declared in `components/home/fonts.ts` and applied on the `[locale]` layout wrapper. `/jual-tanah-bogor` (outside i18n) keeps Archivo, Instrument Serif and JetBrains Mono from the root layout. | `components/home/fonts.ts`, `app/[locale]/layout.tsx`, `app/layout.tsx` |
 
 The project has five runtime dependencies: `next`, `react`, `react-dom`, `next-intl` and `three`.
 
@@ -70,12 +70,13 @@ The project has five runtime dependencies: `next`, `react`, `react-dom`, `next-i
 
 ```
 app/
-├── layout.tsx                    Root layout (Archivo, Instrument Serif, JetBrains Mono)
-├── globals.css                   Global styles and tokens
+├── layout.tsx                    Root layout (legacy fonts for /jual-tanah-bogor only)
+├── globals.css                   Legacy global styles and tokens (for /jual-tanah-bogor)
 ├── [locale]/
-│   ├── layout.tsx                <html lang>, metadata, NextIntlClientProvider
+│   ├── layout.tsx                <html lang>, metadata, providers, Redline fonts
 │   ├── page.tsx                  Homepage (see section 5)
-│   ├── not-found.tsx             Locale-aware 404
+│   ├── not-found.tsx             Locale-aware 404 (Redline)
+│   ├── [...rest]/page.tsx        Catch-all → locale 404
 │   ├── case/
 │   │   ├── campaign-forge/
 │   │   ├── myarchery/
@@ -85,6 +86,7 @@ app/
 │   └── writing/
 │       ├── page.tsx
 │       └── [slug]/
+├── not-found.tsx                 Root-level 404 fallback
 ├── api/installs/route.ts         Install count (read-only, cached)
 ├── jual-tanah-bogor/             Standalone landing page, outside i18n
 ├── icon.png                      Favicon
@@ -105,14 +107,18 @@ components/
 │   ├── Ledger.tsx, Help.tsx, Practice.tsx, Work.tsx, Method.tsx,
 │   │   Journey.tsx, Proof.tsx, Record.tsx, Closing.tsx, Offers.tsx,
 │   │   Exhibit.tsx, Redline.tsx
-│   ├── fonts.ts                  Homepage fonts
+│   ├── fonts.ts                  Newsreader + Atkinson, applied on the [locale] layout
 │   ├── useInView.tsx             Viewport hook
 │   ├── hero3d/                   scene.ts, stage.ts, kit.ts, modules/, merge.ts, wires.ts, base.ts, assemble.ts, screens.ts, documents.ts, paperwork.ts, tier.ts
-│   └── styles/                   One CSS file per section, plus tokens.css
+│   └── styles/                   One CSS file per section, plus tokens.css and doc*.css
+├── doc/                          Shared Redline document layer
+│   ├── DocShell.tsx              .home wrapper, skip link, HomeNav, Lamp, grain
+│   ├── DocHero.tsx               Ink hero for case studies, writing and 404
+│   └── OpencodeLive.tsx          Live install count island for OpenCode
 ├── T.tsx                         Inline bilingual copy: <T en="..." id="..." />
-├── Reveal.tsx                    Scroll reveal
-├── LangToggle.tsx, HtmlLang.tsx  Language switching and <html lang>
-└── Case*.tsx                     Case study navigation and primitives
+├── HtmlLang.tsx                  <html lang>
+├── Reveal.tsx                    Scroll reveal (only /jual-tanah-bogor)
+└── CasePrimitives.tsx, CaseFooter.tsx   Shared case study primitives and prev/next footer
 ```
 
 ### Other folders
@@ -164,13 +170,14 @@ Components        <T en="Work" id="Karya" /> renders only the active language
 
 ## 5. Design system
 
-The homepage uses the "Redline" design language. The full rationale, the iteration history and the rules are in [design/landing-redesign.md](design/landing-redesign.md). This section is a pointer, not a copy.
+The homepage and the document pages (case studies, writing and 404) use the "Redline" design language. The full rationale, the iteration history, the 16 Dec 2026 document-pages decision and the rules are in [design/landing-redesign.md](design/landing-redesign.md). This section is a pointer, not a copy.
 
 | Item | Where |
 |------|-------|
 | Homepage tokens (`--bg`, ink, accent, motion) | `components/home/styles/tokens.css`, scoped to `.home` |
 | Light hero stage | `.h-stage--light` in `components/home/styles/tokens.css` (`--bg` #F8F9FB) |
-| Global tokens for other pages | `app/globals.css` |
+| Document pages (case studies, writing, 404) | `.d-*` styles in `components/home/styles/doc.css`, plus page-scoped `doc-*.css` |
+| Legacy styles and tokens consumed only by `/jual-tanah-bogor` | `app/globals.css` (loaded globally; locale pages use `.home` tokens in `tokens.css`) |
 | Atmosphere (aurora, paper, grid) | `components/home/styles/atmos.css` |
 
 Principles in use:
@@ -208,7 +215,7 @@ To add a locale: add it to `locales` in `i18n/config.ts`, create `messages/{code
 
 ### 6.4 Case studies
 
-Four case studies: MyArchery, OpenCode, PRO Archery and CampaignForge. Each is a route under `app/[locale]/case/`. Shared pieces are in `components/CasePrimitives.tsx`, `CaseNav.tsx` and `CaseFooter.tsx`.
+Four case studies: MyArchery, OpenCode, PRO Archery and CampaignForge. Each is a route under `app/[locale]/case/`, a server component with per-locale `generateMetadata`. The writing index/posts and the locale 404 use the same shared Redline document layer: `components/doc/` (`DocShell`, `DocHero`, `OpencodeLive`), `components/CasePrimitives.tsx` and `components/CaseFooter.tsx`, styled by `components/home/styles/doc.css` and the `doc-*.css` files. See [design/landing-redesign.md](design/landing-redesign.md).
 
 ### 6.5 Metadata and search
 
@@ -259,12 +266,12 @@ The site is not hosted on Vercel. Hosting and the deploy script's contents are o
 - **Turbopack and symlinked `node_modules`:** Turbopack fails in a copied build directory when `node_modules` is a symlink. Use `next build --webpack` there.
 - **Turbopack cache corruption:** if the dev server shows "Internal Server Error" with SST file errors, delete `.next/` and restart.
 - **DraftCanvas comment:** the comment in `components/home/DraftCanvas.tsx` says reduced motion shows "one still drawing". The code draws seven static strokes. The code is the reference until the comment is fixed.
-- **Hero height fix not live:** the rules that keep the hero on one screen on short laptop displays (`components/home/styles/hero.css`) are in the working tree, not committed or deployed, as of 2026-12-15.
+- **Hero height fix:** the rules that keep the hero on one screen on short laptop displays (`components/home/styles/hero.css`) were committed to `main` (`f42376b`, plus `9db20f2`); no longer an open working-tree issue.
 - **Real devices not yet checked:** the hero was checked in headless Chromium (Playwright) at 1440, 1920, 1280, 1024, 768 and 390 px with `?tier=low`/`?tier=mid` where applicable, not on a physical tablet or phone, Safari or Firefox.
 - **Reduced motion:** the still frame was checked with emulated `prefers-reduced-motion` in headless Chromium, not with a real OS setting.
-- **Iteration 5 on a feature branch:** the hero paperwork rebuild is committed on `feat/hero3d-premium-fidelity`, not yet merged to `main` or in production.
+- **Iteration 5 merged:** the hero paperwork rebuild was merged to `main` in `c503ad1`; production deployment was not verified here.
 - **Build warnings:** an isolated-copy production build (`next build --webpack`) exits 0 with 23/23 static pages but emits two non-fatal Next font override warnings for Atkinson Hyperlegible Next.
-- **Case study pages** still use the July typography (Archivo, Instrument Serif, JetBrains Mono). This is intentional until an owner decision on the rest of the site.
+- **`/jual-tanah-bogor` remains on the legacy system:** Archivo, Instrument Serif and JetBrains Mono from the root layout, `app/globals.css` and `Reveal.tsx`. It is outside the Redline migration by design.
 
 ---
 
@@ -282,6 +289,7 @@ The site is not hosted on Vercel. Hosting and the deploy script's contents are o
 - [x] Install count API route
 - [x] Deploy to production via GitHub Actions and SSH (`main` → `ltmoerdani.com`), HTTP 200 on `/en` and `/id` on 2026-12-15
 - [x] Favicon (`app/icon.png`)
+- [x] Decide whether the case-page typography changes to the homepage fonts — yes, 16 Dec 2026: case studies, writing and 404 moved to Redline with Newsreader + Atkinson Hyperlegible Next; the legacy trio stays only for `/jual-tanah-bogor` ([design/landing-redesign.md](design/landing-redesign.md))
 
 ### Next
 
@@ -289,7 +297,6 @@ The site is not hosted on Vercel. Hosting and the deploy script's contents are o
 - [ ] Re-run the 5-second test from [landing-audience-audit.md](landing-audience-audit.md) after the visual changes
 - [ ] Real case study data and screenshots (CONTENT-02 in [worklog.md](worklog.md))
 - [ ] OG image and SEO polish (SEO-01, SEO-02 in [worklog.md](worklog.md))
-- [ ] Decide whether the July typography on case pages changes to the homepage fonts
 
 ---
 

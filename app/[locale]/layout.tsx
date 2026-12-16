@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { HtmlLang } from '@/components/HtmlLang';
+import { display, text } from '@/components/home/fonts';
 
 import {
   locales,
@@ -76,7 +77,7 @@ export default async function LocaleLayout({
   setRequestLocale(active);
 
   return (
-    <div lang={localeHtmlLang[active]}>
+    <div lang={localeHtmlLang[active]} className={`${display.variable} ${text.variable}`}>
       <HtmlLang lang={localeHtmlLang[active]} />
       <NextIntlClientProvider>{children}</NextIntlClientProvider>
     </div>

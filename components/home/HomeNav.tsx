@@ -35,7 +35,7 @@ export function HomeNav() {
     const measure = () => {
       frame = 0;
       setScrolled(window.scrollY > 8);
-      const el = document.elementsFromPoint(window.innerWidth / 2, 32).find((n) => !n.closest('.h-nav') && !!n.closest('main, .h-close'));
+      const el = document.elementsFromPoint(window.innerWidth / 2, 32).find((n) => !n.closest('.h-nav') && !!n.closest('main, .h-close, .d-foot'));
       setInk(!!el?.closest('.on-ink'));
     };
     const schedule = () => {
