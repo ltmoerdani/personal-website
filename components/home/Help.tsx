@@ -5,6 +5,7 @@ import './styles/help.css';
 import { Link } from '@/i18n/navigation';
 import { Atmos } from './Atmos';
 import { T } from '@/components/T';
+import { PencilTick } from './Marks';
 
 /**
  * Problems first, in the client's own words. A reader who does not know the
@@ -20,8 +21,8 @@ import { T } from '@/components/T';
  */
 type Problem = {
   key: string;
-  problemEn: string;
-  problemId: string;
+  problemEn: React.ReactNode;
+  problemId: React.ReactNode;
   helpEn: string;
   helpId: string;
   proofEn: string;
@@ -32,8 +33,16 @@ type Problem = {
 const problems: Problem[] = [
   {
     key: 'stock',
-    problemEn: '“Our stock is recorded in different places, and nobody is sure the numbers are right.”',
-    problemId: '“Data stok kami tercatat di banyak tempat, dan tidak ada yang yakin angkanya benar.”',
+    problemEn: (
+      <>
+        “Our stock is recorded in <mark className="h-help__mark">different places</mark>, and nobody is sure the numbers are right.”
+      </>
+    ),
+    problemId: (
+      <>
+        “Data stok kami tercatat di <mark className="h-help__mark">banyak tempat</mark>, dan tidak ada yang yakin angkanya benar.”
+      </>
+    ),
     helpEn:
       'I put one system underneath: stock first, then sales across the stores, then the online shop. Each part uses the same stock list, so everyone works from the same numbers.',
     helpId:
@@ -44,8 +53,16 @@ const problems: Problem[] = [
   },
   {
     key: 'manual',
-    problemEn: '“Running our events still means paper, spreadsheets and checking things by hand.”',
-    problemId: '“Menjalankan acara kami masih pakai kertas, spreadsheet, dan pengecekan manual.”',
+    problemEn: (
+      <>
+        “Running our events still means <mark className="h-help__mark">paper, spreadsheets</mark> and checking things by hand.”
+      </>
+    ),
+    problemId: (
+      <>
+        “Menjalankan acara kami masih pakai <mark className="h-help__mark">kertas, spreadsheet</mark>, dan pengecekan manual.”
+      </>
+    ),
     helpEn:
       'I turn the manual steps into one simple app the team uses on the day. Work that used to take days takes minutes.',
     helpId:
@@ -58,8 +75,16 @@ const problems: Problem[] = [
   },
   {
     key: 'repetitive',
-    problemEn: '“My team spends hours every week on the same repetitive work.”',
-    problemId: '“Tim saya menghabiskan berjam-jam tiap minggu untuk pekerjaan yang itu-itu saja.”',
+    problemEn: (
+      <>
+        “My team spends hours every week on the <mark className="h-help__mark">same repetitive work</mark>.”
+      </>
+    ),
+    problemId: (
+      <>
+        “Tim saya menghabiskan berjam-jam tiap minggu untuk <mark className="h-help__mark">pekerjaan yang itu-itu saja</mark>.”
+      </>
+    ),
     helpEn:
       'I find the steps that repeat and let software do them, so your team spends its time on the work only people can do.',
     helpId:
@@ -70,8 +95,16 @@ const problems: Problem[] = [
   },
   {
     key: 'idea',
-    problemEn: '“We have an idea for an app, but don’t know where to start or whether it’s worth the money.”',
-    problemId: '“Kami punya ide aplikasi, tapi tidak tahu harus mulai dari mana atau apakah sepadan dengan biayanya.”',
+    problemEn: (
+      <>
+        “We have an idea for an app, but <mark className="h-help__mark">don’t know where to start</mark> or whether it’s worth the money.”
+      </>
+    ),
+    problemId: (
+      <>
+        “Kami punya ide aplikasi, tapi <mark className="h-help__mark">tidak tahu harus mulai dari mana</mark> atau apakah sepadan dengan biayanya.”
+      </>
+    ),
     helpEn:
       'We write the problem down in one sentence and test the smallest version first, so you find out whether it works before paying for the full build.',
     helpId:
@@ -81,8 +114,16 @@ const problems: Problem[] = [
   },
   {
     key: 'stuck',
-    problemEn: '“We already paid developers, and the result still isn’t what the business needed.”',
-    problemId: '“Kami sudah membayar developer, tapi hasilnya tetap bukan yang dibutuhkan bisnis.”',
+    problemEn: (
+      <>
+        “We already paid developers, and the result <mark className="h-help__mark">still isn’t what the business needed</mark>.”
+      </>
+    ),
+    problemId: (
+      <>
+        “Kami sudah membayar developer, tapi hasilnya <mark className="h-help__mark">tetap bukan yang dibutuhkan bisnis</mark>.”
+      </>
+    ),
     helpEn:
       'I step in as your part-time head of product: decide what comes first, agree in writing what “finished” looks like, and lead the developers to it.',
     helpId:
@@ -119,18 +160,21 @@ export function Help() {
                   <p className="h-help__do">
                     <T en={p.helpEn} id={p.helpId} />
                   </p>
-                  <p className="h-help__proof">
+                  <div className="h-help__proof">
                     <span className="h-help__label">
+                      <PencilTick />
                       <T en="Done before" id="Pernah dikerjakan" />
                     </span>
-                    {p.href ? (
-                      <Link href={p.href} className="h-link">
+                    <p className="h-help__evidence">
+                      {p.href ? (
+                        <Link href={p.href} className="h-link h-help__proof-link">
+                          <T en={p.proofEn} id={p.proofId} />
+                        </Link>
+                      ) : (
                         <T en={p.proofEn} id={p.proofId} />
-                      </Link>
-                    ) : (
-                      <T en={p.proofEn} id={p.proofId} />
-                    )}
-                  </p>
+                      )}
+                    </p>
+                  </div>
                 </dd>
               </div>
             ))}

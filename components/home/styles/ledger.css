@@ -14,15 +14,43 @@
 .h-ledger__cell + .h-ledger__cell { padding-left: var(--s-5); box-shadow: inset 1px 0 0 var(--line); }
 .h-ledger__value {
   order: 1;
+  display: flex;
+  flex-direction: column;
   font-family: var(--f-display);
   font-size: clamp(2rem, 3vw, 2.875rem);
   line-height: 1;
   letter-spacing: -0.02em;
   font-variation-settings: 'opsz' 72;
 }
+.h-ledger__num { display: block; }
+/* One fixed slot per cell keeps every label on the same baseline. */
+.h-ledger__mark {
+  margin-top: var(--s-4);
+  min-height: 26px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.h-ledger__mark img {
+  display: block;
+  width: auto;
+  height: 22px;
+  max-width: 100%;
+  object-fit: contain;
+}
+.h-ledger__mark svg { width: 20px; height: auto; }
+.h-ledger__mark--vscode svg { width: 22px; height: 22px; }
+.h-ledger__mark--years {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
 .h-ledger__label {
   order: 2;
-  margin-top: var(--s-3);
+  margin-top: var(--s-2);
   font-size: var(--t-xs);
   line-height: 1.4;
   color: var(--text-muted);

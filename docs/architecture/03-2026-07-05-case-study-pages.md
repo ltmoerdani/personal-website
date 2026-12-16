@@ -1,4 +1,4 @@
-**Status:** 🟢 Active
+**Status:** ⚠️ Deprecated
 
 # Case Study Pages Architecture
 
@@ -8,6 +8,8 @@
 **Tags:** #nextjs #routing #case-study #architecture
 
 ---
+
+> **Historical record (2026-07-05).** This implementation record is fully superseded: the CaseNav/LangToggle page skeleton, `CaseStat` accent prop, Instrument Serif quote, screenshot placeholder and `app/case/{slug}/page.tsx` recipe no longer describe the live case studies. Successor: [Document pages on Redline (16 Dec 2026)](../design/landing-redesign.md#document-pages-on-redline-16-dec-2026).
 
 ## Overview
 

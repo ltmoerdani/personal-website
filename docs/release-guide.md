@@ -4,7 +4,7 @@
 
 **Topic:** setup
 **Created:** 2026-07-05
-**Updated:** 2026-12-15
+**Updated:** 2026-12-16
 **Tags:** #deploy #release
 **Supersedes:** —
 
@@ -109,7 +109,7 @@ Consequences for releases:
 - [ ] `package.json` version matches
 - [ ] `npm run build` succeeds
 - [ ] Both `/en` and `/id` render correctly
-- [ ] Fonts loading (homepage: Newsreader, Atkinson Hyperlegible Next; case pages: Archivo, Instrument Serif, JetBrains Mono)
+- [ ] Fonts loading (all locale pages: Newsreader, Atkinson Hyperlegible Next; `/jual-tanah-bogor`: Archivo, Instrument Serif, JetBrains Mono — see [canonical design reference](design/landing-redesign.md))
 - [ ] No console errors
 - [ ] `NEXT_PUBLIC_SITE_URL` set for production
 - [ ] SEO: metadata, hreflang, OG, sitemap
@@ -128,4 +128,4 @@ Consequences for releases:
 
 ---
 
-*Updated: 2026-12-15 • Project: ltmoerdani.com*
+*Updated: 2026-12-16 • Project: ltmoerdani.com*

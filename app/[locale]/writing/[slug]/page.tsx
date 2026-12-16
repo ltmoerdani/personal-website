@@ -4,14 +4,15 @@ import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 
 import { locales, defaultLocale, siteBaseUrl, type Locale } from '@/i18n/config';
-import { CaseNav } from '@/components/CaseNav';
+import { DocShell } from '@/components/doc/DocShell';
+import { DocHero } from '@/components/doc/DocHero';
+import { CaseBand } from '@/components/CasePrimitives';
 import { CaseFooter } from '@/components/CaseFooter';
-import { Reveal } from '@/components/Reveal';
+import { Atmos } from '@/components/home/Atmos';
 import {
   getPostBySlug,
   getAllSlugs,
   formatDate,
-  type BlogPost,
 } from '@/lib/blog';
 
 export function generateStaticParams() {
@@ -68,34 +69,6 @@ export async function generateMetadata({
   };
 }
 
-function SyndicationNote({ post, locale }: { post: BlogPost; locale: Locale }) {
-  if (!post.canonicalUrl || !post.syndicatedFrom) return null;
-  return (
-    <p
-      style={{
-        fontFamily: 'var(--font-jetbrains), monospace',
-        fontSize: 13,
-        color: 'rgba(29,28,26,0.45)',
-        marginTop: 28,
-        lineHeight: 1.6,
-      }}
-    >
-      {locale === 'id'
-        ? `Tulisan ini juga diterbitkan di `
-        : `This post was originally published on `}
-      <a
-        href={post.canonicalUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{ color: 'var(--accent)', textDecoration: 'underline' }}
-      >
-        {post.syndicatedFrom}
-      </a>
-      .
-    </p>
-  );
-}
-
 export default async function BlogPostPage({
   params,
 }: {
@@ -116,12 +89,49 @@ export default async function BlogPostPage({
   const title = active === 'id' ? post.title.id : post.title.en;
   const description =
     active === 'id' ? post.description.id : post.description.en;
-  const category = active === 'id' ? post.category.id : post.category.en;
   const body = active === 'id' ? post.bodyId : post.bodyEn;
+  const readingTime = {
+    en: `${post.readingTime} min read`,
+    id: `${post.readingTime} menit baca`,
+  };
 
   return (
-    <div style={{ background: 'var(--bg)', color: 'var(--ink)', overflowX: 'clip' }}>
-      <CaseNav />
+    <DocShell
+      footer={
+        <CaseFooter
+          prev={{
+            href: '/writing',
+            en: 'All writing',
+            id: 'Semua tulisan',
+          }}
+        />
+      }
+    >
+      <DocHero
+        noteEn={`${post.category.en} · ${formatDate(post.date, 'en')} · ${readingTime.en}`}
+        noteId={`${post.category.id} · ${formatDate(post.date, 'id')} · ${readingTime.id}`}
+        titleEn={post.title.en}
+        titleId={post.title.id}
+        ledeEn={post.description.en}
+        ledeId={post.description.id}
+        meta={
+          post.canonicalUrl && post.syndicatedFrom ? (
+            <>
+              {active === 'id'
+                ? 'Tulisan ini juga diterbitkan di '
+                : 'This post was originally published on '}
+              <a
+                href={post.canonicalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {post.syndicatedFrom}
+              </a>
+              .
+            </>
+          ) : undefined
+        }
+      />
 
       {/* JSON-LD structured data for rich results */}
       <script
@@ -149,133 +159,41 @@ export default async function BlogPostPage({
         }}
       />
 
-      <article>
-        <header
-          style={{
-            maxWidth: 760,
-            margin: '0 auto',
-            padding:
-              'clamp(48px,8vh,90px) clamp(20px,4vw,56px) clamp(32px,5vh,48px)',
-          }}
-        >
-          <Reveal index={0}>
-            <div
-              style={{
-                display: 'flex',
-                gap: 14,
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                marginBottom: 20,
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: 'var(--font-jetbrains), monospace',
-                  fontSize: 12,
-                  letterSpacing: '0.06em',
-                  textTransform: 'uppercase',
-                  color: 'var(--accent)',
-                }}
-              >
-                {category}
-              </span>
-              <span
-                style={{
-                  fontFamily: 'var(--font-jetbrains), monospace',
-                  fontSize: 12,
-                  color: 'rgba(29,28,26,0.4)',
-                }}
-              >
-                {formatDate(post.date, active)} · {post.readingTime}{' '}
-                {active === 'id' ? 'menit baca' : 'min read'}
-              </span>
-            </div>
-            <h1
-              style={{
-                fontFamily: 'var(--font-instrument), serif',
-                fontWeight: 400,
-                fontSize: 'clamp(32px,5vw,54px)',
-                lineHeight: 1.12,
-                letterSpacing: '-0.02em',
-                margin: '0 0 16px',
-              }}
-            >
-              {title}
-            </h1>
-            <p
-              style={{
-                fontSize: 19,
-                lineHeight: 1.6,
-                color: 'rgba(29,28,26,0.55)',
-                maxWidth: 620,
-                margin: 0,
-              }}
-            >
-              {description}
-            </p>
-            <SyndicationNote post={post} locale={active} />
-          </Reveal>
-        </header>
-
-        {post.coverImage && (
-          <div style={{ maxWidth: 1000, margin: '0 auto', padding: '0 clamp(20px,4vw,56px)' }}>
+      {post.coverImage && (
+        <CaseBand>
+          <figure className="d-article__cover">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={post.coverImage}
               alt={title}
-              style={{
-                width: '100%',
-                height: 'auto',
-                borderRadius: 16,
-                marginBottom: 0,
-              }}
+              loading="eager"
+              decoding="async"
             />
+          </figure>
+        </CaseBand>
+      )}
+
+      <section className="d-sec d-article has-atmos">
+        <Atmos grid lamp ruler />
+        <div className="h-frame">
+          <aside className="h-margin">
+            <div className="d-side">
+              {post.tags.length > 0 && (
+                <ul className="d-tags" aria-label={active === 'id' ? 'Tag' : 'Tags'}>
+                  {post.tags.map((tag) => (
+                    <li key={tag} className="d-tag">
+                      #{tag}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </aside>
+          <div className="h-body">
+            <div className="d-prose" dangerouslySetInnerHTML={{ __html: body }} />
           </div>
-        )}
-
-        <div
-          className="ltm-prose"
-          dangerouslySetInnerHTML={{ __html: body }}
-          style={{ maxWidth: 760, margin: '0 auto', padding: 'clamp(40px,6vh,64px) clamp(20px,4vw,56px) 0' }}
-        />
-
-        {post.tags.length > 0 && (
-          <div
-            style={{
-              maxWidth: 760,
-              margin: '0 auto',
-              padding: '24px clamp(20px,4vw,56px) 0',
-              display: 'flex',
-              gap: 8,
-              flexWrap: 'wrap',
-            }}
-          >
-            {post.tags.map((tag) => (
-              <span
-                key={tag}
-                style={{
-                  fontFamily: 'var(--font-jetbrains), monospace',
-                  fontSize: 12,
-                  color: 'rgba(29,28,26,0.5)',
-                  background: 'rgba(29,28,26,0.05)',
-                  padding: '4px 10px',
-                  borderRadius: 6,
-                }}
-              >
-                #{tag}
-              </span>
-            ))}
-          </div>
-        )}
-      </article>
-
-      <CaseFooter
-        prev={{
-          href: '/writing',
-          en: 'All writing',
-          id: 'Semua tulisan',
-        }}
-      />
-    </div>
+        </div>
+      </section>
+    </DocShell>
   );
 }

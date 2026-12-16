@@ -9,6 +9,8 @@
 
 ---
 
+> **Historical record (2026-07-05).** Implementation details below describe the July prototype conversion. The `<Reveal>` extraction, `<LangToggle>` component and root-layout legacy fonts no longer describe the case/writing/404 pages (they survive only for the out-of-scope `/jual-tanah-bogor` page). Current document-page architecture: [Document pages on Redline (16 Dec 2026)](../design/landing-redesign.md#document-pages-on-redline-16-dec-2026).
+
 ## Overview
 
 This document traces the conversion of the ltmoerdani.com portfolio from a self-contained bundled HTML prototype (`prototype/v3/`) to a production Next.js 16 App Router project. It covers what was extracted, how the bundler format was decoded, and the architectural decisions made during conversion.
@@ -149,7 +151,7 @@ We wrapped this pattern in a reusable component:
 <T en="See the work" id="Lihat karya" />
 ```
 
-The CSS visibility rules in `globals.css` are unchanged — they still key off `html[data-lang]`.
+At the time of this conversion the CSS visibility rules in `globals.css` keyed off `html[data-lang]`. That approach was later retired for locale pages; `globals.css` and its legacy variables now serve only `/jual-tanah-bogor`.
 
 ### 3. Scroll Reveal → `<Reveal>` Component
 

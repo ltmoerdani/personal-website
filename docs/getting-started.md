@@ -4,7 +4,7 @@
 
 **Topic:** setup
 **Created:** 2026-07-05
-**Updated:** 2026-12-15
+**Updated:** 2026-12-16
 **Tags:** #nextjs #react #typescript #setup #deploy
 **Supersedes:** —
 
@@ -12,7 +12,7 @@
 
 ## Overview
 
-How to run, edit, and deploy the site. The homepage was rebuilt in December 2026 (see `docs/design/landing-redesign.md`), so the homepage parts below describe the current `components/home/` layout. The July 2026 layout is recorded in `docs/project-context.md`, section 10.
+How to run, edit, and deploy the site. The homepage was rebuilt in December 2026, and on 16 December 2026 the case, writing and 404 pages were brought onto the same Redline system. Both are described in `docs/design/landing-redesign.md`, including its `Document pages on Redline` section. The sections below describe the current `components/home/` and `components/doc/` layout. The July 2026 layout is recorded in `docs/project-context.md`, section 10.
 
 > Personal site of Laksmana (Oci) Tri Moerdani, Fractional CPO, Jakarta.
 
@@ -70,18 +70,19 @@ ltmoerdani/
 │   │   └── case/                  # Case studies: myarchery, opencode, pro-archery, campaign-forge
 │   ├── api/installs/              # Read-only route: VS Code install count for OpenCode
 │   ├── jual-tanah-bogor/          # Standalone landing page, outside i18n
-│   ├── layout.tsx                 # Root passthrough (fonts for the root document)
+│   ├── layout.tsx                 # Root layout, with the legacy fonts for /jual-tanah-bogor
 │   ├── globals.css                # Site-wide tokens and global styles
 │   ├── robots.ts
 │   └── sitemap.ts
 ├── components/
 │   ├── home/                      # Homepage sections, one file each
 │   │   ├── hero3d/                # Hero 3D scene (scene.ts, stage.ts, kit.ts, modules/, wires.ts, …)
-│   │   └── styles/                # One CSS file per section, tokens.css for the homepage
+│   │   └── styles/                # Per-section CSS, plus tokens.css, doc.css and doc-*.css
+│   ├── doc/                       # DocShell, DocHero (and OpencodeLive) for case/writing/404
 │   ├── T.tsx                      # Inline bilingual copy
-│   ├── Reveal.tsx                 # Scroll reveal wrapper
-│   ├── CasePrimitives.tsx, CaseNav.tsx, CaseFooter.tsx
-│   └── LangToggle.tsx, HtmlLang.tsx
+│   ├── Reveal.tsx                 # Scroll reveal (only /jual-tanah-bogor)
+│   ├── CasePrimitives.tsx, CaseFooter.tsx
+│   └── HtmlLang.tsx               # <html lang>
 ├── i18n/
 │   ├── config.ts                  # Locales, base URL (source of truth)
 │   ├── navigation.ts
@@ -156,33 +157,82 @@ export function Help() {
 ```
 
 - Use `<T en="..." id="..." />` for any user-facing text.
-- Sections that scroll in use `Reveal` (`components/Reveal.tsx`), or the scroll-driven CSS in `components/home/styles/`.
-- The design rules for each section (what it is for, which background layers it may use) are in `docs/design/landing-redesign.md`.
+- Homepage sections use the scroll-driven CSS in `components/home/styles/`. `Reveal` (`components/Reveal.tsx`) is used only by `/jual-tanah-bogor`. Document pages use the on-load entrance motion in `doc.css` (`d-rise`/`d-fade`) and `Atmos`.
+- The design rules for each section (what it is for, which background layers it may use), and the 16 December 2026 extension to document pages, are in `docs/design/landing-redesign.md` — see its `Document pages on Redline` section.
 
 ---
 
 ## Adding a Case Study
 
-1. Create `app/[locale]/case/your-slug/page.tsx`
-2. Use the shared primitives:
+Case pages are server components on the shared Redline document layout. Their metadata is generated per locale.
+
+1. Create `app/[locale]/case/your-slug/page.tsx`.
+2. Export `generateStaticParams()` for the locales and an async `generateMetadata({ params })` with the title, description, canonical, alternates and Open Graph for each locale; call `setRequestLocale(locale)` in the page.
+3. Compose the page with `DocShell`, `DocHero` and the shared primitives:
 
 ```tsx
-import { CaseStat, CaseStatGrid, CaseSection, CaseQuote, CaseScreenshot } from '@/components/CasePrimitives';
-import { CaseNav } from '@/components/CaseNav';
+// app/[locale]/case/your-slug/page.tsx
+import type { Metadata } from 'next';
+import { hasLocale } from 'next-intl';
+import { setRequestLocale } from 'next-intl/server';
+import { locales, defaultLocale } from '@/i18n/config';
 import { CaseFooter } from '@/components/CaseFooter';
+import { CaseSection, CaseStatGrid } from '@/components/CasePrimitives';
+import { T } from '@/components/T';
+import { DocShell } from '@/components/doc/DocShell';
+import { DocHero } from '@/components/doc/DocHero';
+import '@/components/home/styles/doc-your-slug.css'; // only if this page needs its own rules
+
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const active = hasLocale(locales, locale) ? locale : defaultLocale;
+  return {
+    title: active === 'id' ? 'Judul' : 'Title',
+    description: active === 'id' ? 'Ringkasan' : 'Summary',
+    // add metadataBase, alternates (canonical/languages/x-default) and openGraph
+  };
+}
+
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
+  return (
+    <DocShell footer={<CaseFooter next={{ href: '/case/another-slug', en: 'Another case', id: 'Kasus lain' }} />}>
+      <DocHero
+        noteEn="Case study"
+        noteId="Studi kasus"
+        titleEn="What was missing"
+        titleId="Yang tidak ditulis"
+        ledeEn="The problem in plain words"
+        ledeId="Masalah dalam bahasa sehari-hari"
+      >
+        <CaseStatGrid>...</CaseStatGrid>
+      </DocHero>
+      <CaseSection titleEn="The decision" titleId="Keputusan">
+        <T en="English copy" id="Teks Indonesia" />
+      </CaseSection>
+    </DocShell>
+  );
+}
 ```
 
-3. Add an entry card in `components/home/Work.tsx`
-4. Link to `/{locale}/case/your-slug`
+4. If the page needs page-only styles, add `components/home/styles/doc-your-slug.css` and import it as above. `DocShell` already loads `tokens.css` and `doc.css`.
+5. Add an entry card in `components/home/Work.tsx`. Use `<T>` for bilingual copy and `Link` from `@/i18n/navigation` for links to other pages.
 
 ---
 
 ## Design Tokens
 
-There are two token files:
+There are two token files and one shared document stylesheet:
 
-- **`app/globals.css`** holds site-wide tokens (`:root`), for example `--accent` and the paper and ink colours used outside the homepage.
-- **`components/home/styles/tokens.css`** holds the homepage tokens, scoped to `.home`: `--bg`, `--text`, `--text-muted`, `--accent` (`#2B45D4`), `--ink-bg`, `--accent-on-ink`, and the spacing, type and motion scales.
+- **`app/globals.css`** holds site-wide tokens (`:root`) loaded on every route, including `--accent` and the variables consumed by `/jual-tanah-bogor`.
+- **`components/home/styles/tokens.css`** holds the tokens scoped to `.home`: `--bg`, `--text`, `--text-muted`, `--accent` (`#2B45D4`), `--ink-bg`, `--accent-on-ink`, and the spacing, type and motion scales. `DocShell` imports it, so the homepage and the case, writing and 404 pages share the same paper and ink colours.
+- **`components/home/styles/doc.css`** holds the shared document styles and entrance motion (`d-rise`/`d-fade`); an individual case can add a scoped `doc-*.css`.
 
 Use tokens in styles. Do not hardcode hex values, except where the design doc names one.
 
@@ -231,4 +281,4 @@ Production builds need `NEXT_PUBLIC_SITE_URL=https://ltmoerdani.com`. The deploy
 
 ---
 
-*Last updated: 2026-12-15*
+*Last updated: 2026-12-16*

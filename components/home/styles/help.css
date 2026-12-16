@@ -1,5 +1,6 @@
-/* Help: the client's problem in their own words, then what I do, then where
-   it was done before. Reuses the practice ledger rows; only the type differs.
+/* Help: three distinct layers — the client's problem in their own words,
+   what I do, then a slip of evidence for "done before". Reuses the practice
+   ledger rows; only the type and the evidence treatment differ.
    Tokens come from ./tokens.css (scoped under .home). */
 
 .h-help__problem {
@@ -13,39 +14,76 @@
   max-width: 24ch;
 }
 
+/* A restrained pencil highlighter over one phrase, never full blue. */
+.h-help__mark {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: inherit;
+  padding: 0.02em 0.12em;
+  margin: 0 -0.04em;
+  border-radius: 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 .h-help__answer {
   margin: 0;
   display: grid;
-  gap: var(--s-3);
+  gap: var(--s-4);
   max-width: 46ch;
 }
 
 .h-help__do {
   margin: 0;
   font-size: var(--t-md);
-  line-height: 1.5;
+  line-height: 1.55;
+  color: var(--text);
 }
 
+/* Evidence slip: a small sheet under edit, set apart from the prose. */
 .h-help__proof {
   margin: 0;
-  font-size: var(--t-sm);
-  line-height: 1.5;
-  color: var(--text-muted);
+  padding: var(--s-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  display: grid;
+  gap: var(--s-2);
+  max-width: 46ch;
 }
 
 .h-help__label {
-  display: block;
-  margin-bottom: var(--s-1);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
   font-size: var(--t-xs);
+  font-weight: 600;
+  line-height: 1.3;
   color: var(--text-muted);
+}
+.h-help__label svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--accent);
+}
+
+.h-help__evidence {
+  margin: 0;
+  font-size: var(--t-sm);
+  line-height: 1.5;
+  color: var(--text);
 }
 
 /* The example is a link where a case study exists: show that it is one. */
-.h-help__proof .h-link {
+.h-help__proof-link {
   color: var(--text);
   text-decoration-color: var(--line);
 }
-.h-help__proof .h-link:hover,
-.h-help__proof .h-link:focus-visible {
+.h-help__proof-link:hover,
+.h-help__proof-link:focus-visible {
   text-decoration-color: currentColor;
+}
+
+@media (max-width: 639px) {
+  .h-help__proof { padding: var(--s-3) var(--s-4); }
 }

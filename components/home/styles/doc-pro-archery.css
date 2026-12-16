@@ -1,0 +1,49 @@
+/* PRO Archery case: the four phases as a ruled ledger, not a set of cards. */
+
+.d-phase-ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1.5px solid var(--text);
+}
+
+.d-phase {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: var(--s-5);
+  align-items: baseline;
+  padding: var(--s-5) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.d-phase__num {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: var(--t-xl);
+  line-height: 1.2;
+  color: var(--accent);
+}
+
+.d-sec__body .d-phase__title {
+  font-size: var(--t-md);
+  color: var(--text);
+}
+
+.d-sec__body .d-phase__body {
+  margin: var(--s-2) 0 0;
+  font-size: var(--t-sm);
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.d-phase--featured {
+  border-bottom-color: var(--accent);
+  border-bottom-width: 1.5px;
+}
+
+@media (max-width: 639px) {
+  .d-phase {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-2);
+  }
+}

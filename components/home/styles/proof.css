@@ -10,16 +10,20 @@
 
 .h-proof__intro { margin-top: var(--s-5); }
 
-/* rating cue: five stars, the score, the platform. The row ends open, so a
-   small platform logo can be dropped at its right edge later without reflow. */
+/* rating cue: a compact chip — five ink stars, the score, and a link to the
+   public profile where these reviews can be checked. No platform mark. */
 .h-proof__rating {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
   gap: var(--s-3);
-  margin-top: var(--s-4);
-  padding-top: var(--s-3);
-  border-top: 1px solid var(--line);
+  margin-top: var(--s-5);
+  padding: var(--s-3) var(--s-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  width: fit-content;
+  max-width: 100%;
 }
 
 .h-proof__stars {
@@ -47,6 +51,14 @@
   font-size: var(--t-xs);
   line-height: 1.4;
   color: var(--text-muted);
+  text-decoration: none;
+}
+
+.h-proof__rating-note:hover,
+.h-proof__rating-note:focus-visible {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 /* ── lead: the one review in display type ──────────────────────────────── */
@@ -134,16 +146,57 @@
   line-height: 1.5;
 }
 
-/* ── attribution: handle, a hairline, then country. Scannable at a glance. */
+/* ── attribution: a real face (or monogram), then the handle and country ── */
 
 .h-proof__cap {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--s-2);
+  align-items: center;
+  gap: var(--s-3);
   margin: var(--s-4) 0 0;
   font-size: var(--t-sm);
   color: var(--text-muted);
+}
+
+.h-proof__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.h-proof__avatar--mono {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: var(--t-md);
+  color: var(--text-muted);
+}
+
+.h-proof__lead .h-proof__avatar {
+  width: 40px;
+  height: 40px;
+}
+
+.h-proof__item .h-proof__avatar {
+  width: 28px;
+  height: 28px;
+}
+
+.h-proof__item .h-proof__avatar--mono {
+  font-size: var(--t-sm);
+}
+
+.h-proof__who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
 .h-proof__name {
@@ -154,14 +207,15 @@
 .h-proof__where {
   display: inline-flex;
   align-items: center;
-  gap: var(--s-2);
+  gap: 6px;
+  font-size: var(--t-xs);
+  color: var(--text-muted);
 }
 
-.h-proof__where::before {
-  content: '';
-  width: 1px;
-  height: 0.8em;
-  background: var(--line);
+.h-proof__flag {
+  width: 18px;
+  height: 12px;
+  flex: none;
 }
 
 /* items in a row stretch to the tallest quote, so the attribution sits at the
@@ -210,7 +264,10 @@
 /* ── phones: tighter rhythm, the mark sits in the line, the note wraps ─── */
 
 @media (max-width: 639px) {
-  .h-proof__rating { margin-top: var(--s-4); }
+  .h-proof__rating {
+    margin-top: var(--s-4);
+    width: 100%;
+  }
   .h-proof__rating-note {
     flex-basis: 100%;
     padding-left: 0;
