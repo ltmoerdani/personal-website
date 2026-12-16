@@ -40,7 +40,8 @@ const awards: Award[] = [
     href: 'https://hacktoskill.com/opsteam/APAC2026/Laksmana_Tri_Moerdani_Novaliners_MeetTheBuilders.webm',
     linkEn: 'Watch the 90-second entry video ↗',
     linkId: 'Tonton video pengajuan 90 detik ↗',
-    // No mark here: the issued badge below the table is this entry's artifact.
+    // Hack2skill issuer mark: official brand asset, added at owner's request 16 Dec 2026.
+    mark: { src: '/logos/record/hack2skill.svg', w: 405, h: 152 },
   },
   {
     year: '2023',

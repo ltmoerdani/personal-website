@@ -136,7 +136,7 @@
     'body body'
     'meta meta';
   column-gap: var(--s-6);
-  row-gap: var(--s-3);
+  row-gap: var(--s-4);
   color: var(--text);
 }
 .h-work__title {
@@ -149,8 +149,36 @@
   transition: transform var(--dur) var(--ease-out);
 }
 .h-work__sub { color: var(--text-muted); font-style: italic; }
-.h-work__body { grid-area: body; color: var(--text); max-width: 52ch; }
-.h-work__meta { grid-area: meta; font-size: var(--t-xs); color: var(--text-muted); }
+.h-work__body {
+  grid-area: body;
+  color: var(--text);
+  font-size: var(--t-md);
+  line-height: 1.55;
+  max-width: 52ch;
+}
+.h-work__meta {
+  grid-area: meta;
+  margin-top: var(--s-2);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: var(--s-2);
+  font-size: var(--t-xs);
+  color: var(--text-muted);
+}
+.h-work__kind { line-height: 1.45; max-width: 52ch; }
+.h-work__proof {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+.h-work__proof svg { width: 15px; height: 15px; flex: none; color: var(--accent); }
 .h-work__go {
   grid-area: go;
   justify-self: end;

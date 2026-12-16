@@ -8,6 +8,7 @@ import { T } from '@/components/T';
 import { useInstallCount, formatInstalls } from '@/lib/useInstallCount';
 import { Exhibit } from './Exhibit';
 import { Atmos } from './Atmos';
+import { PencilTick } from './Marks';
 
 /* ── Featured: PRO Archery, four phases in order ─────────────────────── */
 
@@ -147,8 +148,10 @@ type Entry = {
   title: React.ReactNode;
   bodyEn: string;
   bodyId: string;
-  metaEn: string;
-  metaId: string;
+  kindEn: string;
+  kindId: string;
+  proofEn?: string;
+  proofId?: string;
   href?: string;
   external?: boolean;
   /** Spans both columns: the book closes the index. */
@@ -168,8 +171,10 @@ function useEntries(): Entry[] {
         'Archery clubs use it to run their competitions: archers sign up, scores are entered, rankings appear. Most clubs in Indonesia now run their events on it. Built from inside the sport: I am a licensed archery judge.',
       bodyId:
         'Klub panahan memakainya untuk menjalankan kompetisi: atlet mendaftar, skor dicatat, peringkat langsung tampil. Kini mayoritas klub panahan Indonesia menjalankan event-nya di sini. Dibangun dari dalam olahraganya: saya juri panahan berlisensi.',
-      metaEn: 'Sports app for clubs and event organisers. 8,000+ active users.',
-      metaId: 'Aplikasi olahraga untuk klub dan panitia. 8.000+ pengguna aktif.',
+      kindEn: 'Sports app for clubs and event organisers.',
+      kindId: 'Aplikasi olahraga untuk klub dan panitia.',
+      proofEn: '8,000+ active users.',
+      proofId: '8.000+ pengguna aktif.',
       href: '/case/myarchery',
       exhibit: {
         id: 'myarchery',
@@ -187,8 +192,8 @@ function useEntries(): Entry[] {
         'For people who earn a commission by promoting other companies’ products. Describe the product once, and it writes 5 ads, 5 sales pages and 3 welcome emails, then sets them up on three platforms in one click. Built in two weeks.',
       bodyId:
         'Untuk orang yang mendapat komisi dari mempromosikan produk perusahaan lain. Cukup jelaskan produknya sekali, lalu alat ini menulis 5 iklan, 5 halaman penjualan, dan 3 email sambutan, kemudian memasangnya di tiga platform dalam satu klik. Dibangun dalam dua minggu.',
-      metaEn: 'AI tool. Sends the work to Meta (Facebook and Instagram ads), Vercel (web pages) and Brevo (email).',
-      metaId: 'Alat AI. Hasilnya dikirim ke Meta (iklan Facebook dan Instagram), Vercel (halaman web), dan Brevo (email).',
+      kindEn: 'AI tool. Sends the work to Meta (Facebook and Instagram ads), Vercel (web pages) and Brevo (email).',
+      kindId: 'Alat AI. Hasilnya dikirim ke Meta (iklan Facebook dan Instagram), Vercel (halaman web), dan Brevo (email).',
       href: '/case/campaign-forge',
       exhibit: {
         id: 'campaignforge',
@@ -210,8 +215,10 @@ function useEntries(): Entry[] {
         'A free add-on for programmers. It lets them use 30+ of the newest AI models inside the coding assistant they already use, for a fraction of what the paid plan costs. Nothing new to learn.',
       bodyId:
         'Add-on gratis untuk programmer. Mereka bisa memakai 30+ model AI terbaru di dalam asisten coding yang sudah mereka pakai, dengan biaya jauh di bawah paket berbayarnya. Tidak ada yang perlu dipelajari ulang.',
-      metaEn: `Free, open-source tool for GitHub Copilot Chat. ${n} installs, rated 5.0.`,
-      metaId: `Alat open source gratis untuk GitHub Copilot Chat. ${n} instalasi, rating 5.0.`,
+      kindEn: 'Free, open-source tool for GitHub Copilot Chat.',
+      kindId: 'Alat open source gratis untuk GitHub Copilot Chat.',
+      proofEn: `${n} installs, rated 5.0.`,
+      proofId: `${n} instalasi, rating 5.0.`,
       href: '/case/opencode',
       exhibit: {
         id: 'opencode',
@@ -229,8 +236,8 @@ function useEntries(): Entry[] {
         'Many Indonesian small businesses sell through WhatsApp. Blazz helps them keep up with customer chats: the AI suggests a reply, and a person puts it in and sends it.',
       bodyId:
         'Banyak UKM Indonesia berjualan lewat WhatsApp. Blazz membantu mereka melayani chat pelanggan: AI mengusulkan balasan, lalu orangnya memasukkan dan mengirim.',
-      metaEn: 'WhatsApp software for small businesses.',
-      metaId: 'Software WhatsApp untuk UKM.',
+      kindEn: 'WhatsApp software for small businesses.',
+      kindId: 'Software WhatsApp untuk UKM.',
       exhibit: {
         id: 'blazz',
         letter: 'E',
@@ -251,8 +258,8 @@ function useEntries(): Entry[] {
         "Helps Indonesia’s national roads authority keep track of road and bridge conditions, so damage gets reported instead of overlooked. A bridge nobody reports stays broken.",
       bodyId:
         'Membantu Ditjen Bina Marga memantau kondisi jalan dan jembatan nasional, supaya kerusakan tercatat dan tidak terlewat. Jembatan yang tidak dilaporkan akan tetap rusak.',
-      metaEn: 'Government, monitoring screen with field sensors.',
-      metaId: 'Pemerintahan, layar pemantauan dengan sensor lapangan.',
+      kindEn: 'Government, monitoring screen with field sensors.',
+      kindId: 'Pemerintahan, layar pemantauan dengan sensor lapangan.',
     },
     {
       key: 'novaliners',
@@ -261,8 +268,10 @@ function useEntries(): Entry[] {
         'Helps a business owner decide what to do next to grow sales. It looks at what is known about the business, points out what is still unknown, and suggests one next step it can justify.',
       bodyId:
         'Membantu pemilik usaha memutuskan langkah berikutnya untuk menaikkan penjualan. Alat ini membaca apa yang sudah diketahui tentang usahanya, menunjukkan apa yang belum diketahui, lalu menyarankan satu langkah yang bisa dipertanggungjawabkan.',
-      metaEn: 'Decision tool built on Google’s AI (Gemini). AI Builder Cup 2026 entry.',
-      metaId: 'Alat bantu keputusan dengan AI Google (Gemini). Peserta AI Builder Cup 2026.',
+      kindEn: 'Decision tool built on Google’s AI (Gemini).',
+      kindId: 'Alat bantu keputusan dengan AI Google (Gemini).',
+      proofEn: 'AI Builder Cup 2026 entry.',
+      proofId: 'Peserta AI Builder Cup 2026.',
       href: 'https://novaliners-4sphntnsyq-et.a.run.app',
       external: true,
     },
@@ -272,8 +281,10 @@ function useEntries(): Entry[] {
       bodyEn:
         'A 7-day method to check whether people will pay for a business idea, before you spend money building it.',
       bodyId: 'Metode 7 hari untuk mengecek apakah orang mau membayar sebuah ide bisnis, sebelum uang keluar untuk membangunnya.',
-      metaEn: 'Book. validasiidebisnis.com',
-      metaId: 'Buku. validasiidebisnis.com',
+      kindEn: 'Book.',
+      kindId: 'Buku.',
+      proofEn: 'validasiidebisnis.com',
+      proofId: 'validasiidebisnis.com',
       href: 'https://validasiidebisnis.com',
       external: true,
       wide: true,
@@ -302,7 +313,15 @@ function Row({ e }: { e: Entry }) {
         <T en={e.bodyEn} id={e.bodyId} />
       </span>
       <span className="h-work__meta">
-        <T en={e.metaEn} id={e.metaId} />
+        <span className="h-work__kind">
+          <T en={e.kindEn} id={e.kindId} />
+        </span>
+        {e.proofEn && (
+          <span className="h-work__proof">
+            <PencilTick />
+            <T en={e.proofEn} id={e.proofId ?? e.proofEn} />
+          </span>
+        )}
       </span>
       <span className="h-work__go" aria-hidden="true">
         {e.href ? (e.external ? '↗' : '→') : ''}

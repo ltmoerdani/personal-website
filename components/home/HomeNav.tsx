@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import { T } from '@/components/T';
+import { FlagEn, FlagId } from './Marks';
 
 const sections = [
   { id: 'help', en: 'How I help', idn: 'Yang saya bantu' },
@@ -124,15 +125,18 @@ export function HomeNav() {
     </li>
   );
 
+  const nextLocale = locale === 'en' ? 'id' : 'en';
   const lang = (
-    <div className="h-nav__lang" role="group" aria-label={locale === 'id' ? 'Bahasa' : 'Language'}>
-      <Link href={pathname} locale="en" hrefLang="en" lang="en" aria-current={locale === 'en' ? 'true' : undefined}>
-        EN
-      </Link>
-      <Link href={pathname} locale="id" hrefLang="id" lang="id" aria-current={locale === 'id' ? 'true' : undefined}>
-        ID
-      </Link>
-    </div>
+    <Link
+      href={pathname}
+      locale={nextLocale}
+      hrefLang={nextLocale}
+      className="h-nav__lang"
+      aria-label={locale === 'en' ? 'Switch to Bahasa Indonesia' : 'Ganti ke English'}
+      title={nextLocale === 'id' ? 'Bahasa Indonesia' : 'English'}
+    >
+      {nextLocale === 'id' ? <FlagId /> : <FlagEn />}
+    </Link>
   );
 
   const mark = onHome ? (
@@ -199,8 +203,6 @@ export function HomeNav() {
           {writing(() => setOpen(false))}
           {links(sections.slice(3), () => setOpen(false))}
         </ul>
-        {/* Below 560px the bar has no language toggle, so it lives here. */}
-        <div className="h-nav__sheet-lang">{lang}</div>
       </div>
     </nav>
   );

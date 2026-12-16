@@ -35,16 +35,9 @@ const entries: Entry[] = [
     marks: [{ src: '/logos/timeline/reka-cipta-digital.png', w: 816, h: 156 }],
   },
   {
-    from: '2020', to: '2021', roleEn: 'Head of Product', roleId: 'Head of Product', org: 'Plaza Digital Solusi',
-    en: '40% more people using the product; new versions shipped in half the time. Less a big strategy than a string of small experiments, most of which worked.',
-    id: 'Pemakai produk naik 40%; versi baru selesai dalam separuh waktu. Bukan strategi besar, tapi serangkaian percobaan kecil yang kebanyakan berhasil.',
-    // Owner-supplied file (Dropbox, 14 Dec 2026): full lockup, mark and name.
-    marks: [{ src: '/logos/timeline/plaza-digital-solusi.png', w: 560, h: 166, lockup: true }],
-  },
-  {
-    from: '2018', to: '2020', roleEn: 'Product Manager', roleId: 'Product Manager', org: 'Plaza Digital Solusi',
-    en: 'MyHalalTrip and Pesantren Go Digital (with Telkom Indonesia). Users ranged from people on apps every day to people holding a smartphone for the first time. +35% active users.',
-    id: 'MyHalalTrip dan Pesantren Go Digital (bersama Telkom Indonesia). Pengguna dari yang fasih aplikasi sampai pertama kali pegang smartphone. Pengguna aktif +35%.',
+    from: '2018', to: '2021', roleEn: 'Product Manager → Head of Product', roleId: 'Product Manager → Head of Product', org: 'Plaza Digital Solusi',
+    en: 'MyHalalTrip and Pesantren Go Digital (with Telkom Indonesia): users ranged from people on apps every day to people holding a smartphone for the first time, and active users grew 35%. As Head of Product, 40% more people used the product and new versions shipped in half the time: less one big strategy than a string of small experiments, most of which worked.',
+    id: 'MyHalalTrip dan Pesantren Go Digital (bersama Telkom Indonesia): pengguna dari yang fasih aplikasi sampai pertama kali pegang smartphone, dengan pengguna aktif +35%. Sebagai Head of Product, pemakai produk naik 40% dan versi baru selesai dalam separuh waktu: bukan satu strategi besar, melainkan rangkaian percobaan kecil yang sebagian besar berhasil.',
     // Owner-supplied file (Dropbox, 14 Dec 2026): full lockup, mark and name.
     marks: [{ src: '/logos/timeline/plaza-digital-solusi.png', w: 560, h: 166, lockup: true }],
   },
