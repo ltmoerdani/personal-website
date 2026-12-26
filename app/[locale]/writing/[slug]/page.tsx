@@ -162,10 +162,14 @@ export default async function BlogPostPage({
       {post.coverImage && (
         <CaseBand>
           <figure className="d-article__cover">
+            {/* The cover repeats the title shown in the hero above, so it is
+                decorative: empty alt, with width/height reserving its space. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={post.coverImage}
-              alt={title}
+              alt=""
+              width={1000}
+              height={420}
               loading="eager"
               decoding="async"
             />
@@ -173,19 +177,18 @@ export default async function BlogPostPage({
         </CaseBand>
       )}
 
-      <section className="d-sec d-article has-atmos">
+      <article className="d-sec d-article has-atmos">
         <Atmos grid lamp ruler />
         <div className="h-frame">
           <aside className="h-margin">
             <div className="d-side">
               {post.tags.length > 0 && (
-                <ul className="d-tags" aria-label={active === 'id' ? 'Tag' : 'Tags'}>
-                  {post.tags.map((tag) => (
-                    <li key={tag} className="d-tag">
-                      #{tag}
-                    </li>
-                  ))}
-                </ul>
+                <p className="h-note">
+                  <span className="h-sr">
+                    {active === 'id' ? 'Tag: ' : 'Tags: '}
+                  </span>
+                  {post.tags.join(' · ')}
+                </p>
               )}
             </div>
           </aside>
@@ -193,7 +196,7 @@ export default async function BlogPostPage({
             <div className="d-prose" dangerouslySetInnerHTML={{ __html: body }} />
           </div>
         </div>
-      </section>
+      </article>
     </DocShell>
   );
 }

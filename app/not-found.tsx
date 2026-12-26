@@ -17,21 +17,22 @@ export default function RootNotFound() {
           <Atmos aurora vignette grid lamp />
           <div className="h-frame">
             <aside className="h-margin">
-              <p className="h-note">Error 404 · Page not found</p>
+              <p className="h-note">Page not found</p>
             </aside>
             <div className="h-body">
               <h1 className="d-404__code">
                 4<span>0</span>4
               </h1>
               <p className="d-hero__lede">
-                This page drifted off-route. The work is still where it was.
+                This address does not lead to a page. The work is still on the
+                home page.
               </p>
               <div className="d-hero__actions">
                 <a href="/" className="h-btn h-btn--primary">
-                  <span aria-hidden="true">←</span> Back home
+                  Go to the home page
                 </a>
-                <a href="/#work" className="h-btn">
-                  See the work <span className="h-arrow" aria-hidden="true">→</span>
+                <a href="/writing" className="h-btn">
+                  Read the writing
                 </a>
               </div>
             </div>

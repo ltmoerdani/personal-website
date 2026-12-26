@@ -92,7 +92,11 @@ export default async function CampaignForgeCase({
         }
       >
         <CaseStatGrid>
-          <CaseStat value="5 hrs" labelEn="Down to minutes per package" labelId="Jadi menit per paket" />
+          <CaseStat
+            value="2.5 hrs"
+            labelEn="Package build time, down from 5"
+            labelId="Waktu produksi paket, dari 5 jam"
+          />
           <CaseStat value="3" labelEn="Platform deploys in one click" labelId="Deploy platform dalam satu klik" />
           <CaseStat value="96%" labelEn="Message consistency score" labelId="Skor konsistensi pesan" />
           <CaseStat value="2 wks" labelEn="From research to working prototype" labelId="Dari riset ke prototipe" />
@@ -102,6 +106,8 @@ export default async function CampaignForgeCase({
       <CaseBand>
         <CaseFigure
           src="/campaignforge-landing.png"
+          width={2880}
+          height={1800}
           altEn="CampaignForge landing page — hero with pitch metrics: 5 hrs to minutes, 2× throughput, 96% angle match"
           altId="Halaman landing CampaignForge — hero dengan metrik pitch: 5 jam jadi menit, throughput 2×, kecocokan angle 96%"
           captionEn="CampaignForge landing page, built as an internal pitch deck"
@@ -137,6 +143,8 @@ export default async function CampaignForgeCase({
       <CaseBand>
         <CaseFigure
           src="/campaignforge-problem.png"
+          width={2880}
+          height={1800}
           altEn="CampaignForge problem section — three pain cards: copywriter bottleneck, LP dev time, message drift"
           altId="Bagian masalah CampaignForge — tiga kartu pain: bottleneck copywriter, waktu dev LP, pesan yang drift"
           captionEn="The three structural pains: copywriter bottleneck, LP dev time, message drift"
@@ -165,6 +173,8 @@ export default async function CampaignForgeCase({
       <CaseBand>
         <CaseFigure
           src="/campaignforge-showcase.png"
+          width={2880}
+          height={1800}
           altEn="CampaignForge solution section — faux app frame showing generated output with 4 tabs"
           altId="Bagian solusi CampaignForge — bingkai aplikasi tiruan yang menampilkan hasil generate dengan 4 tab"
           captionEn="One brief in, three assets out — all on the same page"
@@ -190,6 +200,8 @@ export default async function CampaignForgeCase({
       <CaseBand>
         <CaseFigure
           src="/campaignforge-app-idle.png"
+          width={2880}
+          height={1800}
           altEn="CampaignForge app — brief form with 5 fields and sample topic picker"
           altId="Aplikasi CampaignForge — form brief dengan 5 field dan pemilih topik contoh"
           captionEn="The brief form — five fields, one Generate button, sample topics for quick testing"
@@ -218,6 +230,8 @@ export default async function CampaignForgeCase({
       <CaseBand>
         <CaseFigure
           src="/campaignforge-impact.png"
+          width={2880}
+          height={1800}
           altEn="CampaignForge impact section — before/after comparison showing 50 hours saved per month"
           altId="Bagian dampak CampaignForge — perbandingan sebelum/sesudah yang menunjukkan 50 jam hemat per bulan"
           captionEn="The math: 20 campaigns/month × 5 hours = 100 hours of production. CampaignForge cuts that in half."
@@ -246,6 +260,8 @@ export default async function CampaignForgeCase({
       <CaseBand>
         <CaseFigure
           src="/campaignforge-stack.png"
+          width={2880}
+          height={1800}
           altEn="CampaignForge how-it-works page — under the hood section showing each vendor, role, and why it was picked"
           altId="Halaman cara kerja CampaignForge — bagian under the hood yang menampilkan tiap vendor, peran, dan alasan pemilihannya"
           captionEn="The transparency page — every vendor, component, and MVP status badge"
@@ -316,6 +332,8 @@ export default async function CampaignForgeCase({
       <CaseBand>
         <CaseFigure
           src="/campaignforge-howitworks.png"
+          width={2880}
+          height={1800}
           altEn="CampaignForge how-it-works page — setup guide with 4 steps and honest MVP status badges"
           altId="Halaman cara kerja CampaignForge — panduan setup dengan 4 langkah dan badge status MVP yang jujur"
           captionEn="How it works page — setup guide and technical transparency with MVP status badges"

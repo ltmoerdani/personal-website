@@ -24,6 +24,7 @@
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--text-muted);
+  font-variant-numeric: tabular-nums lining-nums;
 }
 .ma-row h3 {
   margin: 0;
@@ -174,10 +175,6 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: var(--s-2) var(--s-3);
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  background: var(--surface);
 }
 .ma-badge img {
   display: block;

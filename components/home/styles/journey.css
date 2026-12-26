@@ -62,7 +62,6 @@
     background: var(--accent-on-ink);
     transform-origin: top;
     transform: scaleY(var(--jp, 0));
-    box-shadow: 0 0 12px rgba(157, 176, 255, 0.6);
   }
 }
 .h-journey__item {

@@ -77,13 +77,37 @@ export function HomeNav() {
   }, [open]);
 
   // Mobile sheet: Escape closes and returns focus to the Menu button,
-  // page doesn't scroll behind it.
+  // page doesn't scroll behind it. Tab stays inside the sheet while it is
+  // open, so keyboard users cannot land on the page underneath.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      setOpen(false);
-      menuRef.current?.focus();
+      if (e.key === 'Escape') {
+        setOpen(false);
+        menuRef.current?.focus();
+        return;
+      }
+      if (e.key !== 'Tab' || !sheetRef.current) return;
+      // The sheet's links plus the Menu/Close toggle in the bar: the toggle must
+      // stay reachable, or a keyboard user cannot close the sheet again.
+      const targets = [
+        ...(menuRef.current ? [menuRef.current] : []),
+        ...Array.from(
+          sheetRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
+        ),
+      ];
+      const first = targets[0];
+      const last = targets[targets.length - 1];
+      const active = document.activeElement;
+      if (!first || !last) return;
+      const outside = !sheetRef.current.contains(active) && active !== menuRef.current;
+      if (e.shiftKey && (active === first || outside)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || outside)) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener('keydown', onKey);
     document.documentElement.style.overflow = 'hidden';

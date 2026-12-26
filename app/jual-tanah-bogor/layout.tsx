@@ -177,6 +177,65 @@ const breadcrumbStructuredData = {
   ],
 };
 
+const landStyles = `
+  .land-root a:focus-visible,
+  .land-root button:focus-visible,
+  .land-root [tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .land-root .land-hero a:focus-visible,
+  .land-root .land-hero button:focus-visible {
+    outline-color: #ffffff;
+  }
+  .land-root .land-touch {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .land-root .land-skip {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 200;
+    padding: 10px 16px;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 8px;
+    font-family: var(--font-jetbrains), monospace;
+    font-size: 13px;
+    transition: top 0.15s ease;
+  }
+  .land-root .land-skip:focus,
+  .land-root .land-skip:focus-visible {
+    top: 12px;
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+  .land-root .land-quiet-link { transition: color 0.15s ease; }
+  .land-root .land-quiet-link:hover { color: var(--accent); }
+  .land-root .land-cta { transition: background-color 0.15s ease; }
+  .land-root .land-cta:hover { background-color: #27503f; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    .land-root { scroll-behavior: auto; }
+    .land-root [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    .land-root *,
+    .land-root *::before,
+    .land-root *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+`;
+
 export default function JualTanahLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
@@ -192,6 +251,7 @@ export default function JualTanahLayout({ children }: { children: React.ReactNod
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }}
       />
+      <style>{landStyles}</style>
       {children}
     </>
   );

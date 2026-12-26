@@ -91,8 +91,7 @@
 .h-atmos__aurora i:nth-child(2) { --c: #1B6FD0; --sz: 52vmax; --o: 0.38; --d: 41s; --dl: -12s; right: -20%; top: 8%; }
 .h-atmos__aurora i:nth-child(3) { --c: #5A3FD8; --sz: 46vmax; --o: 0.3; --d: 47s; --dl: -24s; left: 28%; bottom: -30%; }
 .has-atmos.is-off .h-atmos__aurora i,
-.has-atmos.is-off .h-practice__spin,
-.has-atmos.is-off .h-close__mail { animation-play-state: paused; }
+.has-atmos.is-off .h-practice__spin { animation-play-state: paused; }
 @keyframes h-drift {
   0%   { transform: translate3d(0, 0, 0) scale(1); }
   50%  { transform: translate3d(6vw, 4vh, 0) scale(1.08); }

@@ -135,6 +135,8 @@ type Feature = {
   mediaAltId?: string;
   mediaCaptionEn?: string;
   mediaCaptionId?: string;
+  mediaWidth?: number;
+  mediaHeight?: number;
 };
 
 const features: Feature[] = [
@@ -151,6 +153,8 @@ const features: Feature[] = [
     mediaAltId: 'Ruang kontrol skor live dan operasi di lokasi',
     mediaCaptionEn: 'Live score control plus venue-side operations',
     mediaCaptionId: 'Kontrol live score plus operasi di venue',
+    mediaWidth: 2656,
+    mediaHeight: 1154,
   },
   {
     num: '02',
@@ -203,6 +207,8 @@ const features: Feature[] = [
       'Tampilan peringkat dan leaderboard Jakarta Series di laptop dan ponsel',
     mediaCaptionEn: 'Leaderboard layer that made multi-series competition traceable',
     mediaCaptionId: 'Lapisan leaderboard yang membuat kompetisi multi-series bisa dilacak',
+    mediaWidth: 2864,
+    mediaHeight: 1100,
   },
   {
     num: '07',
@@ -337,13 +343,21 @@ export default async function MyArcheryCase({
       }
     >
       <DocHero
-        noteEn="Case study · Co-Founder & builder · Side project → market standard"
-        noteId="Studi kasus · Founder & builder · Proyek sampingan → standar pasar"
+        noteEn="Case study · Co-founder and builder · Side project, now market standard"
+        noteId="Studi kasus · Co-founder dan builder · Proyek sampingan, kini standar pasar"
         titleEn="MyArchery.id"
         titleId="MyArchery.id"
         ledeEn={ledeEn}
         ledeId={ledeId}
-        logo={<img src="/myarchery-logo.svg" alt="MyArchery.id" />}
+        logo={
+          <img
+            src="/myarchery-logo.svg"
+            alt=""
+            aria-hidden="true"
+            width={181}
+            height={35}
+          />
+        }
       >
         <CaseStatGrid>
           <CaseStat value="8,000+" labelEn="Active users" labelId="Pengguna aktif" />
@@ -401,8 +415,8 @@ export default async function MyArcheryCase({
           src="/myarchery-inside-sport-judge-portrait.png"
           altEn="Portrait during on-site judging duty at an archery event"
           altId="Potret saat bertugas sebagai juri di lokasi event panahan"
-          width={768}
-          height={768}
+          width={1454}
+          height={1464}
           captionEn="On-site judge perspective, close to daily event operations"
           captionId="Perspektif juri di lapangan, dekat dengan operasi event harian"
         />
@@ -410,8 +424,8 @@ export default async function MyArcheryCase({
           src="/myarchery-inside-sport-field-operations-view.png"
           altEn="Field operations view from judge and organizer desk during competition day"
           altId="Sudut pandang operasi lapangan dari meja juri dan organizer saat hari kompetisi"
-          width={768}
-          height={768}
+          width={1354}
+          height={1446}
           captionEn="Judge and organizer desk view when competition is running"
           captionId="Sudut pandang meja juri dan organizer saat kompetisi berjalan"
         />
@@ -419,8 +433,8 @@ export default async function MyArcheryCase({
           src="/myarchery-inside-sport-target-line-judging.png"
           altEn="Judge at the target line validating arrows and recording results"
           altId="Juri di garis target memvalidasi anak panah dan mencatat hasil"
-          width={768}
-          height={768}
+          width={1392}
+          height={1374}
           captionEn="Target-line judging: validation and score integrity"
           captionId="Penjurian di garis target: validasi dan integritas skor"
         />
@@ -428,8 +442,8 @@ export default async function MyArcheryCase({
           src="/myarchery-inside-sport-judge-lane-19.png"
           altEn="Judge lane assignment during live competition session"
           altId="Penugasan lane juri saat sesi kompetisi berlangsung"
-          width={768}
-          height={768}
+          width={1454}
+          height={1464}
           captionEn="Live lane assignment and scoring supervision on the field"
           captionId="Pengawasan lane dan skoring langsung di lapangan"
         />
@@ -437,8 +451,8 @@ export default async function MyArcheryCase({
           src="/myarchery-inside-sport-laptop-ops-desk.png"
           altEn="Operating laptop desk during live event execution"
           altId="Meja kerja laptop saat event berjalan langsung"
-          width={1200}
-          height={1600}
+          width={1204}
+          height={1200}
           captionEn="Live operations desk: monitoring and updating event flow"
           captionId="Meja operasi live: monitoring dan update alur event"
         />
@@ -446,8 +460,8 @@ export default async function MyArcheryCase({
           src="/myarchery-inside-sport-laptop-printer-station.png"
           altEn="Laptop and printer station used to support field logistics"
           altId="Stasiun laptop dan printer untuk mendukung logistik lapangan"
-          width={1245}
-          height={1622}
+          width={1220}
+          height={1302}
           captionEn="Field logistics station for documents and technical support"
           captionId="Pos logistik lapangan untuk dokumen dan dukungan teknis"
         />
@@ -596,8 +610,8 @@ export default async function MyArcheryCase({
           src="/myarchery-dashboard-scoring-suite-v2.png"
           altEn="MyArchery organizer dashboard and scoring suite used in live competitions"
           altId="Dashboard organizer dan rangkaian skoring MyArchery yang dipakai dalam kompetisi langsung"
-          width={1460}
-          height={1450}
+          width={1298}
+          height={920}
           captionEn="Organizer dashboard and scoring surfaces used on event day"
           captionId="Dashboard organizer dan permukaan skoring yang dipakai saat hari-H"
         />
@@ -628,15 +642,15 @@ export default async function MyArcheryCase({
           src="/myarchery-poster-jakarta-series-2022.png"
           altEn="Jakarta Series 2022 competition campaign poster"
           altId="Poster kampanye kompetisi Jakarta Series 2022"
-          width={640}
-          height={850}
+          width={610}
+          height={854}
         />
         <CaseFigure
           src="/myarchery-poster-west-java-league-2023.png"
           altEn="West Java Archery League 2023 campaign poster"
           altId="Poster kampanye West Java Archery League 2023"
-          width={640}
-          height={850}
+          width={626}
+          height={854}
         />
       </CaseFigureGrid>
 
@@ -704,8 +718,8 @@ export default async function MyArcheryCase({
                     altId={feature.mediaAltId}
                     captionEn={feature.mediaCaptionEn}
                     captionId={feature.mediaCaptionId}
-                    width={2048}
-                    height={1136}
+                    width={feature.mediaWidth}
+                    height={feature.mediaHeight}
                   />
                 )}
               </div>
@@ -719,8 +733,8 @@ export default async function MyArcheryCase({
           src="/myarchery-mobile-scoring-flow.png"
           altEn="Mobile workflow from login, QR check-in, to score submission"
           altId="Alur kerja mobile dari login, check-in QR, sampai pengiriman skor"
-          width={2048}
-          height={737}
+          width={3024}
+          height={1086}
           captionEn="Mobile scoring flow from check-in to submit"
           captionId="Alur skoring mobile dari check-in sampai submit"
         />
@@ -739,11 +753,7 @@ export default async function MyArcheryCase({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/google-play-badge-v2.png"
-              alt={
-                locale === 'id'
-                  ? 'Unduh di Google Play'
-                  : 'Get it on Google Play'
-              }
+              alt=""
               width={2000}
               height={593}
               loading="lazy"
@@ -763,9 +773,9 @@ export default async function MyArcheryCase({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/app-store-badge.svg"
-              alt={locale === 'id' ? 'Unduh di App Store' : 'Download on the App Store'}
-              width={250}
-              height={83}
+              alt=""
+              width={120}
+              height={40}
               loading="lazy"
             />
           </a>
@@ -787,8 +797,8 @@ export default async function MyArcheryCase({
           src="/myarchery-partner-campaign.png"
           altEn="MyArchery partner campaign with club and vendor brands"
           altId="Kampanye mitra MyArchery bersama merek klub dan vendor"
-          width={2048}
-          height={1024}
+          width={2393}
+          height={1184}
           captionEn="Partnership campaign used for clubs and vendor onboarding"
           captionId="Kampanye partnership untuk onboarding klub dan vendor"
         />
@@ -797,8 +807,8 @@ export default async function MyArcheryCase({
             src="/grand-triumph-logo.svg"
             altEn="Grand Triumph event logo"
             altId="Logo event Grand Triumph"
-            width={340}
-            height={340}
+            width={764}
+            height={660}
           />
           <CaseFigure
             src="/perpani-jawa-barat-logo.png"
@@ -811,8 +821,8 @@ export default async function MyArcheryCase({
             src="/perpani-jakarta-timur-logo.png"
             altEn="Perpani Jakarta Timur emblem"
             altId="Lambang Perpani Jakarta Timur"
-            width={2048}
-            height={2048}
+            width={9141}
+            height={8145}
           />
           <CaseFigure
             src="/perpani-kebumen-logo.png"
@@ -825,8 +835,8 @@ export default async function MyArcheryCase({
             src="/perpani-dki-jakarta-logo.jpg"
             altEn="Perpani DKI Jakarta emblem"
             altId="Lambang Perpani DKI Jakarta"
-            width={256}
-            height={256}
+            width={225}
+            height={224}
           />
         </div>
       </CaseBand>
@@ -922,7 +932,8 @@ export default async function MyArcheryCase({
             target="_blank"
             rel="noopener noreferrer"
           >
-            <T en="Grand Triumph 2024 ↗" id="Grand Triumph 2024 ↗" />
+            <T en="Grand Triumph 2024 event site" id="Situs event Grand Triumph 2024" />{' '}
+            <span aria-hidden="true">↗</span>
           </a>
           <a
             className="h-btn"
@@ -930,7 +941,8 @@ export default async function MyArcheryCase({
             target="_blank"
             rel="noopener noreferrer"
           >
-            <T en="Results on IANSEO ↗" id="Hasil di IANSEO ↗" />
+            <T en="Results on IANSEO" id="Hasil di IANSEO" />{' '}
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
       </CaseBand>
@@ -1058,7 +1070,8 @@ export default async function MyArcheryCase({
             target="_blank"
             rel="noopener noreferrer"
           >
-            myarchery.id ↗
+            <T en="Visit myarchery.id" id="Kunjungi myarchery.id" />{' '}
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
         <p className="ma-contact__meta">

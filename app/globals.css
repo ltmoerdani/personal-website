@@ -8,7 +8,17 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+/* Smooth scrolling only for people who did not ask for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Keyboard focus is always visible. Browsers only apply :focus-visible to
+   keyboard focus, so pointer users never see it. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
 
 body {
   background: var(--bg);
@@ -25,34 +35,6 @@ a { color: inherit; text-decoration: none; }
 /* Language visibility is now handled by URL-based routing (/en, /id).
    The data-lang / data-l CSS approach has been retired in favor of
    next-intl. Only the matching language is rendered server-side. */
-
-/* Grain overlay */
-#ltm-grain {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 80;
-  opacity: 0.05;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
-}
-html[data-grain='off'] #ltm-grain { display: none; }
-
-/* Photo shapes */
-#ltm-photo { border-radius: 50%; }
-html[data-photoshape='arch'] #ltm-photo { border-radius: 220px 220px 24px 24px; }
-html[data-photoshape='square'] #ltm-photo { border-radius: 24px; }
-
-/* Keyframes */
-@keyframes ltm-rise {
-  from { opacity: 0; transform: translateY(46px) rotate(1deg); }
-  to   { opacity: 1; transform: none; }
-}
-@keyframes ltm-marquee { to { transform: translateX(-50%); } }
-@keyframes ltm-spin    { to { transform: rotate(360deg); } }
-@keyframes ltm-blink   { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-@keyframes ltm-pulse   { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
-@keyframes ltm-fade    { from { opacity: 0; } to { opacity: 1; } }
 
 /* Jual Tanah Bogor landing page */
 .land-hero-shell {
@@ -79,21 +61,6 @@ html[data-photoshape='square'] #ltm-photo { border-radius: 24px; }
   .land-hero-aside {
     max-width: none;
     justify-self: stretch;
-  }
-
-  .land-social-proof {
-    left: 12px !important;
-    right: 12px;
-    bottom: 12px !important;
-    align-items: flex-start;
-  }
-
-  .land-social-proof-card {
-    max-width: calc(100vw - 24px) !important;
-  }
-
-  .land-social-proof-count {
-    max-width: calc(100vw - 24px);
   }
 }
 
@@ -130,7 +97,10 @@ html[data-photoshape='square'] #ltm-photo { border-radius: 24px; }
 
 }
 
-/* Scroll reveal — elements start hidden, fade up when .is-visible is added */
+/* Scroll reveal — elements start hidden, fade up when .is-visible is added.
+   Only opacity and transform animate, so revealing never shifts layout.
+   The data-reveal attribute is only added by the script once it is ready to
+   animate, so content is visible until then and never permanently hidden. */
 [data-reveal] {
   opacity: 0;
   transform: translateY(30px);
@@ -139,218 +109,13 @@ html[data-photoshape='square'] #ltm-photo { border-radius: 24px; }
 }
 [data-reveal].is-visible { opacity: 1; transform: none; }
 
-/* ─── Responsive layout classes ─────────────────────────── */
-
-/* Nav */
-.ltm-nav-links {
-  display: flex;
-  align-items: center;
-  gap: clamp(12px, 2.5vw, 28px);
-  margin-left: auto;
-}
-.ltm-nav-mobile-right {
-  display: none;
-  align-items: center;
-  gap: 12px;
-}
-.ltm-nav-hamburger {
-  display: none;
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: var(--ink);
-  padding: 6px;
-  line-height: 1;
-  align-items: center;
-  justify-content: center;
-}
-.ltm-mobile-controls {
-  display: none;
-}
-.ltm-nav-mobile-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  top: 62px;
-  background: rgba(248, 247, 243, 0.97);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  z-index: 85;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 36px;
-}
-.ltm-nav-mobile-overlay.open { display: flex; }
-
-/* Hero */
-.ltm-hero-grid {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: clamp(24px, 5vw, 80px);
-  align-items: center;
-}
-.ltm-hero-photo-wrap {
-  position: relative;
-  width: clamp(220px, 24vw, 340px);
-  aspect-ratio: 1;
-  justify-self: center;
-}
-
-/* Rating */
-.ltm-rating-grid {
-  max-width: 1280px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: clamp(28px, 6vw, 90px);
-  align-items: center;
-}
-
-/* ─── Mobile breakpoint (< 640px) ───────────────────────── */
-@media (max-width: 639px) {
-  /* Nav: hide desktop links, show hamburger */
-  .ltm-nav-links { display: none; }
-  .ltm-nav-mobile-right { display: flex; }
-  .ltm-nav-hamburger { display: flex; }
-  .ltm-mobile-controls { display: flex; }
-
-  /* Hero: single column, photo stacks below text */
-  .ltm-hero-grid { grid-template-columns: 1fr; }
-  .ltm-hero-photo-wrap {
-    width: clamp(160px, 52vw, 220px);
-    order: 2;
-    margin: 8px auto 0;
+/* Readers who asked for less motion get the finished state immediately. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    transition-delay: 0s;
   }
 }
 
-/* ─── Tablet breakpoint (640px – 767px) ─────────────────── */
-@media (min-width: 640px) and (max-width: 767px) {
-  .ltm-hero-grid { gap: clamp(16px, 3vw, 32px); }
-  .ltm-hero-photo-wrap { width: clamp(180px, 28vw, 260px); }
-}
-
-/* ─── Rating: stack on mobile ────────────────────────────── */
-@media (max-width: 639px) {
-  .ltm-rating-grid {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-  }
-}
-
-/* ─── Featured case study card (PRO Archery) ─────────────── */
-.ltm-featured-card-grid {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 32px;
-}
-.ltm-featured-card-stats {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 26px;
-  border-left: 1px solid rgba(248,247,243,0.15);
-  padding-left: 32px;
-}
-
-@media (max-width: 767px) {
-  .ltm-featured-card-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .ltm-featured-card-stats {
-    border-left: none;
-    border-top: 1px solid rgba(248,247,243,0.15);
-    padding-left: 0;
-    padding-top: 24px;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 20px 32px;
-  }
-}
-
-/* ─── Blog / writing prose ──────────────────────────────── */
-.ltm-prose {
-  font-size: 17px;
-  line-height: 1.85;
-  color: rgba(29,28,26,0.82);
-}
-.ltm-prose > * + * { margin-top: 1.1em; }
-.ltm-prose h2 {
-  font-family: var(--font-instrument), serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(26px, 3.2vw, 36px);
-  line-height: 1.2;
-  margin-top: 1.8em;
-  margin-bottom: 0.3em;
-  color: var(--ink);
-}
-.ltm-prose h3 {
-  font-weight: 700;
-  font-size: 20px;
-  margin-top: 1.5em;
-  margin-bottom: 0.2em;
-  color: var(--ink);
-}
-.ltm-prose p { margin: 0; }
-.ltm-prose a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-.ltm-prose ul, .ltm-prose ol {
-  padding-left: 1.4em;
-  margin: 0;
-}
-.ltm-prose li { margin-top: 0.5em; }
-.ltm-prose li:first-child { margin-top: 0; }
-.ltm-prose code {
-  font-family: var(--font-jetbrains), monospace;
-  font-size: 0.88em;
-  background: rgba(29,28,26,0.06);
-  padding: 2px 6px;
-  border-radius: 4px;
-}
-.ltm-prose pre {
-  background: var(--ink);
-  color: var(--bg);
-  padding: 20px 24px;
-  border-radius: 12px;
-  overflow-x: auto;
-  font-size: 14px;
-  line-height: 1.6;
-}
-.ltm-prose pre code {
-  background: none;
-  padding: 0;
-  font-size: inherit;
-  color: inherit;
-}
-.ltm-prose table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 15px;
-}
-.ltm-prose th, .ltm-prose td {
-  border: 1px solid rgba(29,28,26,0.12);
-  padding: 10px 14px;
-  text-align: left;
-}
-.ltm-prose th {
-  background: rgba(29,28,26,0.04);
-  font-weight: 600;
-}
-.ltm-prose img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 12px;
-}
-.ltm-prose blockquote {
-  border-left: 3px solid var(--accent);
-  padding-left: 18px;
-  font-style: italic;
-  color: rgba(29,28,26,0.6);
-}

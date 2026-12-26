@@ -56,28 +56,29 @@ export async function generateMetadata({
 }
 
 function PostRow({ post, locale }: { post: BlogPost; locale: Locale }) {
+  const id = locale === 'id';
+
   return (
     <li>
+      {/* The whole row is the link: title, date and summary are one target. */}
       <Link href={`/writing/${post.slug}`} className="d-post">
         <span className="d-post__meta">
-          <span className="d-post__cat">
-            {locale === 'id' ? post.category.id : post.category.en}
-          </span>
+          <span className="d-post__cat">{id ? post.category.id : post.category.en}</span>
           <span>
-            {formatDate(post.date, locale)} · {post.readingTime}{' '}
-            {locale === 'id' ? 'menit' : 'min read'}
+            <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
+            {' · '}
+            {post.readingTime} {id ? 'menit baca' : 'min read'}
           </span>
           {post.syndicatedFrom && (
-            <span className="d-post__badge">↗ {post.syndicatedFrom}</span>
+            <span className="d-post__badge">
+              {id ? 'Juga terbit di ' : 'Also published on '}
+              {post.syndicatedFrom}
+            </span>
           )}
         </span>
         <div>
-          <h2 className="d-post__title">
-            {locale === 'id' ? post.title.id : post.title.en}
-          </h2>
-          <p className="d-post__desc">
-            {locale === 'id' ? post.description.id : post.description.en}
-          </p>
+          <h2 className="d-post__title">{id ? post.title.id : post.title.en}</h2>
+          <p className="d-post__desc">{id ? post.description.id : post.description.en}</p>
         </div>
         <span className="d-post__go" aria-hidden="true">
           →
