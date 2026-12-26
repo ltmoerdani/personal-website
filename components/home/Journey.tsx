@@ -24,8 +24,8 @@ type Entry = {
 const entries: Entry[] = [
   {
     from: '2024', to: null, roleEn: 'Fractional CPO', roleId: 'Fractional CPO', org: 'PRO Archery',
-    en: 'Part-time head of product. Making the product decisions that move sales, not advising from the sidelines.',
-    id: 'Kepala produk paruh waktu. Mengambil keputusan produk yang menggerakkan penjualan, bukan memberi saran dari pinggir.',
+    en: 'Fractional CPO. Making the product decisions that move sales, not advising from the sidelines.',
+    id: 'Fractional CPO. Mengambil keputusan produk yang menggerakkan penjualan, bukan memberi saran dari pinggir.',
     marks: [{ src: '/logos/timeline/pro-archery.png', w: 640, h: 132 }],
   },
   {

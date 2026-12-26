@@ -67,7 +67,7 @@ function Featured() {
       <div className="h-frame">
         <div className="h-margin">
           <p className="h-note">
-            <T en="Part-time head of product (Fractional CPO), October 2024 to now." id="Kepala produk paruh waktu (Fractional CPO), Oktober 2024 sampai sekarang." />
+            <T en="Fractional CPO, October 2024 to now." id="Fractional CPO, Oktober 2024 sampai sekarang." />
           </p>
         </div>
         <div className="h-body">

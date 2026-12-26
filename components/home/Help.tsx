@@ -125,9 +125,9 @@ const problems: Problem[] = [
       </>
     ),
     helpEn:
-      'I step in as your part-time head of product: decide what comes first, agree in writing what “finished” looks like, and lead the developers to it.',
+      'I step in as your Fractional CPO: decide what comes first, agree in writing what “finished” looks like, and lead the developers to it.',
     helpId:
-      'Saya masuk sebagai kepala produk paruh waktu: menentukan apa yang dikerjakan lebih dulu, menyepakati secara tertulis seperti apa hasil yang disebut “selesai”, dan memimpin developer sampai ke sana.',
+      'Saya masuk sebagai Fractional CPO: menentukan apa yang dikerjakan lebih dulu, menyepakati secara tertulis seperti apa hasil yang disebut “selesai”, dan memimpin developer sampai ke sana.',
     proofEn: 'Plaza Digital Solusi: 40% more people using the product, new versions in half the time.',
     proofId: 'Plaza Digital Solusi: pemakai produk naik 40%, versi baru selesai dalam separuh waktu.',
   },
