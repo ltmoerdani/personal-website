@@ -152,12 +152,13 @@ html:has(.home) { scroll-padding-top: 72px; }
 .h-btn .h-arrow { transition: transform var(--dur-fast) var(--ease-out); }
 .h-btn:hover .h-arrow { transform: translateX(4px); }
 
-/* text link: underline appears on hover/focus */
+/* text link: a quiet underline is always there, so the link reads as one
+   before hover; it darkens to full ink on hover/focus */
 .h-link {
   text-decoration-line: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.22em;
-  text-decoration-color: transparent;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
   transition: text-decoration-color var(--dur-fast) var(--ease-out);
 }
 .h-link:hover, .h-link:focus-visible { text-decoration-color: currentColor; }
@@ -190,6 +191,8 @@ html:has(.home) { scroll-padding-top: 72px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* anchor jumps stay instant; globals.css sets smooth scrolling for everyone */
+  html:has(.home) { scroll-behavior: auto; }
   .home *, .home *::before, .home *::after {
     animation-duration: 1ms !important;
     animation-delay: 0ms !important;

@@ -4,50 +4,28 @@
 /* ── Install command ledger ───────────────────────────────────────── */
 .op-term {
   margin: 0;
-  padding: var(--s-5);
-  border: 1px solid var(--line);
+  padding-top: var(--s-4);
   border-top: 1.5px solid var(--text);
-  border-radius: var(--r);
-  background: var(--surface);
   overflow-x: auto;
   font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   font-size: 0.875rem;
   line-height: 1.8;
   color: var(--text);
 }
-.op-term__bar {
-  display: flex;
-  gap: var(--s-2);
-  margin-bottom: var(--s-4);
-}
-.op-term__mark {
-  width: 9px;
-  height: 9px;
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  background: var(--bg);
-}
-.op-term__mark--accent {
-  border-color: var(--accent);
-  background: var(--accent);
-}
 .op-term p { margin: 0; }
 .op-term__cmd { white-space: nowrap; }
-.op-term__prompt {
-  color: var(--accent);
-  font-weight: 600;
+.op-term__cmd code {
+  font: inherit;
+  color: inherit;
+  background: none;
 }
-.op-term__note { color: var(--text-muted); }
-.op-term__done { color: var(--text); }
-.op-term__done::before {
-  content: '';
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-right: var(--s-3);
-  border-radius: var(--r);
-  background: var(--accent);
-  vertical-align: 1px;
+.op-term__note {
+  margin: var(--s-3) 0 0;
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: var(--t-sm);
+  line-height: 1.5;
+  color: var(--text-muted);
 }
 
 .op-actions {
@@ -60,15 +38,12 @@
 /* ── Two-extension comparison ────────────────────────────────────── */
 .op-ledger {
   display: grid;
-  gap: var(--s-5);
+  gap: var(--s-7);
   width: 100%;
 }
 .op-panel {
-  padding: var(--s-5);
-  border: 1px solid var(--line);
+  padding: var(--s-5) 0 0;
   border-top: 1.5px solid var(--text);
-  border-radius: var(--r);
-  background: var(--surface);
 }
 .op-panel__head {
   display: flex;
@@ -83,11 +58,11 @@
   line-height: 1.2;
   color: var(--text);
 }
-.op-panel__badge {
-  padding: 3px var(--s-3);
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  font-size: var(--t-xs);
+.op-panel__note {
+  margin: 0;
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: var(--t-sm);
   line-height: 1.4;
   color: var(--text-muted);
 }
@@ -95,23 +70,29 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--s-2);
+  gap: var(--s-2) var(--s-5);
   margin-top: var(--s-3);
-  color: var(--text-muted);
+}
+.op-panel__stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--s-2);
 }
 .op-panel__value {
   font-family: var(--f-display);
-  font-size: var(--t-md);
+  font-size: var(--t-lg);
+  line-height: 1.2;
   color: var(--text);
 }
-.op-panel__sep { color: var(--line); }
+.op-panel__label {
+  font-size: var(--t-xs);
+  color: var(--text-muted);
+}
 .op-panel__fig { margin-top: var(--s-4); }
 .op-panel__desc { margin: var(--s-4) 0 0; }
 
 .op-note {
-  margin: var(--s-5) 0 0;
-  padding-left: var(--s-4);
-  border-left: 2px solid var(--accent);
+  margin: var(--s-6) 0 0;
   font-family: var(--f-display);
   font-style: italic;
   font-size: var(--t-sm);
@@ -121,42 +102,38 @@
 
 /* ── Marketplace reviews ─────────────────────────────────────────── */
 .op-reviews {
-  padding: 0 var(--s-5);
-  border: 1px solid var(--line);
+  list-style: none;
+  margin: 0;
+  padding: 0;
   border-top: 1.5px solid var(--text);
-  border-radius: var(--r);
-  background: var(--surface);
 }
-.op-review { padding: var(--s-5) 0; }
-.op-review + .op-review { border-top: 1px solid var(--line); }
+.op-review {
+  padding: var(--s-5) 0;
+  border-bottom: 1px solid var(--line);
+}
+.op-review figure { margin: 0; }
 .op-review__meta {
   display: flex;
   align-items: center;
   gap: var(--s-3);
 }
-.op-review__avatar {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  flex: none;
-  border-radius: var(--r);
-  background: var(--accent);
-  color: var(--on-accent);
-  font-family: var(--f-text);
-  font-size: var(--t-xs);
-  font-weight: 600;
+.op-review__who {
+  display: flex;
+  flex-direction: column;
 }
 .op-review__name {
-  margin: 0;
   font-family: var(--f-display);
   font-size: var(--t-md);
+  line-height: 1.25;
   color: var(--text);
 }
 .op-review__date {
-  margin: 2px 0 0;
   font-size: var(--t-xs);
+  line-height: 1.4;
   color: var(--text-muted);
+}
+.op-review__score {
+  font-variant-numeric: tabular-nums;
 }
 .op-review__quote {
   margin: var(--s-4) 0 0;
@@ -166,9 +143,9 @@
   line-height: 1.55;
   color: var(--text);
 }
+.op-review__quote p { margin: 0; }
 
 @media (max-width: 639px) {
-  .op-term { padding: var(--s-4); font-size: 0.8125rem; }
+  .op-term { font-size: 0.8125rem; }
   .op-actions .h-btn { width: 100%; justify-content: center; }
-  .op-reviews { padding: 0 var(--s-4); }
 }

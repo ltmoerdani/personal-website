@@ -27,8 +27,8 @@ export async function generateMetadata({
       : 'Work with me · Oci Moerdani';
   const description =
     active === 'id'
-      ? 'Empat cara bekerja sama: sesi diagnosis, sesi untuk founder, kepala produk paruh waktu (Fractional CPO), dan dirancang sampai dibangun. Untuk siapa, apa yang Anda dapat, dan cara memulainya.'
-      : 'Four ways to work together: a diagnosis session, founder sessions, a part-time head of product (Fractional CPO), and plan-and-build. Who each is for, what you get, and how to start.';
+      ? 'Empat cara bekerja sama: sesi diagnosis, sesi untuk founder, Fractional CPO, dan dirancang sampai dibangun. Untuk siapa, apa yang Anda dapat, dan cara memulainya.'
+      : 'Four ways to work together: a diagnosis session, founder sessions, Fractional CPO, and plan-and-build. Who each is for, what you get, and how to start.';
 
   const path = '/work-with-me';
   const languages: Record<string, string> = Object.fromEntries(

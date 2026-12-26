@@ -4,7 +4,7 @@
 
 Most consultant sites work like a brochure: big name, service list, client logos, a button that says "Contact Me." This one is written so anyone can follow it. It opens with business problems a visitor might recognise, shows what Oci does about them and the proof behind it, and ends with one clear next step. Problem. Help. Proof. Conversation.
 
-The site belongs to **Laksmana (Oci) Tri Moerdani**, a part-time head of product (fractional CPO) based in Jakarta. Oci helps businesses work out what software they need, plan it in the right order, and lead the team until it runs.
+The site belongs to **Laksmana (Oci) Tri Moerdani**, a Fractional CPO based in Jakarta. Oci helps businesses work out what software they need, plan it in the right order, and lead the team until it runs.
 
 ---
 
@@ -38,7 +38,7 @@ Each section does one thing and gets out of the way.
 | `Ledger` | Numbers, each with a label that explains itself. |
 | `Help` | "Does any of this sound like your business?" Five problems in the client's own words, what I do about each, and proof from past work with links to case studies. |
 | `Work` | Projects. Each opens with who it is for and what problem it solved. |
-| `Practice` | "Ways to work with me": part-time head of product (Fractional CPO), plan and build it, and founder sessions. Each starts with who it is for, and links to the full offer page. |
+| `Practice` | "Ways to work with me": Fractional CPO, plan and build it, and founder sessions. Each starts with who it is for, and links to the full offer page. |
 | `Method` | How I work, in plain language. Where peers find the depth. |
 | `Journey` | Twenty years, one pattern. Credibility without resume-speak. |
 | `Proof` | Reviews from clients, with context on who wrote them and for what service. |
@@ -47,7 +47,7 @@ Each section does one thing and gets out of the way.
 
 ### Work with me (`/work-with-me`)
 
-The offer page, kept separate so the homepage stays short. Four ways in, chosen by the reader's situation ("Which one fits?"): a diagnosis session (the suggested start), founder sessions, a part-time head of product (Fractional CPO), and plan-and-build. Each shows who it is for, what I do, what you get, the format and past work, with WhatsApp and email buttons. No prices or durations are published: scope and price are agreed after the first conversation. Copy lives in `components/home/Offers.tsx`; contact channels in `lib/contact.ts`.
+The offer page, kept separate so the homepage stays short. Four ways in, chosen by the reader's situation ("Which one fits?"): a diagnosis session (the suggested start), founder sessions, Fractional CPO, and plan-and-build. Each shows who it is for, what I do, what you get, the format and past work, with WhatsApp and email buttons. No prices or durations are published: scope and price are agreed after the first conversation. Copy lives in `components/home/Offers.tsx`; contact channels in `lib/contact.ts`.
 
 Nav: How I help · Work · How I work · Writing · Contact, plus a filled "Work with me" button at the right end of the bar. Section links resolve to the homepage from other pages, and the language switch keeps the current page. The bar turns ink while a dark section is under it.
 

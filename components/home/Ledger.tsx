@@ -92,6 +92,7 @@ function Mark({ mark }: { mark: Figure['mark'] }) {
 
 function Cell({ f, run }: { f: Figure; run: boolean }) {
   const n = useCount(f.value, run);
+  const locale = useLocale();
   return (
     <div className="h-ledger__cell">
       <dt className="h-ledger__label">
@@ -100,7 +101,7 @@ function Cell({ f, run }: { f: Figure; run: boolean }) {
       <dd className="h-ledger__value num">
         <span className="h-ledger__num">
           {f.prefix}
-          {n.toLocaleString('en-US')}
+          {n.toLocaleString(locale === 'id' ? 'id-ID' : 'en-US')}
           {f.suffix}
         </span>
         {/* Inside the dd so the dl keeps only dt/dd children. */}

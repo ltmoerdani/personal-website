@@ -11,10 +11,7 @@ export default function NotFound() {
         <div className="h-frame">
           <aside className="h-margin">
             <p className="h-note">
-              <T
-                en="Error 404 · Page not found"
-                id="Error 404 · Halaman tidak ditemukan"
-              />
+              <T en="Page not found" id="Halaman tidak ditemukan" />
             </p>
           </aside>
           <div className="h-body">
@@ -23,20 +20,16 @@ export default function NotFound() {
             </h1>
             <p className="d-hero__lede">
               <T
-                en="This page drifted off-route. The work is still where it was."
-                id="Halaman ini keluar jalur. Karyanya masih di tempat yang sama."
+                en="This address does not lead to a page. The work is still on the home page."
+                id="Alamat ini tidak mengarah ke halaman mana pun. Karya saya tetap ada di beranda."
               />
             </p>
             <div className="d-hero__actions">
               <Link href="/" className="h-btn h-btn--primary">
-                <span aria-hidden="true">←</span>{' '}
-                <T en="Back home" id="Kembali ke beranda" />
+                <T en="Go to the home page" id="Buka beranda" />
               </Link>
-              <Link href="/#work" className="h-btn">
-                <T en="See the work" id="Lihat karya" />{' '}
-                <span className="h-arrow" aria-hidden="true">
-                  →
-                </span>
+              <Link href="/writing" className="h-btn">
+                <T en="Read the writing" id="Baca tulisan" />
               </Link>
             </div>
           </div>

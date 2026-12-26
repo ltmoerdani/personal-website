@@ -68,6 +68,10 @@
 }
 .h-exhibit.on-ink .h-exhibit__label { color: var(--ink-text); }
 .h-exhibit__fine { white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .h-exhibit__toggle { transition: none; }
+}
+
 /* Phones play the portrait cut (<id>-m.mp4, 1080x1350). */
 @media (max-width: 599px) {
   .h-exhibit__fine { white-space: normal; }

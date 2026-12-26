@@ -27,8 +27,8 @@ export async function generateMetadata({
 
   const title =
     active === 'id'
-      ? 'Oci Moerdani · Kepala produk paruh waktu (Fractional CPO), Jakarta'
-      : 'Oci Moerdani · Part-time head of product (Fractional CPO), Jakarta';
+      ? 'Oci Moerdani · Fractional CPO, Jakarta'
+      : 'Oci Moerdani · Fractional CPO, Jakarta';
   const description =
     active === 'id'
       ? 'Saya membantu bisnis menentukan software yang benar-benar dibutuhkan, merencanakannya dengan urutan yang tepat, dan memimpin pembangunannya sampai berjalan. Dua puluh tahun di dunia digital; co-founder Reka Cipta Digital.'

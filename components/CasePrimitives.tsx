@@ -20,8 +20,6 @@ export function CaseStat({
   value: ReactNode;
   labelEn: string;
   labelId: string;
-  /** Kept for call-site compatibility; colour follows the surface. */
-  accent?: 'dark' | 'light';
 }) {
   return (
     <div className="d-stat">
@@ -34,12 +32,7 @@ export function CaseStat({
 }
 
 /** The figures under a document title, ruled like the landing Ledger. */
-export function CaseStatGrid({
-  children,
-}: {
-  children: ReactNode;
-  accent?: 'dark' | 'light';
-}) {
+export function CaseStatGrid({ children }: { children: ReactNode }) {
   return <dl className="d-stats">{children}</dl>;
 }
 
@@ -167,7 +160,7 @@ export function CaseFigureGrid({
 }
 
 /** Pull quote on a raised paper band. */
-export function CaseQuote({ en, id }: { en: ReactNode; id: ReactNode; accentColor?: string }) {
+export function CaseQuote({ en, id }: { en: ReactNode; id: ReactNode }) {
   return (
     <section className="d-quote">
       <div className="h-frame">

@@ -91,16 +91,32 @@ export default async function OpenCodeCasePage({
       <DocHero
         noteEn="Case study · Open source · VS Code extension · Released May 2026"
         noteId="Studi kasus · Open source · Ekstensi VS Code · Rilis Mei 2026"
-        titleEn={<>opencode<span className="d-caret">_</span></>}
-        titleId={<>opencode<span className="d-caret">_</span></>}
+        titleEn={
+          <>
+            opencode<span className="d-caret" aria-hidden="true">_</span>
+          </>
+        }
+        titleId={
+          <>
+            opencode<span className="d-caret" aria-hidden="true">_</span>
+          </>
+        }
         ledeEn="An open-source extension that plugs 30+ frontier AI models into GitHub Copilot Chat. You keep the native Copilot UI, tool-calling, and Agent Mode. You just get way more models, often cheaper than Copilot Pro+."
         ledeId="Ekstensi open-source yang menyatukan 30+ model AI frontier ke dalam GitHub Copilot Chat. Anda tetap pakai UI Copilot, tool-calling, dan Agent Mode. Anda cuma dapat lebih banyak model, sering kali lebih murah dari Copilot Pro+."
-        logo={<img src="/opencodego.png" alt="OpenCode for Copilot Chat" />}
+        logo={
+          <img
+            src="/opencodego.png"
+            alt=""
+            aria-hidden="true"
+            width={512}
+            height={512}
+          />
+        }
       >
         <CaseStatGrid>
           <OpencodeInstallStat />
           <CaseStat
-            value="5.0 ★"
+            value="5.0/5"
             labelEn="Marketplace rating"
             labelId="Rating marketplace"
           />
@@ -130,6 +146,8 @@ export default async function OpenCodeCasePage({
       <CaseBand>
         <CaseFigure
           src="/github-copilot-price.png"
+          width={2978}
+          height={1134}
           altEn="GitHub Copilot pricing tiers: Free, Pro ($10/mo), Pro+ ($39/mo), Enterprise ($39/user/mo) — the announcement that triggered usage-based billing changes"
           altId="Tier harga GitHub Copilot: Free, Pro ($10/bulan), Pro+ ($39/bulan), Enterprise ($39/pengguna/bulan) — pengumuman yang memicu perubahan billing berbasis pemakaian"
           captionEn="GitHub Copilot pricing tiers, April 2026"
@@ -164,27 +182,16 @@ export default async function OpenCodeCasePage({
 
       <CaseBand ruler>
         <div className="op-term">
-          <div className="op-term__bar" aria-hidden="true">
-            <span className="op-term__mark" />
-            <span className="op-term__mark" />
-            <span className="op-term__mark op-term__mark--accent" />
-          </div>
           <p className="op-term__cmd">
-            <span className="op-term__prompt">$</span> code --install-extension ltmoerdani.opencode-copilot-chat
-          </p>
-          <p className="op-term__note">
-            <T
-              en="# 30+ models · same Copilot UI · zero context switching"
-              id="# 30+ model · UI Copilot yang sama · nol pindah konteks"
-            />
-          </p>
-          <p className="op-term__done">
-            <T
-              en="installed, rated 5.0 by developers in 12+ countries"
-              id="terpasang, rating 5.0 dari developer di 12+ negara"
-            />
+            <code>code --install-extension ltmoerdani.opencode-copilot-chat</code>
           </p>
         </div>
+        <p className="op-term__note">
+          <T
+            en="30+ models, the same Copilot UI, zero context switching."
+            id="30+ model, UI Copilot yang sama, nol pindah konteks."
+          />
+        </p>
         <div className="op-actions">
           <a
             className="h-btn h-btn--primary"
@@ -192,7 +199,8 @@ export default async function OpenCodeCasePage({
             target="_blank"
             rel="noopener noreferrer"
           >
-            VS Code Marketplace ↗
+            <T en="Install from VS Code Marketplace" id="Pasang dari VS Code Marketplace" />{' '}
+            <span aria-hidden="true">↗</span>
           </a>
           <a
             className="h-btn"
@@ -200,7 +208,8 @@ export default async function OpenCodeCasePage({
             target="_blank"
             rel="noopener noreferrer"
           >
-            Open VSX Registry ↗
+            <T en="Install from Open VSX" id="Pasang dari Open VSX" />{' '}
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
       </CaseBand>
@@ -232,18 +241,33 @@ export default async function OpenCodeCasePage({
           <article className="op-panel">
             <div className="op-panel__head">
               <h3 className="op-panel__name">OpenCode for Copilot Chat</h3>
-              <span className="op-panel__badge">7.6× more installs than z.ai</span>
+              <p className="op-panel__note">7.6× more installs than z.ai</p>
             </div>
             <div className="op-panel__stats">
-              <OpencodeInstallNumber className="op-panel__value num" />
-              <span className="op-panel__sep" aria-hidden="true">·</span>
-              <span className="op-panel__value num">5.0 ★</span>
-              <span className="op-panel__sep" aria-hidden="true">·</span>
-              <span className="op-panel__value num">12+ countries</span>
+              <span className="op-panel__stat">
+                <OpencodeInstallNumber className="op-panel__value num" />
+                <span className="op-panel__label">
+                  <T en="installs" id="instalasi" />
+                </span>
+              </span>
+              <span className="op-panel__stat">
+                <span className="op-panel__value num">5.0/5</span>
+                <span className="op-panel__label">
+                  <T en="rating" id="rating" />
+                </span>
+              </span>
+              <span className="op-panel__stat">
+                <span className="op-panel__value num">12+</span>
+                <span className="op-panel__label">
+                  <T en="countries" id="negara" />
+                </span>
+              </span>
             </div>
             <CaseFigure
               className="op-panel__fig"
               src="/opencode-chart.png"
+              width={2398}
+              height={988}
               altEn="OpenCode for Copilot Chat: 60-day install trend showing consistent daily growth with peak at 136 installs, averaging 85-100/day in recent weeks"
               altId="OpenCode for Copilot Chat: tren instalasi 60 hari dengan pertumbuhan harian yang konsisten, puncak 136 instalasi, rata-rata 85-100 per hari dalam beberapa minggu terakhir"
             />
@@ -258,16 +282,27 @@ export default async function OpenCodeCasePage({
           <article className="op-panel">
             <div className="op-panel__head">
               <h3 className="op-panel__name">z.ai Copilot Chat</h3>
-              <span className="op-panel__badge">Second extension, different audience</span>
+              <p className="op-panel__note">Second extension, different audience</p>
             </div>
             <div className="op-panel__stats">
-              <span className="op-panel__value num">826</span>
-              <span className="op-panel__sep" aria-hidden="true">·</span>
-              <span className="op-panel__value num">5.0 ★</span>
+              <span className="op-panel__stat">
+                <span className="op-panel__value num">826</span>
+                <span className="op-panel__label">
+                  <T en="installs" id="instalasi" />
+                </span>
+              </span>
+              <span className="op-panel__stat">
+                <span className="op-panel__value num">5.0/5</span>
+                <span className="op-panel__label">
+                  <T en="rating" id="rating" />
+                </span>
+              </span>
             </div>
             <CaseFigure
               className="op-panel__fig"
               src="/zai-chart.png"
+              width={2398}
+              height={996}
               altEn="z.ai Copilot Chat: 60-day install trend showing steady growth from near-zero to 15-25 daily installs, with 654 installs in the last 30 days"
               altId="z.ai Copilot Chat: tren instalasi 60 hari dengan pertumbuhan stabil dari hampir nol menjadi 15-25 instalasi harian, dengan 654 instalasi dalam 30 hari terakhir"
             />
@@ -308,44 +343,59 @@ export default async function OpenCodeCasePage({
         noteId="Dari Marketplace"
         ruler
       >
-        <div className="op-reviews">
-          <article className="op-review">
-            <div className="op-review__meta">
-              <span className="op-review__avatar" aria-hidden="true">LB</span>
-              <div>
-                <p className="op-review__name">Leandro Berth</p>
-                <p className="op-review__date">May 17, 2026 · ★★★★★</p>
-              </div>
-            </div>
-            <p className="op-review__quote">
-              "Excellent extension! Works well right out of the gate and has everything I wanted it to have."
-            </p>
-          </article>
-          <article className="op-review">
-            <div className="op-review__meta">
-              <span className="op-review__avatar" aria-hidden="true">PP</span>
-              <div>
-                <p className="op-review__name">Patrik Porubän</p>
-                <p className="op-review__date">May 27, 2026 · ★★★★★</p>
-              </div>
-            </div>
-            <p className="op-review__quote">
-              "Amazing, why I didn't find this sooner."
-            </p>
-          </article>
-          <article className="op-review">
-            <div className="op-review__meta">
-              <span className="op-review__avatar" aria-hidden="true">GC</span>
-              <div>
-                <p className="op-review__name">Gonzalo Cruz Licona</p>
-                <p className="op-review__date">Jun 24, 2026 · ★★★★★</p>
-              </div>
-            </div>
-            <p className="op-review__quote">
-              "Just installed the extension and loaded my OpenCode GO account and it worked. I have access to all the models in the plan."
-            </p>
-          </article>
-        </div>
+        <ul className="op-reviews">
+          <li className="op-review">
+            <figure>
+              <figcaption className="op-review__meta">
+                <span className="op-review__who">
+                  <span className="op-review__name">Leandro Berth</span>
+                  <span className="op-review__date">
+                    May 17, 2026 · <span className="op-review__score">5.0/5</span>
+                  </span>
+                </span>
+              </figcaption>
+              <blockquote className="op-review__quote">
+                <p>
+                  &ldquo;Excellent extension! Works well right out of the gate and has
+                  everything I wanted it to have.&rdquo;
+                </p>
+              </blockquote>
+            </figure>
+          </li>
+          <li className="op-review">
+            <figure>
+              <figcaption className="op-review__meta">
+                <span className="op-review__who">
+                  <span className="op-review__name">Patrik Porubän</span>
+                  <span className="op-review__date">
+                    May 27, 2026 · <span className="op-review__score">5.0/5</span>
+                  </span>
+                </span>
+              </figcaption>
+              <blockquote className="op-review__quote">
+                <p>&ldquo;Amazing, why I didn&rsquo;t find this sooner.&rdquo;</p>
+              </blockquote>
+            </figure>
+          </li>
+          <li className="op-review">
+            <figure>
+              <figcaption className="op-review__meta">
+                <span className="op-review__who">
+                  <span className="op-review__name">Gonzalo Cruz Licona</span>
+                  <span className="op-review__date">
+                    Jun 24, 2026 · <span className="op-review__score">5.0/5</span>
+                  </span>
+                </span>
+              </figcaption>
+              <blockquote className="op-review__quote">
+                <p>
+                  &ldquo;Just installed the extension and loaded my OpenCode GO account
+                  and it worked. I have access to all the models in the plan.&rdquo;
+                </p>
+              </blockquote>
+            </figure>
+          </li>
+        </ul>
       </CaseSection>
 
       <CaseQuote

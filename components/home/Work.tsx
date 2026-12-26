@@ -4,8 +4,9 @@ import './styles/work.css';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
+import { useLocale } from 'next-intl';
 import { T } from '@/components/T';
-import { useInstallCount, formatInstalls } from '@/lib/useInstallCount';
+import { useInstallCount } from '@/lib/useInstallCount';
 import { Exhibit } from './Exhibit';
 import { Atmos } from './Atmos';
 import { PencilTick } from './Marks';
@@ -66,7 +67,7 @@ function Featured() {
       <div className="h-frame">
         <div className="h-margin">
           <p className="h-note">
-            <T en="Part-time head of product (Fractional CPO), October 2024 to now." id="Kepala produk paruh waktu (Fractional CPO), Oktober 2024 sampai sekarang." />
+            <T en="Fractional CPO, October 2024 to now." id="Fractional CPO, Oktober 2024 sampai sekarang." />
           </p>
         </div>
         <div className="h-body">
@@ -162,7 +163,10 @@ type Entry = {
 
 function useEntries(): Entry[] {
   const { installs } = useInstallCount();
-  const n = formatInstalls(installs);
+  const locale = useLocale();
+  // Thousands as the page's locale writes them ("5,734" en, "5.734" id), so
+  // the count never contradicts the 8.000+ figure in the prose beside it.
+  const n = installs.toLocaleString(locale === 'id' ? 'id-ID' : 'en-US');
   return [
     {
       key: 'myarchery',
@@ -308,7 +312,7 @@ function Row({ e }: { e: Entry }) {
           />
         </span>
       )}
-      <span className="h-work__title">{e.title}</span>
+      <h3 className="h-work__title">{e.title}</h3>
       <span className="h-work__body">
         <T en={e.bodyEn} id={e.bodyId} />
       </span>
@@ -324,7 +328,7 @@ function Row({ e }: { e: Entry }) {
         )}
       </span>
       <span className="h-work__go" aria-hidden="true">
-        {e.href ? (e.external ? '↗' : '→') : ''}
+        {e.href ? (e.external ? '↗' : '→') : null}
       </span>
     </>
   );

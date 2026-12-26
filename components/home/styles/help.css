@@ -74,10 +74,11 @@
   color: var(--text);
 }
 
-/* The example is a link where a case study exists: show that it is one. */
+/* The example is a link where a case study exists: keep a visible underline at
+   rest, or the sentence reads as plain text until hover. */
 .h-help__proof-link {
   color: var(--text);
-  text-decoration-color: var(--line);
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
 }
 .h-help__proof-link:hover,
 .h-help__proof-link:focus-visible {

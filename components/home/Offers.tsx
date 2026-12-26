@@ -24,7 +24,6 @@ type L = { en: string; id: string };
 type Offer = {
   key: string;
   name: L;
-  alias?: string;
   tag?: L;
   forWho: L;
   doing: L;
@@ -83,8 +82,7 @@ const offers: Offer[] = [
   },
   {
     key: 'cpo',
-    name: { en: 'Part-time head of product', id: 'Kepala produk paruh waktu' },
-    alias: '(Fractional CPO)',
+    name: { en: 'Fractional CPO', id: 'Fractional CPO' },
     forWho: {
       en: 'Companies that need software (an app, an internal system, an online shop) but have no senior person to lead it, and aren’t ready to hire one full-time.',
       id: 'Perusahaan yang butuh software (aplikasi, sistem internal, toko online) tapi belum punya orang senior untuk memimpinnya, dan belum siap merekrut satu orang penuh waktu.',
@@ -192,7 +190,6 @@ function OfferBlock({ o, locale }: { o: Offer; locale: string }) {
         )}
         <h2 id={`${o.key}-title`} className="h-offer__name">
           <T en={o.name.en} id={o.name.id} />
-          {o.alias && <span className="h-practice__alias">{o.alias}</span>}
         </h2>
         <p className="h-offer__for">
           <span className="h-help__label">

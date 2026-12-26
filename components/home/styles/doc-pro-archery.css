@@ -21,11 +21,16 @@
   font-style: italic;
   font-size: var(--t-xl);
   line-height: 1.2;
-  color: var(--accent);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .d-sec__body .d-phase__title {
+  margin: 0;
+  font-family: var(--f-text);
   font-size: var(--t-md);
+  font-weight: 600;
+  line-height: 1.35;
   color: var(--text);
 }
 
@@ -34,11 +39,6 @@
   font-size: var(--t-sm);
   line-height: 1.7;
   color: var(--text-muted);
-}
-
-.d-phase--featured {
-  border-bottom-color: var(--accent);
-  border-bottom-width: 1.5px;
 }
 
 @media (max-width: 639px) {

@@ -17,12 +17,7 @@ const rows: Row[] = [
   {
     key: 'fractional-cpo',
     main: true,
-    role: (
-      <>
-        <T en="Part-time head of product" id="Kepala produk paruh waktu" />
-        <span className="h-practice__alias">(Fractional CPO)</span>
-      </>
-    ),
+    role: <T en="Fractional CPO" id="Fractional CPO" />,
     en: 'For companies that need software but have no senior person to lead it. I join your team part-time, decide what gets built first, and lead the developers until it runs. I do this now for PRO Archery.',
     id: 'Untuk perusahaan yang butuh software tapi belum punya orang senior untuk memimpinnya. Saya bergabung paruh waktu, menentukan apa yang dibangun lebih dulu, dan memimpin tim developer sampai berjalan. Saat ini saya menjalankan peran ini di PRO Archery.',
   },

@@ -9,7 +9,7 @@ import { useEffect } from 'react';
  * runs on touch screens or with reduced motion.
  */
 export function Lamp() {
-  // Pause the ambient loops (aurora, compass, button ring) in sections
+  // Pause the ambient loops (aurora, compass) in sections
   // that are off screen: they cost nothing while nobody can see them.
   useEffect(() => {
     const io = new IntersectionObserver((entries) => {

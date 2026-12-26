@@ -87,8 +87,8 @@ export function Hero() {
           <div className="h-hero__foot">
             <p className="h-hero__lead">
               <T
-                en="I’m Oci Moerdani, a part-time head of product (Fractional CPO) in Jakarta. Bring me a business problem; no technical words needed. I work out what has to be built, plan it in the right order, and lead the team until it runs."
-                id="Saya Oci Moerdani, kepala produk paruh waktu (Fractional CPO) di Jakarta. Ceritakan masalah bisnisnya, tidak perlu bahasa teknis. Saya tentukan apa yang perlu dibangun, susun urutannya dengan benar, dan pimpin timnya sampai berjalan."
+                en="I’m Oci Moerdani, a Fractional CPO in Jakarta. Bring me a business problem; no technical words needed. I work out what has to be built, plan it in the right order, and lead the team until it runs."
+                id="Saya Oci Moerdani, Fractional CPO di Jakarta. Ceritakan masalah bisnisnya, tidak perlu bahasa teknis. Saya tentukan apa yang perlu dibangun, susun urutannya dengan benar, dan pimpin timnya sampai berjalan."
               />
             </p>
             <div className="h-hero__actions">

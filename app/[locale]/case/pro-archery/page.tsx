@@ -87,7 +87,6 @@ const phases = [
       'What the business asked for first — shipped last, on purpose. In production as a trial since September 2026; online checkout is not open yet.',
     bodyId:
       'Ini yang pertama diminta bisnis, tapi sengaja saya rilis paling akhir. Berjalan di production sebagai uji coba sejak September 2026; checkout online belum dibuka.',
-    featured: true,
   },
 ];
 
@@ -140,15 +139,12 @@ export default async function ProArcheryCase({
       >
         <ol className="d-phase-ledger">
           {phases.map((phase) => (
-            <li
-              key={phase.num}
-              className={`d-phase${phase.featured ? ' d-phase--featured' : ''}`}
-            >
+            <li key={phase.num} className="d-phase">
               <span className="d-phase__num num">{phase.num}</span>
               <div>
-                <strong className="d-phase__title">
+                <h3 className="d-phase__title">
                   <T en={phase.titleEn} id={phase.titleId} />
-                </strong>
+                </h3>
                 <p className="d-phase__body">
                   <T en={phase.bodyEn} id={phase.bodyId} />
                 </p>
@@ -159,8 +155,8 @@ export default async function ProArcheryCase({
       </CaseSection>
 
       <CaseScreenshot
-        en="[ product screenshot: internal platform dashboard ]"
-        id="[ screenshot produk: dashboard platform internal ]"
+        en="Product screenshot pending: internal platform dashboard"
+        id="Screenshot produk menyusul: dashboard platform internal"
       />
 
       <CaseQuote
